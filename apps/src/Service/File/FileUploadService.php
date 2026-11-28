@@ -10,12 +10,10 @@ use Essence\Essence;
 use Essence\Media;
 use Exception;
 use GdImage;
-use Labstag\Message\FileDeleteMessage;
-use Labstag\Service\MessageDispatcherService;
+use Labstag\Service\FileDeleteService;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
-use Symfony\Component\Messenger\Stamp\DelayStamp;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 use Symfony\Component\PropertyAccess\PropertyPathInterface;
 use Vich\UploaderBundle\Handler\UploadHandlerInterface;
@@ -30,10 +28,9 @@ class FileUploadService
         private PropertyMappingFactoryInterface $propertyMappingFactory,
         private LoggerInterface $logger,
         private FileStorageService $fileStorageService,
-        private MessageDispatcherService $messageDispatcherService,
+        private FileDeleteService $fileDeleteService,
         private UploadHandlerInterface $uploadHandler,
-    )
-    {
+    ) {
     }
 
     public function asset(mixed $entity, string $field): string
@@ -193,7 +190,7 @@ class FileUploadService
 
             $this->uploadHandler->upload($entity, $type instanceof PropertyPathInterface ? (string) $type : $type);
 
-            $this->messageDispatcherService->dispatch(new FileDeleteMessage($filePath), [new DelayStamp(120_000)], true);
+            $this->fileDeleteService->add($filePath, 120_000);
         } catch (Exception $exception) {
             $this->logger->error('Error setting uploaded file: ' . $exception->getMessage());
             throw new Exception(
@@ -286,5 +283,4 @@ class FileUploadService
 
         return $success ? $output : null;
     }
-
 }

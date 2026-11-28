@@ -6,12 +6,10 @@ use Carbon\Carbon;
 use Doctrine\ORM\EntityManagerInterface;
 use Labstag\Entity\Page;
 use Labstag\Enum\PageEnum;
-use Labstag\Message\FileDeleteMessage;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Messenger\Stamp\DelayStamp;
 
 class FrontService extends AbstractController
 {
@@ -20,7 +18,7 @@ class FrontService extends AbstractController
         private readonly iterable $datas,
         protected CacheService $cacheService,
         protected EntityManagerInterface $entityManager,
-        protected MessageDispatcherService $messageBus,
+        protected FileDeleteService $fileDeleteService,
         protected FileService $fileService,
         protected ConfigurationService $configurationService,
         protected SlugService $slugService,
@@ -29,8 +27,7 @@ class FrontService extends AbstractController
         protected ViewResolverService $viewResolverService,
         protected SiteService $siteService,
         protected RequestStack $requestStack,
-    )
-    {
+    ) {
     }
 
     public function errorView(): Response
@@ -113,7 +110,7 @@ class FrontService extends AbstractController
         if (!is_null($filePath)) {
             $content  = file_get_contents($filePath);
 
-            $this->messageBus->dispatch(new FileDeleteMessage($filePath), [new DelayStamp(86_400_000)]);
+            $this->fileDeleteService->add($filePath, 86_400_000);
             $response = new Response(false === $content ? '' : $content, Response::HTTP_OK);
             $response->headers->set('Content-Type', 'text/xml');
 
@@ -122,8 +119,7 @@ class FrontService extends AbstractController
 
         $content = $this->cacheService->get(
             'sitemap.xml',
-            function (): Response
-            {
+            function (): Response {
                 $sitemap = $this->sitemapService->getData(true);
 
                 return $this->render(
