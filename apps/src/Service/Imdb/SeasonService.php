@@ -69,10 +69,11 @@ class SeasonService
         foreach ($seasons as $position => $season) {
             if (0 != $position) {
                 $this->seasonRepository->delete($season);
+                continue;
             }
 
             if (null != $season->getDeletedAt()) {
-                $season->setDeletedAt();
+                $season->setDeletedAt(null);
             }
 
             $selectSeason = $season;
@@ -197,7 +198,7 @@ class SeasonService
             return false;
         }
 
-        $patchwork = $this->fileUploadService->setImgPatchwork($images);
+        $patchwork = $this->fileUploadService->setImgPatchwork($seadon, $images);
         if (!is_null($patchwork)) {
             $this->fileUploadService->setUploadedFile($patchwork, $season, 'backdropFile');
         }

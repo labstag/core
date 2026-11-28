@@ -135,7 +135,7 @@ class FileUploadService
         return number_format($bytes, 2) . ' ' . $units[$unitIndex];
     }
 
-    public function setImgPatchwork(array $files): ?string
+    public function setImgPatchwork(Season $season, array $files): ?string
     {
         if ([] === $files) {
             return null;
@@ -154,7 +154,7 @@ class FileUploadService
 
         $this->placeImagesOnCanvas($final, $files, $cellSize, $cols);
 
-        return $this->saveCanvas($final, $jpegQuality);
+        return $this->saveCanvas($season, $final, $jpegQuality);
     }
 
     public function setUploadedFile(?string $filePath, object $entity, string|PropertyPathInterface $type): void
@@ -275,9 +275,9 @@ class FileUploadService
         }
     }
 
-    private function saveCanvas(GdImage $gdImage, int $jpegQuality): ?string
+    private function saveCanvas(Season $season, GdImage $gdImage, int $jpegQuality): ?string
     {
-        $output = tempnam(sys_get_temp_dir(), 'poster_grid_');
+        $output = tempnam(sys_get_temp_dir(), 'poster_grid_'.$season->getId().'_');
         if (false === $output) {
             return null;
         }
