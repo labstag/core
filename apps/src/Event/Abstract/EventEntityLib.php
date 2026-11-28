@@ -110,6 +110,7 @@ abstract class EventEntityLib
         $this->updateEntityRedirection($object);
         $this->updateEntityParagraph($object);
         $this->initEntityMeta($object);
+        $this->updateEntityMeta($object);
         $this->updateEntityPage($object);
     }
 
@@ -146,6 +147,28 @@ abstract class EventEntityLib
         }
 
         $this->messageBus->dispatch(new StoryMessage($instance->getRefstory()->getId()));
+    }
+
+    protected function updateEntityMeta(object $instance): void
+    {
+        $reflectionClass = new ReflectionClass($instance);
+        if (!$reflectionClass->hasMethod('getMeta') || !$reflectionClass->hasMethod('getDeletedAt')) {
+            return;
+        }
+
+        if (null !== $instance->getDeletedAt()) {
+            return;
+        }
+
+        $meta = $instance->getMeta();
+        if (!$meta instanceof Meta) {
+            return;
+        }
+
+        $metaDeletedAt = method_exists($meta, 'getDeletedAt') ? $meta->getDeletedAt() : null;
+        if (null !== $metaDeletedAt) {
+            $meta->setDeletedAt();
+        }
     }
 
     protected function updateEntityMovie(object $instance): void

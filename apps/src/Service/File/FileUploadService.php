@@ -277,7 +277,7 @@ class FileUploadService
 
     private function saveCanvas(Season $season, GdImage $gdImage, int $jpegQuality): ?string
     {
-        $output = tempnam(sys_get_temp_dir(), 'poster_grid_'.$season->getId().'_');
+        $output = tempnam(sys_get_temp_dir(), 'poster_grid_' . $season->getId() . '_');
         if (false === $output) {
             return null;
         }
