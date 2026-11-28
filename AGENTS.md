@@ -94,6 +94,7 @@ Lint / quality:
 
 - Always use Git Flow (feature/develop/release/hotfix branches); never commit directly to `main`.
 - Never merge or push a merge without explicit user authorization.
+- After a release: merge `main` back into `develop`, push `develop`, and checkout `develop` so the working branch is `develop` again. Run `task labstag:docker:image` after the release.
 
 ## Gotchas
 
