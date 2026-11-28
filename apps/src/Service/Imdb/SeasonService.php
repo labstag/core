@@ -73,7 +73,7 @@ class SeasonService
             }
 
             if (null != $season->getDeletedAt()) {
-                $season->setDeletedAt();
+                $season->setDeletedAt(null);
             }
 
             $selectSeason = $season;
