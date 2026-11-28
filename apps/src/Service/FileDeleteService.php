@@ -21,7 +21,7 @@ class FileDeleteService
         private EntityManagerInterface $entityManager,
         private ParameterBagInterface $parameterBag,
     ) {
-        $this->listFile = $this->parameterBag->get('kernel.project_dir') . '/apps/private/file_delete_list.txt';
+        $this->listFile = $this->parameterBag->get('kernel.project_dir') . '/private/file_delete_list.txt';
     }
 
     public function add(string $filePath, int $delayMs = 120000): void
