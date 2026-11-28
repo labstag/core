@@ -55,6 +55,11 @@ class EpisodeService
         foreach ($episodes as $position => $episode) {
             if (0 != $position) {
                 $this->episodeRepository->delete($episode);
+                continue;
+            }
+
+            if (null != $episode->getDeletedAt()) {
+                $episode->setDeletedAt();
             }
 
             $selectEpisode = $episode;
