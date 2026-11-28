@@ -10,12 +10,11 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 final class FileDeleteMessage
 {
     public function __construct(
-        private string $filePath,
-    )
-    {
+        private ?string $filePath = null,
+    ) {
     }
 
-    public function getFilePath(): string
+    public function getFilePath(): ?string
     {
         return $this->filePath;
     }
