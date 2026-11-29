@@ -21,9 +21,8 @@ final class SeasonAllMessageHandler
     public function __invoke(SeasonAllMessage $seasonAllMessage): void
     {
         unset($seasonAllMessage);
-        $seasons                          = $this->seasonRepository->findAll();
-        foreach ($seasons as $season) {
-            $this->messageDispatcherService->dispatch(new SeasonMessage($season->getId()));
+        foreach ($this->seasonRepository->getAllIds() as $id) {
+            $this->messageDispatcherService->dispatch(new SeasonMessage((string) $id));
         }
     }
 }
