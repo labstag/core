@@ -21,9 +21,8 @@ final class StoryAllMessageHandler
     public function __invoke(StoryAllMessage $storyAllMessage): void
     {
         unset($storyAllMessage);
-        $stories                          = $this->storyRepository->findAll();
-        foreach ($stories as $story) {
-            $this->messageDispatcherService->dispatch(new StoryMessage($story->getId()));
+        foreach ($this->storyRepository->getAllIds() as $id) {
+            $this->messageDispatcherService->dispatch(new StoryMessage((string) $id));
         }
     }
 }
