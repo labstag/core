@@ -25,9 +25,9 @@ final class UpdatePersonsMessageHandler
     {
         unset($updatePersonsMessage);
         $threshold = new DateTimeImmutable('-7 days');
-        $persons   = $this->personRepository->findToUpdate($threshold);
-        foreach ($persons as $person) {
-            $this->messageDispatcherService->dispatch(new PersonMessage($person->getId()));
+        $personIds = $this->personRepository->findToUpdate($threshold);
+        foreach ($personIds as $personId) {
+            $this->messageDispatcherService->dispatch(new PersonMessage($personId));
         }
     }
 }
