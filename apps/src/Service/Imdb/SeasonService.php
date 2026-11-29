@@ -9,6 +9,7 @@ use Labstag\Entity\Episode;
 use Labstag\Entity\Season;
 use Labstag\Entity\Serie;
 use Labstag\Message\EpisodeMessage;
+use Labstag\Message\SeasonBackdropMessage;
 use Labstag\Repository\EpisodeRepository;
 use Labstag\Repository\SeasonRepository;
 use Labstag\Service\File\FileStorageService;
@@ -126,10 +127,11 @@ class SeasonService
         $statuses = [
             $this->updateSeason($season, $details),
             $this->updateImagePoster($season, $details),
-            $this->updateImageBackdrop($season),
             $this->updateCredits(),
             $this->updateEpisodes($season, $details),
         ];
+
+        $this->messageDispatcherService->dispatch(new SeasonBackdropMessage((string) $season->getId()));
 
         return in_array(true, $statuses, true);
     }
@@ -182,7 +184,7 @@ class SeasonService
         return true;
     }
 
-    private function updateImageBackdrop(Season $season): bool
+    public function updateBackdrop(Season $season): bool
     {
         $images           = [];
         foreach ($season->getEpisodes() as $episode) {

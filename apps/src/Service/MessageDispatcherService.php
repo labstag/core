@@ -17,6 +17,11 @@ class MessageDispatcherService
      */
     private array $dispatchedMessages = [];
 
+    /**
+     * @var array<string, \DateTimeImmutable>
+     */
+    private array $dispatchedDates = [];
+
     public function __construct(
         private MessageBusInterface $messageBus,
     )
@@ -35,10 +40,14 @@ class MessageDispatcherService
         $messageKey = $this->getMessageKey($message);
 
         if (!$forceDispatch && $this->isAlreadyDispatched($messageKey)) {
+            // Message déjà dispatché : on met juste à jour la date.
+            $this->dispatchedDates[$messageKey] = new \DateTimeImmutable();
+
             return;
         }
 
         $this->markAsDispatched($messageKey);
+        $this->dispatchedDates[$messageKey] = new \DateTimeImmutable();
         $this->messageBus->dispatch($message, $stamps);
     }
 
@@ -85,6 +94,7 @@ class MessageDispatcherService
     public function reset(): void
     {
         $this->dispatchedMessages = [];
+        $this->dispatchedDates    = [];
     }
 
     /**
