@@ -19,6 +19,17 @@ class PersonRepository extends RepositoryAbstract
         parent::__construct($registry, Person::class);
     }
 
+    /**
+     * @return list<string>
+     */
+    public function getAllIds(): array
+    {
+        $queryBuilder = $this->createQueryBuilder('p');
+        $queryBuilder->select('p.id');
+
+        return $queryBuilder->getQuery()->getSingleColumnResult();
+    }
+
     public function delete(object $entity): void
     {
         if ($entity instanceof Person) {
