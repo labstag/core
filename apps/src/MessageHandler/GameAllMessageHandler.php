@@ -21,9 +21,8 @@ final class GameAllMessageHandler
     public function __invoke(GameAllMessage $gameAllMessage): void
     {
         unset($gameAllMessage);
-        $games = $this->gameRepository->findAll();
-        foreach ($games as $game) {
-            $this->messageDispatcherService->dispatch(new GameMessage($game->getId()));
+        foreach ($this->gameRepository->getAllIds() as $id) {
+            $this->messageDispatcherService->dispatch(new GameMessage((string) $id));
         }
     }
 }
