@@ -21,9 +21,8 @@ final class CompanyAllMessageHandler
     public function __invoke(CompanyAllMessage $companyAllMessage): void
     {
         unset($companyAllMessage);
-        $companies                          = $this->companyRepository->findAll();
-        foreach ($companies as $company) {
-            $this->messageDispatcherService->dispatch(new CompanyMessage($company->getId()));
+        foreach ($this->companyRepository->getAllIds() as $id) {
+            $this->messageDispatcherService->dispatch(new CompanyMessage((string) $id));
         }
     }
 }
