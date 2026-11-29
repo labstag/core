@@ -46,6 +46,17 @@ class SeasonRepository extends RepositoryAbstract
         parent::delete($entity);
     }
 
+    /**
+     * @return list<string>
+     */
+    public function getAllIds(): array
+    {
+        $queryBuilder = $this->createQueryBuilder('s');
+        $queryBuilder->select('s.id');
+
+        return $queryBuilder->getQuery()->getSingleColumnResult();
+    }
+
     public function getAllActivateBySerie(Serie $serie): mixed
     {
         $data = new ArrayCollection();
