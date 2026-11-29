@@ -210,7 +210,7 @@ class CinemaGenerate
             $this->setMovie($page, $movieData, $locale, $images, $key);
         }
 
-        $patchwork = $this->fileService->setImgPatchwork($images);
+        $patchwork = $this->fileService->setImgPatchwork(null, $images);
         if (!is_null($patchwork)) {
             $this->fileService->setUploadedFile($patchwork, $page, 'imgFile');
         }

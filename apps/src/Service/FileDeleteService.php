@@ -4,23 +4,25 @@ declare(strict_types=1);
 
 namespace Labstag\Service;
 
-use Throwable;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Labstag\Message\FileDeleteMessage;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Messenger\Stamp\DelayStamp;
+use Throwable;
 
 class FileDeleteService
 {
+
     private string $listFile;
 
     public function __construct(
         private MessageBusInterface $messageBus,
         private EntityManagerInterface $entityManager,
         private ParameterBagInterface $parameterBag,
-    ) {
+    )
+    {
         $this->listFile = $this->parameterBag->get('kernel.project_dir') . '/private/file_delete_list.txt';
     }
 
@@ -71,14 +73,12 @@ class FileDeleteService
             $ids = [];
         }
 
-        if ($ids !== []) {
+        if ([] !== $ids) {
             try {
-                $availableAt = new DateTimeImmutable()
-                    ->modify('+' . intdiv($delayMs, 1000) . ' seconds')
-                    ->format('Y-m-d H:i:s');
+                $availableAt  = new DateTimeImmutable()->modify('+' . intdiv($delayMs, 1000) . ' seconds')->format('Y-m-d H:i:s');
                 $placeholders = implode(',', array_fill(0, count($ids), '?'));
                 $connection->executeStatement(
-                    "UPDATE messenger_messages SET available_at = ? WHERE id IN (" . $placeholders . ")",
+                    'UPDATE messenger_messages SET available_at = ? WHERE id IN (' . $placeholders . ')',
                     array_merge([$availableAt], $ids)
                 );
 

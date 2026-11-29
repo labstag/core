@@ -67,10 +67,9 @@ vich_uploader:
       uri_prefix: /uploads/episode
       upload_destination: episode.storage
       namer:
-        service: Vich\UploaderBundle\Naming\PropertyNamer
+        service: Labstag\Naming\SlugSuffixNamer
         options:
-          property: title
-          transliterate: true
+          property: number
       inject_on_load: false
       delete_on_update: true
       delete_on_remove: true

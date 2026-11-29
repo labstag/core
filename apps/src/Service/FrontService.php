@@ -27,7 +27,8 @@ class FrontService extends AbstractController
         protected ViewResolverService $viewResolverService,
         protected SiteService $siteService,
         protected RequestStack $requestStack,
-    ) {
+    )
+    {
     }
 
     public function errorView(): Response

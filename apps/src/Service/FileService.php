@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Labstag\Service;
 
 use Essence\Media;
+use Labstag\Entity\Season;
 use Labstag\Service\File\FileCleanupService;
 use Labstag\Service\File\FileImportService;
 use Labstag\Service\File\FileStorageService;
@@ -110,9 +111,9 @@ class FileService
         return null;
     }
 
-    public function setImgPatchwork(array $files): ?string
+    public function setImgPatchwork(?Season $season, array $files): ?string
     {
-        return $this->fileUploadService->setImgPatchwork($files);
+        return $this->fileUploadService->setImgPatchwork($season, $files);
     }
 
     public function setUploadedFile(string $filePath, object $entity, string|PropertyPathInterface $type): void

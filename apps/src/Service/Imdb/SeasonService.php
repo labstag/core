@@ -191,14 +191,19 @@ class SeasonService
                 continue;
             }
 
-            $images[] = $this->fileStorageService->getFileInAdapter('episode', $file);
+            $path = $this->fileStorageService->getFileInAdapter('episode', $file);
+            if (is_null($path)) {
+                continue;
+            }
+
+            $images[] = $path;
         }
 
         if ([] === $images) {
             return false;
         }
 
-        $patchwork = $this->fileUploadService->setImgPatchwork($seadon, $images);
+        $patchwork = $this->fileUploadService->setImgPatchwork($season, $images);
         if (!is_null($patchwork)) {
             $this->fileUploadService->setUploadedFile($patchwork, $season, 'backdropFile');
         }
