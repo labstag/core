@@ -21,11 +21,15 @@ final class UpdateSerieMessageHandler
     public function __invoke(UpdateSerieMessage $updateSerieMessage): void
     {
         unset($updateSerieMessage);
-        $series = $this->serieRepository->findBy(
-            ['inProduction' => true]
-        );
-        foreach ($series as $serie) {
-            $this->messageDispatcherService->dispatch(new SerieMessage($serie->getId()));
+        $ids = $this->serieRepository->createQueryBuilder('s')
+            ->select('s.id')
+            ->where('s.inProduction = :inProduction')
+            ->setParameter('inProduction', true)
+            ->getQuery()
+            ->getSingleColumnResult();
+
+        foreach ($ids as $id) {
+            $this->messageDispatcherService->dispatch(new SerieMessage((string) $id));
         }
     }
 }
