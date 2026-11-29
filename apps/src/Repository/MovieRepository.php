@@ -112,6 +112,17 @@ class MovieRepository extends RepositoryAbstract
         return $query->getResult();
     }
 
+    /**
+     * @return list<string>
+     */
+    public function getAllIds(): array
+    {
+        $queryBuilder = $this->createQueryBuilder('m');
+        $queryBuilder->select('m.id');
+
+        return $queryBuilder->getQuery()->getSingleColumnResult();
+    }
+
     public function getAllActivate(): mixed
     {
         $queryBuilder = $this->createQueryBuilder('m');

@@ -21,9 +21,8 @@ final class MovieAllMessageHandler
     public function __invoke(MovieAllMessage $movieAllMessage): void
     {
         unset($movieAllMessage);
-        $movies = $this->movieRepository->findAll();
-        foreach ($movies as $movie) {
-            $this->messageDispatcherService->dispatch(new MovieMessage($movie->getId()));
+        foreach ($this->movieRepository->getAllIds() as $id) {
+            $this->messageDispatcherService->dispatch(new MovieMessage((string) $id));
         }
     }
 }
