@@ -142,6 +142,17 @@ class SerieRepository extends RepositoryAbstract
         return $queryBuilder->getQuery()->getSingleColumnResult();
     }
 
+    /**
+     * @return list<string>
+     */
+    public function getAllIds(): array
+    {
+        $queryBuilder = $this->createQueryBuilder('s');
+        $queryBuilder->select('s.id');
+
+        return $queryBuilder->getQuery()->getSingleColumnResult();
+    }
+
     public function getAllActivate(): mixed
     {
         $queryBuilder = $this->getQueryBuilder();
