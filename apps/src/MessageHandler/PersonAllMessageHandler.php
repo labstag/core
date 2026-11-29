@@ -21,9 +21,8 @@ final class PersonAllMessageHandler
     public function __invoke(PersonAllMessage $personAllMessage): void
     {
         unset($personAllMessage);
-        $persons = $this->personRepository->findAll();
-        foreach ($persons as $person) {
-            $this->messageDispatcherService->dispatch(new PersonMessage($person->getId()));
+        foreach ($this->personRepository->getAllIds() as $id) {
+            $this->messageDispatcherService->dispatch(new PersonMessage((string) $id));
         }
     }
 }
