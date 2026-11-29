@@ -10,6 +10,7 @@ use Essence\Essence;
 use Essence\Media;
 use Exception;
 use GdImage;
+use Labstag\Entity\Season;
 use Labstag\Service\FileDeleteService;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
@@ -30,7 +31,8 @@ class FileUploadService
         private FileStorageService $fileStorageService,
         private FileDeleteService $fileDeleteService,
         private UploadHandlerInterface $uploadHandler,
-    ) {
+    )
+    {
     }
 
     public function asset(mixed $entity, string $field): string
@@ -132,7 +134,7 @@ class FileUploadService
         return number_format($bytes, 2) . ' ' . $units[$unitIndex];
     }
 
-    public function setImgPatchwork(Season $season, array $files): ?string
+    public function setImgPatchwork(?Season $season, array $files): ?string
     {
         if ([] === $files) {
             return null;
@@ -239,8 +241,12 @@ class FileUploadService
         return $files;
     }
 
-    private function loadImageFromFile(string $file): GdImage|false
+    private function loadImageFromFile(?string $file): GdImage|false
     {
+        if (null === $file) {
+            return false;
+        }
+
         $imgInfo = @getimagesize($file);
         if (false === $imgInfo || !isset($imgInfo['mime'])) {
             return false;
@@ -272,9 +278,10 @@ class FileUploadService
         }
     }
 
-    private function saveCanvas(Season $season, GdImage $gdImage, int $jpegQuality): ?string
+    private function saveCanvas(?Season $season, GdImage $gdImage, int $jpegQuality): ?string
     {
-        $output = tempnam(sys_get_temp_dir(), 'poster_grid_' . $season->getId() . '_');
+        $suffix = $season?->getId() ?? 'patchwork';
+        $output = tempnam(sys_get_temp_dir(), 'poster_grid_' . $suffix . '_');
         if (false === $output) {
             return null;
         }

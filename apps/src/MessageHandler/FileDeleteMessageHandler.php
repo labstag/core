@@ -13,7 +13,8 @@ final class FileDeleteMessageHandler
 {
     public function __construct(
         private FileDeleteService $fileDeleteService,
-    ) {
+    )
+    {
     }
 
     public function __invoke(FileDeleteMessage $fileDeleteMessage): void

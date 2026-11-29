@@ -11,7 +11,8 @@ final class FileDeleteMessage
 {
     public function __construct(
         private ?string $filePath = null,
-    ) {
+    )
+    {
     }
 
     public function getFilePath(): ?string
