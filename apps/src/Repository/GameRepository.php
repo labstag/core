@@ -18,6 +18,17 @@ class GameRepository extends RepositoryAbstract
         parent::__construct($registry, Game::class);
     }
 
+    /**
+     * @return list<string>
+     */
+    public function getAllIds(): array
+    {
+        $queryBuilder = $this->createQueryBuilder('g');
+        $queryBuilder->select('g.id');
+
+        return $queryBuilder->getQuery()->getSingleColumnResult();
+    }
+
     public function getAllActivate(): mixed
     {
         $queryBuilder = $this->createQueryBuilder('g');
