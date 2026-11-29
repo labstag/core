@@ -21,9 +21,8 @@ final class SagaAllMessageHandler
     public function __invoke(SagaAllMessage $sagaAllMessage): void
     {
         unset($sagaAllMessage);
-        $sagas                           = $this->sagaRepository->findAll();
-        foreach ($sagas as $saga) {
-            $this->messageDispatcherService->dispatch(new SagaMessage($saga->getId()));
+        foreach ($this->sagaRepository->getAllIds() as $id) {
+            $this->messageDispatcherService->dispatch(new SagaMessage((string) $id));
         }
     }
 }

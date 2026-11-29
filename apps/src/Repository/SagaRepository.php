@@ -49,6 +49,17 @@ class SagaRepository extends RepositoryAbstract
         return $query->getResult();
     }
 
+    /**
+     * @return list<string>
+     */
+    public function getAllIds(): array
+    {
+        $queryBuilder = $this->createQueryBuilder('s');
+        $queryBuilder->select('s.id');
+
+        return $queryBuilder->getQuery()->getSingleColumnResult();
+    }
+
     public function getAllActivate(): mixed
     {
         $queryBuilder = $this->createQueryBuilder('s');
