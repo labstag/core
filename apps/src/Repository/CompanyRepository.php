@@ -16,4 +16,15 @@ class CompanyRepository extends RepositoryAbstract
     {
         parent::__construct($registry, Company::class);
     }
+
+    /**
+     * @return list<string>
+     */
+    public function getAllIds(): array
+    {
+        $queryBuilder = $this->createQueryBuilder('c');
+        $queryBuilder->select('c.id');
+
+        return $queryBuilder->getQuery()->getSingleColumnResult();
+    }
 }
