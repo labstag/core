@@ -21,9 +21,8 @@ final class SerieAllMessageHandler
     public function __invoke(SerieAllMessage $serieAllMessage): void
     {
         unset($serieAllMessage);
-        $series                          = $this->serieRepository->findAll();
-        foreach ($series as $serie) {
-            $this->messageDispatcherService->dispatch(new SerieMessage($serie->getId()));
+        foreach ($this->serieRepository->getAllIds() as $id) {
+            $this->messageDispatcherService->dispatch(new SerieMessage((string) $id));
         }
     }
 }
