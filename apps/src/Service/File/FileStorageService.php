@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Labstag\Service\File;
 
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;

@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Labstag\Security\Voter;
 
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;

@@ -136,6 +136,35 @@ class SeasonService
         return in_array(true, $statuses, true);
     }
 
+    public function updateBackdrop(Season $season): bool
+    {
+        $images           = [];
+        foreach ($season->getEpisodes() as $episode) {
+            $file     = $episode->getImg();
+            if (is_null($file)) {
+                continue;
+            }
+
+            $path = $this->fileStorageService->getFileInAdapter('episode', $file);
+            if (is_null($path)) {
+                continue;
+            }
+
+            $images[] = $path;
+        }
+
+        if ([] === $images) {
+            return false;
+        }
+
+        $patchwork = $this->fileUploadService->setImgPatchwork($season, $images);
+        if (!is_null($patchwork)) {
+            $this->fileUploadService->setUploadedFile($patchwork, $season, 'backdropFile');
+        }
+
+        return true;
+    }
+
     private function cleanupTrashEpisodes(Season $season): void
     {
         $repository = $this->entityManager->getRepository(Episode::class);
@@ -180,35 +209,6 @@ class SeasonService
         }
 
         $this->cleanupTrashEpisodes($season);
-
-        return true;
-    }
-
-    public function updateBackdrop(Season $season): bool
-    {
-        $images           = [];
-        foreach ($season->getEpisodes() as $episode) {
-            $file     = $episode->getImg();
-            if (is_null($file)) {
-                continue;
-            }
-
-            $path = $this->fileStorageService->getFileInAdapter('episode', $file);
-            if (is_null($path)) {
-                continue;
-            }
-
-            $images[] = $path;
-        }
-
-        if ([] === $images) {
-            return false;
-        }
-
-        $patchwork = $this->fileUploadService->setImgPatchwork($season, $images);
-        if (!is_null($patchwork)) {
-            $this->fileUploadService->setUploadedFile($patchwork, $season, 'backdropFile');
-        }
 
         return true;
     }

@@ -14,6 +14,8 @@ use Rector\Php82\Rector\Class_\ReadOnlyClassRector;
 use Rector\Php83\Rector\ClassConst\AddTypeToConstRector;
 use Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector;
 use Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictSetUpRector;
+use Rector\TypeDeclaration\Rector\StmtsAwareInterface\DeclareStrictTypesRector;
+use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
 use Rector\ValueObject\PhpVersion;
 
 $configure = RectorConfig::configure();
@@ -59,6 +61,7 @@ $configure->withSkip(
         ReadOnlyPropertyRector::class,
         AddTypeToConstRector::class,
         ReadOnlyClassRector::class,
+        SafeDeclareStrictTypesRector::class
     ]
 );
 return $configure;

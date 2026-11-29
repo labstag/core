@@ -9,7 +9,8 @@ final class SeasonBackdropMessage
 {
     public function __construct(
         private string $season,
-    ) {
+    )
+    {
     }
 
     public function getSeason(): string

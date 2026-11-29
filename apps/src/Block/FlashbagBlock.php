@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Labstag\Block;
 
 use Labstag\Entity\FlashbagBlock as EntityFlashbagBlock;

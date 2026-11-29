@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Labstag\Twig\Runtime;
 
 use Twig\Extension\RuntimeExtensionInterface;

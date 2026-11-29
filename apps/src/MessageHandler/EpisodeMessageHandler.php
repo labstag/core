@@ -1,10 +1,9 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Labstag\MessageHandler;
 
 use Labstag\Entity\Episode;
+use Labstag\Entity\Season;
 use Labstag\Message\EpisodeMessage;
 use Labstag\Message\SeasonBackdropMessage;
 use Labstag\Repository\EpisodeRepository;
@@ -19,7 +18,8 @@ final class EpisodeMessageHandler
         private EpisodeService $episodeService,
         private EpisodeRepository $episodeRepository,
         private MessageDispatcherService $messageDispatcherService,
-    ) {
+    )
+    {
     }
 
     public function __invoke(EpisodeMessage $episodeMessage): void
@@ -34,7 +34,7 @@ final class EpisodeMessageHandler
         $this->episodeRepository->save($episode);
 
         $season = $episode->getRefseason();
-        if (null !== $season) {
+        if ($season instanceof Season) {
             $this->messageDispatcherService->dispatch(new SeasonBackdropMessage((string) $season->getId()));
         }
     }

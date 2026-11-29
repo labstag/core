@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Labstag\Paragraph;
 
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;

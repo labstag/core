@@ -2,8 +2,11 @@
 
 namespace Labstag\Service;
 
+use DateTimeImmutable;
+use Doctrine\ORM\EntityManagerInterface;
 use ReflectionClass;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Throwable;
 
 /**
  * Service de dispatch de messages avec déduplication.
@@ -13,17 +16,18 @@ class MessageDispatcherService
 {
 
     /**
+     * @var array<string, DateTimeImmutable>
+     */
+    private array $dispatchedDates = [];
+
+    /**
      * @var array<string, array<string, bool>>
      */
     private array $dispatchedMessages = [];
 
-    /**
-     * @var array<string, \DateTimeImmutable>
-     */
-    private array $dispatchedDates = [];
-
     public function __construct(
         private MessageBusInterface $messageBus,
+        private ?EntityManagerInterface $entityManager = null,
     )
     {
     }
@@ -41,13 +45,21 @@ class MessageDispatcherService
 
         if (!$forceDispatch && $this->isAlreadyDispatched($messageKey)) {
             // Message déjà dispatché : on met juste à jour la date.
-            $this->dispatchedDates[$messageKey] = new \DateTimeImmutable();
+            $this->dispatchedDates[$messageKey] = new DateTimeImmutable();
+
+            return;
+        }
+
+        // Vérifier en base qu'un message identique n'est pas déjà en attente.
+        if (!$forceDispatch && $this->isAlreadyInDatabase($message)) {
+            $this->markAsDispatched($messageKey);
+            $this->dispatchedDates[$messageKey] = new DateTimeImmutable();
 
             return;
         }
 
         $this->markAsDispatched($messageKey);
-        $this->dispatchedDates[$messageKey] = new \DateTimeImmutable();
+        $this->dispatchedDates[$messageKey] = new DateTimeImmutable();
         $this->messageBus->dispatch($message, $stamps);
     }
 
@@ -123,6 +135,38 @@ class MessageDispatcherService
         ksort($properties);
 
         return $className . '::' . md5(serialize($properties));
+    }
+
+    /**
+     * Vérifie en base (messenger_messages) qu'un message identique n'est pas déjà en attente.
+     */
+    private function isAlreadyInDatabase(object $message): bool
+    {
+        if (!$this->entityManager instanceof EntityManagerInterface) {
+            return false;
+        }
+
+        try {
+            $connection  = $this->entityManager->getConnection();
+            $shortClass  = substr(strrchr($message::class, '\\\\') ?: $message::class, 1);
+            $params      = ['%' . $shortClass . '%'];
+            $sql         = 'SELECT COUNT(*) FROM messenger_messages WHERE body LIKE ?';
+
+            $reflectionClass = new ReflectionClass($message);
+            foreach ($reflectionClass->getProperties() as $reflectionProperty) {
+                $value = $reflectionProperty->getValue($message);
+                if (is_scalar($value) || null === $value) {
+                    $params[] = '%' . $value . '%';
+                    $sql      .= ' AND body LIKE ?';
+                }
+            }
+
+            $count = $connection->fetchOne($sql, $params);
+
+            return 0 < (int) $count;
+        } catch (Throwable) {
+            return false;
+        }
     }
 
     /**

@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Labstag\FileStorage;
 
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
