@@ -129,6 +129,19 @@ class SerieRepository extends RepositoryAbstract
         return $query->getResult();
     }
 
+    /**
+     * @return list<string>
+     */
+    public function getIdsInProduction(): array
+    {
+        $queryBuilder = $this->createQueryBuilder('s');
+        $queryBuilder->select('s.id');
+        $queryBuilder->where('s.inProduction = :inProduction');
+        $queryBuilder->setParameter('inProduction', true);
+
+        return $queryBuilder->getQuery()->getSingleColumnResult();
+    }
+
     public function getAllActivate(): mixed
     {
         $queryBuilder = $this->getQueryBuilder();
