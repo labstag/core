@@ -21,14 +21,7 @@ final class UpdateSerieMessageHandler
     public function __invoke(UpdateSerieMessage $updateSerieMessage): void
     {
         unset($updateSerieMessage);
-        $ids = $this->serieRepository->createQueryBuilder('s')
-            ->select('s.id')
-            ->where('s.inProduction = :inProduction')
-            ->setParameter('inProduction', true)
-            ->getQuery()
-            ->getSingleColumnResult();
-
-        foreach ($ids as $id) {
+        foreach ($this->serieRepository->getIdsInProduction() as $id) {
             $this->messageDispatcherService->dispatch(new SerieMessage((string) $id));
         }
     }
