@@ -12,7 +12,7 @@ use Labstag\Service\ConfigurationService;
 use Labstag\Service\EtagCacheService;
 use Labstag\Service\FileService;
 use Labstag\Service\FrontService;
-use Labstag\Service\MessageDispatcherService;
+use Labstag\Service\FileDeleteService;
 use Labstag\Service\SitemapService;
 use Labstag\Service\SiteService;
 use Labstag\Service\SlugService;
@@ -40,7 +40,7 @@ final class FrontServiceTest extends TestCase
             [],
             $this->createStub(CacheService::class),
             $em,
-            $this->createStub(MessageDispatcherService::class),
+            $this->createStub(FileDeleteService::class),
             $this->createStub(FileService::class),
             $this->createStub(ConfigurationService::class),
             $this->createStub(SlugService::class),
