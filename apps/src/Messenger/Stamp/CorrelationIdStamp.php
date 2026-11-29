@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Labstag\Messenger\Stamp;
 
 use Symfony\Component\Messenger\Stamp\StampInterface;

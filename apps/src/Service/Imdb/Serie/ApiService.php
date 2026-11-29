@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Labstag\Service\Imdb\Serie;
 
 use DateTime;

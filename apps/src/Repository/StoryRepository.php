@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Labstag\Repository;
 
 use Doctrine\ORM\Query;
@@ -42,6 +40,15 @@ class StoryRepository extends RepositoryAbstract
         return $query->getSingleScalarResult();
     }
 
+    public function getAllActivate(): mixed
+    {
+        $queryBuilder = $this->getQueryBuilder();
+        $query        = $queryBuilder->getQuery();
+        $query->enableResultCache(3600, 'stories-activate');
+
+        return $query->getResult();
+    }
+
     /**
      * @return list<string>
      */
@@ -51,15 +58,6 @@ class StoryRepository extends RepositoryAbstract
         $queryBuilder->select('s.id');
 
         return $queryBuilder->getQuery()->getSingleColumnResult();
-    }
-
-    public function getAllActivate(): mixed
-    {
-        $queryBuilder = $this->getQueryBuilder();
-        $query        = $queryBuilder->getQuery();
-        $query->enableResultCache(3600, 'stories-activate');
-
-        return $query->getResult();
     }
 
     /**

@@ -129,17 +129,13 @@ class SerieRepository extends RepositoryAbstract
         return $query->getResult();
     }
 
-    /**
-     * @return list<string>
-     */
-    public function getIdsInProduction(): array
+    public function getAllActivate(): mixed
     {
-        $queryBuilder = $this->createQueryBuilder('s');
-        $queryBuilder->select('s.id');
-        $queryBuilder->where('s.inProduction = :inProduction');
-        $queryBuilder->setParameter('inProduction', true);
+        $queryBuilder = $this->getQueryBuilder();
+        $query        = $queryBuilder->getQuery();
+        $query->enableResultCache(600, 'serie_activate');
 
-        return $queryBuilder->getQuery()->getSingleColumnResult();
+        return $query->getResult();
     }
 
     /**
@@ -151,15 +147,6 @@ class SerieRepository extends RepositoryAbstract
         $queryBuilder->select('s.id');
 
         return $queryBuilder->getQuery()->getSingleColumnResult();
-    }
-
-    public function getAllActivate(): mixed
-    {
-        $queryBuilder = $this->getQueryBuilder();
-        $query        = $queryBuilder->getQuery();
-        $query->enableResultCache(600, 'serie_activate');
-
-        return $query->getResult();
     }
 
     public function getAllJsonFields(): array
@@ -228,6 +215,19 @@ class SerieRepository extends RepositoryAbstract
         ksort($countries);
 
         return $countries;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function getIdsInProduction(): array
+    {
+        $queryBuilder = $this->createQueryBuilder('s');
+        $queryBuilder->select('s.id');
+        $queryBuilder->where('s.inProduction = :inProduction');
+        $queryBuilder->setParameter('inProduction', true);
+
+        return $queryBuilder->getQuery()->getSingleColumnResult();
     }
 
     public function getQueryBuilder(): QueryBuilder

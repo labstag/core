@@ -2,13 +2,13 @@
 
 namespace Labstag\Naming;
 
-use Symfony\Component\PropertyAccess\PropertyAccessor;
-use Labstag\Entity\Story;
 use Labstag\Entity\Chapter;
 use Labstag\Entity\Episode;
 use Labstag\Entity\Season;
 use Labstag\Entity\Serie;
+use Labstag\Entity\Story;
 use Symfony\Component\PropertyAccess\PropertyAccess;
+use Symfony\Component\PropertyAccess\PropertyAccessor;
 use Throwable;
 use Vich\UploaderBundle\Exception\NameGenerationException;
 use Vich\UploaderBundle\Mapping\PropertyMappingInterface;

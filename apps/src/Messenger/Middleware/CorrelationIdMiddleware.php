@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Labstag\Messenger\Middleware;
 
 use Labstag\Messenger\Stamp\CorrelationIdStamp;

@@ -46,17 +46,6 @@ class SeasonRepository extends RepositoryAbstract
         parent::delete($entity);
     }
 
-    /**
-     * @return list<string>
-     */
-    public function getAllIds(): array
-    {
-        $queryBuilder = $this->createQueryBuilder('s');
-        $queryBuilder->select('s.id');
-
-        return $queryBuilder->getQuery()->getSingleColumnResult();
-    }
-
     public function getAllActivateBySerie(Serie $serie): mixed
     {
         $data = new ArrayCollection();
@@ -75,6 +64,17 @@ class SeasonRepository extends RepositoryAbstract
         $query->enableResultCache(3600, 'seasons-activate-serie-' . $serie->getId());
 
         return $query->getResult();
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function getAllIds(): array
+    {
+        $queryBuilder = $this->createQueryBuilder('s');
+        $queryBuilder->select('s.id');
+
+        return $queryBuilder->getQuery()->getSingleColumnResult();
     }
 
     public function getdeleteTrashBySerie(Serie $serie): array

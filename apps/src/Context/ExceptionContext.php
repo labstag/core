@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Labstag\Context;
 
 use Symfony\Component\ErrorHandler\Exception\FlattenException;

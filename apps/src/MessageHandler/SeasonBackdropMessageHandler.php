@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Labstag\MessageHandler;
 
 use Labstag\Entity\Season;
@@ -16,7 +14,8 @@ final class SeasonBackdropMessageHandler
     public function __construct(
         private SeasonService $seasonService,
         private SeasonRepository $seasonRepository,
-    ) {
+    )
+    {
     }
 
     public function __invoke(SeasonBackdropMessage $seasonBackdropMessage): void
