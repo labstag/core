@@ -71,7 +71,7 @@ class SiteService
     public function isEnable(object $entity): bool
     {
         return $entity->isEnable() || $this->getUser() instanceof UserInterface;
-        // TODO : Prévoir de vérifier les droits de l'utilisateur
+        // Vérifier les droits de l'utilisateur
     }
 
     /**

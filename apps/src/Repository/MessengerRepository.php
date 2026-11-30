@@ -33,6 +33,20 @@ class MessengerRepository extends ServiceEntityRepository
         return $total;
     }
 
+    public function countByMessageClass(): array
+    {
+        $rows = $this->createQueryBuilder('m')->select('m.messageClass AS class, COUNT(m.id) AS c')->groupBy('m.messageClass')->getQuery()->getArrayResult();
+
+        $out = [];
+        foreach ($rows as $row) {
+            if (is_string($row['class']) && '' !== $row['class']) {
+                $out[$row['class']] = (int) $row['c'];
+            }
+        }
+
+        return $out;
+    }
+
     public function countByStatus(): array
     {
         $rows = $this->createQueryBuilder('m')->select('m.status AS status, COUNT(m.id) AS c')->groupBy('m.status')->getQuery()->getArrayResult();

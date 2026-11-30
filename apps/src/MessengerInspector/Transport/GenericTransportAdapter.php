@@ -16,7 +16,7 @@ class GenericTransportAdapter implements TransportAdapterInterface
         return false;
     }
 
-    public function getFailedMessages(int $limit = 50): array
+    public function getFailedMessages(int $limit = 50): array // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
     {
         return [];
     }
@@ -29,7 +29,7 @@ class GenericTransportAdapter implements TransportAdapterInterface
         ];
     }
 
-    public function getMessages(int $limit = 50): array
+    public function getMessages(int $limit = 50): array // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
     {
         return [];
     }

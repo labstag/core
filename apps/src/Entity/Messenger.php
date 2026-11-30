@@ -5,9 +5,10 @@ namespace Labstag\Entity;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Labstag\Repository\MessengerRepository;
 use Symfony\Component\Uid\Ulid;
 
-#[ORM\Entity]
+#[ORM\Entity(repositoryClass: MessengerRepository::class)]
 #[ORM\Table(name: 'messenger')]
 #[ORM\Index(name: 'idx_messenger_correlation', columns: ['correlation_id'])]
 #[ORM\Index(name: 'idx_messenger_message_class', columns: ['message_class'])]

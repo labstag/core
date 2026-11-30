@@ -25,7 +25,7 @@ class DashboardCacheWarmupCommand extends Command
         parent::__construct();
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output): int
+    protected function execute(InputInterface $input, OutputInterface $output): int // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
     {
         $output->writeln('Warming up dashboard cache...');
 

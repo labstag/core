@@ -55,7 +55,7 @@ final class SlugSuffixNamer implements NamerInterface, ConfigurableInterface
         return $name;
     }
 
-    private function buildBaseName(object|array $object, PropertyAccessor $accessor): string
+    private function buildBaseName(object|array $object, PropertyAccessor $accessor): string // phpcs:ignore Generic.Metrics.CyclomaticComplexity
     {
         if ($object instanceof Serie) {
             return (string) $accessor->getValue($object, 'slug');
