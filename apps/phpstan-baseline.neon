@@ -1,0 +1,340 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Class Labstag\\DataFixtures\\PersonParagraph not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/DataFixtures/PageFixtures.php
+
+		-
+			message: '#^Access to undefined constant Doctrine\\ORM\\Query\\Lexer\:\:T_CLOSE_PARENTHESIS\.$#'
+			identifier: classConstant.notFound
+			count: 1
+			path: src/Doctrine/DQL/JsonContains.php
+
+		-
+			message: '#^Access to undefined constant Doctrine\\ORM\\Query\\Lexer\:\:T_COMMA\.$#'
+			identifier: classConstant.notFound
+			count: 1
+			path: src/Doctrine/DQL/JsonContains.php
+
+		-
+			message: '#^Access to undefined constant Doctrine\\ORM\\Query\\Lexer\:\:T_IDENTIFIER\.$#'
+			identifier: classConstant.notFound
+			count: 1
+			path: src/Doctrine/DQL/JsonContains.php
+
+		-
+			message: '#^Access to undefined constant Doctrine\\ORM\\Query\\Lexer\:\:T_OPEN_PARENTHESIS\.$#'
+			identifier: classConstant.notFound
+			count: 1
+			path: src/Doctrine/DQL/JsonContains.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/BanIp.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 3
+			path: src/Entity/Chapter.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Company.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Configuration.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 3
+			path: src/Entity/Edito.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Episode.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATE_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATE_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 1
+			path: src/Entity/Episode.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Game.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATE_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATE_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 1
+			path: src/Entity/Game.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/HttpErrorLogs.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Media.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 3
+			path: src/Entity/Memo.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Meta.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Movie.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATE_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATE_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 1
+			path: src/Entity/Movie.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Notification.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 3
+			path: src/Entity/Page.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Paragraph.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Person.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATE_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATE_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Person.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Platform.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 3
+			path: src/Entity/Post.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Redirection.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Saga.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Season.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATE_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATE_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 1
+			path: src/Entity/Season.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Serie.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATE_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATE_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Serie.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Star.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 3
+			path: src/Entity/Story.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Submission.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 2
+			path: src/Entity/Template.php
+
+		-
+			message: '''
+				#^Fetching deprecated class constant DATETIME_MUTABLE of class Doctrine\\DBAL\\Types\\Types\:
+				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
+			'''
+			identifier: classConstant.deprecated
+			count: 3
+			path: src/Entity/User.php
+
+		-
+			message: '#^Class Labstag\\Repository\\Casting not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/Repository/PersonRepository.php
+
+		-
+			message: '#^Class Labstag\\Repository\\Casting not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/Repository/SerieRepository.php

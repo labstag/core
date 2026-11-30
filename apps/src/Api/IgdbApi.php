@@ -131,7 +131,7 @@ class IgdbApi
                 $item->expiresAfter(86400);
                 // 24 hours cache
 
-                return $result ?? null;
+                return $result;
             },
             86400
         );

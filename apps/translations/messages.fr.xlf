@@ -2557,6 +2557,10 @@
         <source>Messages by class</source>
         <target>Messages par classe</target>
       </trans-unit>
+      <trans-unit id="ReqDataNotExist" resname="The requested data does not exist.">
+        <source>The requested data does not exist.</source>
+        <target>La donnée demandée n'existe pas.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -2,7 +2,6 @@
 
 namespace Labstag\Service\File;
 
-use Throwable;
 use DateTime;
 use DateTimeInterface;
 use Essence\Essence;
@@ -17,6 +16,7 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 use Symfony\Component\PropertyAccess\PropertyPathInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
+use Throwable;
 use Vich\UploaderBundle\Handler\UploadHandlerInterface;
 use Vich\UploaderBundle\Mapping\PropertyMappingFactoryInterface;
 
@@ -250,6 +250,7 @@ class FileUploadService
                 }
             } catch (Throwable) {
                 // retry
+                null;
             }
 
             usleep(200000);

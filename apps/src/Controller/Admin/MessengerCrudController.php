@@ -35,7 +35,7 @@ class MessengerCrudController extends CrudControllerAbstract
         return $crud;
     }
 
-    public function configureFields(string $pageName): iterable // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
+    public function configureFields(string $pageName): iterable // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter,Generic.Metrics.CyclomaticComplexity.TooHigh
     {
         yield IdField::new('id', new TranslatableMessage('ID'))->onlyOnDetail();
         yield TextField::new('queueName', new TranslatableMessage('Queue'));
