@@ -113,8 +113,8 @@ class FileService
         return $this->fileUploadService->setImgPatchwork($season, $files);
     }
 
-    public function setUploadedFile(string $filePath, object $entity, string|PropertyPathInterface $type): void
+    public function setUploadedFile(string $filePath, object $entity, string|PropertyPathInterface $type): bool
     {
-        $this->fileUploadService->setUploadedFile($filePath, $entity, $type);
+        return $this->fileUploadService->setUploadedFile($filePath, $entity, $type);
     }
 }

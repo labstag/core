@@ -22,9 +22,7 @@ class ImageService
             return false;
         }
 
-        $this->fileUploadService->setUploadedFile($backdrop, $movie, 'backdropFile');
-
-        return true;
+        return $this->fileUploadService->setUploadedFile($backdrop, $movie, 'backdropFile');
     }
 
     public function updateImagePoster(Movie $movie, array $details): bool
@@ -34,8 +32,6 @@ class ImageService
             return false;
         }
 
-        $this->fileUploadService->setUploadedFile($poster, $movie, 'posterFile');
-
-        return true;
+        return $this->fileUploadService->setUploadedFile($poster, $movie, 'posterFile');
     }
 }

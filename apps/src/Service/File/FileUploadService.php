@@ -2,6 +2,7 @@
 
 namespace Labstag\Service\File;
 
+use Throwable;
 use DateTime;
 use DateTimeInterface;
 use Essence\Essence;
@@ -15,6 +16,7 @@ use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 use Symfony\Component\PropertyAccess\PropertyPathInterface;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Vich\UploaderBundle\Handler\UploadHandlerInterface;
 use Vich\UploaderBundle\Mapping\PropertyMappingFactoryInterface;
 
@@ -29,6 +31,7 @@ class FileUploadService
         private FileStorageService $fileStorageService,
         private FileDeleteService $fileDeleteService,
         private UploadHandlerInterface $uploadHandler,
+        private HttpClientInterface $httpClient,
     )
     {
     }
@@ -154,22 +157,24 @@ class FileUploadService
         return $this->saveCanvas($season, $final, $jpegQuality);
     }
 
-    public function setUploadedFile(?string $filePath, object $entity, string|PropertyPathInterface $type): void
+    public function setUploadedFile(?string $filePath, object $entity, string|PropertyPathInterface $type): bool
     {
         $propertyAccessor = PropertyAccess::createPropertyAccessor();
         if (null === $filePath || '' === $filePath) {
             $propertyAccessor->setValue($entity, $type, null);
-            return;
+
+            return true;
         }
 
         try {
             // Si c'est une URL, télécharger le fichier localement
             if (filter_var($filePath, FILTER_VALIDATE_URL)) {
-                $tempPath = tempnam(sys_get_temp_dir(), 'download_' . $type . '_');
-                $content  = file_get_contents($filePath);
+                $tempPath = tempnam(sys_get_temp_dir(), 'download_' . (is_string($type) ? $type : 'file') . '_');
+                $content  = $this->downloadFromUrl($filePath);
                 if (false === $content) {
-                    $this->logger->error('Failed to download file from URL: ' . $filePath);
-                    throw new Exception('Failed to download file from URL: ' . $filePath);
+                    $this->logger->warning('Failed to download file from URL: ' . $filePath);
+
+                    return false;
                 }
 
                 file_put_contents($tempPath, $content);
@@ -191,13 +196,12 @@ class FileUploadService
             $this->uploadHandler->upload($entity, $type instanceof PropertyPathInterface ? (string) $type : $type);
 
             $this->fileDeleteService->add($filePath, 120_000);
+
+            return true;
         } catch (Exception $exception) {
             $this->logger->error('Error setting uploaded file: ' . $exception->getMessage());
-            throw new Exception(
-                'Error setting uploaded file: ' . $exception->getMessage(),
-                $exception->getCode(),
-                $exception
-            );
+
+            return false;
         }
     }
 
@@ -221,6 +225,37 @@ class FileUploadService
         imagefill($final, 0, 0, $white);
 
         return $final;
+    }
+
+    private function downloadFromUrl(string $url): string|false
+    {
+        // Prefer file_get_contents (fast path), retry with HttpClient on failure
+        for ($attempt = 0; 3 > $attempt; ++$attempt) {
+            $content = @file_get_contents($url);
+            if (false !== $content) {
+                return $content;
+            }
+
+            try {
+                $response = $this->httpClient->request(
+                    'GET',
+                    $url,
+                    [
+                        'headers' => ['User-Agent' => 'Labstag/1.0'],
+                        'timeout' => 15,
+                    ]
+                );
+                if (200 === $response->getStatusCode()) {
+                    return $response->getContent();
+                }
+            } catch (Throwable) {
+                // retry
+            }
+
+            usleep(200000);
+        }
+
+        return false;
     }
 
     private function fillGridFiles(array $files): array

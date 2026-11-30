@@ -164,8 +164,6 @@ class EpisodeService
             return false;
         }
 
-        $this->fileUploadService->setUploadedFile($poster, $episode, 'imgFile');
-
-        return true;
+        return $this->fileUploadService->setUploadedFile($poster, $episode, 'imgFile');
     }
 }
