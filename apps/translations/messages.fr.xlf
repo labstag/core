@@ -2545,6 +2545,10 @@
         <source>Messages</source>
         <target>Messages</target>
       </trans-unit>
+      <trans-unit id="MsgByClass" resname="Messages by class">
+        <source>Messages by class</source>
+        <target>Messages par classe</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

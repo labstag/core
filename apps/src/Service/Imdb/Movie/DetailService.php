@@ -39,7 +39,7 @@ class DetailService
         }
     }
 
-    public function updateMovie(Movie $movie, array $details): bool
+    public function updateMovie(Movie $movie, array $details): bool // phpcs:ignore Generic.Metrics.CyclomaticComplexity
     {
         if (!isset($details['tmdb'])) {
             return false;

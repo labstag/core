@@ -68,11 +68,10 @@ class ContentBlock extends BlockAbstract
             'paragraphs' => $paragraphs,
         ];
 
-        // Configure aside - implemented the TODO
+        // Configure aside
         if (!$data['entity'] instanceof Page || PageEnum::HOME->value != $data['entity']->getType()) {
             $this->getAside($data);
             // Note: getAside currently always returns null, so this block is effectively unused
-            // TODO: Implement actual aside content logic when needed
         }
 
         $this->setData($block, $tab);

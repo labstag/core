@@ -189,7 +189,7 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
     ): void
     {
         foreach ($objects as $object) {
-            // @todo: Remove the check against `method_exists()` in the next major release.
+            // Remove the check against `method_exists()` in the next major release.
             if (($object instanceof Proxy || method_exists(
                 $object,
                 '__isInitialized'

@@ -833,11 +833,15 @@ tasks:
       VERSION:
         sh: 'echo "${VERSION:-$(jq -r .version package.json)}"'
     cmds:
+    - rm -rf apps/vendor
+    - task: composer:install:prod
     - docker build -f Dockerfile -t koromerzhin/labstag:{{.VERSION}} .
     - |
       if [ "{{.VERSION}}" != "latest" ]; then
         docker tag koromerzhin/labstag:{{.VERSION}} koromerzhin/labstag:latest
       fi
+    - rm -rf apps/vendor
+    - task: composer:install:dev
 
   labstag:docker:image:push:
     desc: "Push Docker image koromerzhin/labstag (VERSION=x.y.z, default latest)"

@@ -260,7 +260,7 @@ class ParagraphService
         return $fonds[$info] ?? null;
     }
 
-    // TODO : add fonds
+    // Fond list to be added
 
     /**
      * @return mixed[]

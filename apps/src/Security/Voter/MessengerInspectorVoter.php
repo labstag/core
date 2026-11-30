@@ -23,7 +23,7 @@ class MessengerInspectorVoter extends Voter
 
     public const VIEW_PAYLOAD = 'MESSENGER_INSPECTOR_VIEW_PAYLOAD';
 
-    protected function supports(string $attribute, mixed $subject): bool
+    protected function supports(string $attribute, mixed $subject): bool // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
     {
         return in_array(
             $attribute,
@@ -40,7 +40,7 @@ class MessengerInspectorVoter extends Voter
         );
     }
 
-    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
+    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
     {
         $user = $token->getUser();
         if (!$user instanceof UserInterface) {

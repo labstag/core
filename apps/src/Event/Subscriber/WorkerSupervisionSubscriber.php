@@ -27,7 +27,7 @@ class WorkerSupervisionSubscriber implements EventSubscriberInterface
         ];
     }
 
-    public function onFailed(WorkerMessageFailedEvent $event): void
+    public function onFailed(WorkerMessageFailedEvent $event): void // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
     {
         $key    = $this->key();
         $data   = $this->cache->get(
@@ -45,7 +45,7 @@ class WorkerSupervisionSubscriber implements EventSubscriberInterface
         $this->cache->get($key, fn (): array => $data);
     }
 
-    public function onHandled(WorkerMessageHandledEvent $event): void
+    public function onHandled(WorkerMessageHandledEvent $event): void // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
     {
         $key    = $this->key();
         $data   = $this->cache->get(
@@ -63,7 +63,7 @@ class WorkerSupervisionSubscriber implements EventSubscriberInterface
         $this->cache->get($key, fn (): array => $data);
     }
 
-    public function onStarted(WorkerStartedEvent $event): void
+    public function onStarted(WorkerStartedEvent $event): void // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
     {
         $key    = $this->key();
         $this->cache->get(
@@ -78,7 +78,7 @@ class WorkerSupervisionSubscriber implements EventSubscriberInterface
         );
     }
 
-    public function onStopped(WorkerStoppedEvent $event): void
+    public function onStopped(WorkerStoppedEvent $event): void // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
     {
         $key    = $this->key();
         $data   = $this->cache->get(
