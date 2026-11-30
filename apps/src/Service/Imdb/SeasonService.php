@@ -8,7 +8,6 @@ use Labstag\Api\TheMovieDbApi;
 use Labstag\Entity\Season;
 use Labstag\Entity\Serie;
 use Labstag\Message\EpisodeMessage;
-use Labstag\Message\SeasonBackdropMessage;
 use Labstag\Repository\SeasonRepository;
 use Labstag\Service\File\FileStorageService;
 use Labstag\Service\File\FileUploadService;
@@ -143,8 +142,6 @@ class SeasonService
             $this->updateImagePoster($season, $details),
             $this->updateEpisodes($season, $details),
         ];
-
-        $this->messageDispatcherService->dispatch(new SeasonBackdropMessage((string) $season->getId()));
 
         return in_array(true, $statuses, true);
     }
