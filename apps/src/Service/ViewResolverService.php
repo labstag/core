@@ -109,7 +109,6 @@ class ViewResolverService
 
     /**
      * @param mixed[] $data
-     *
      * @return mixed[]
      */
     private function getBlocks(array $data, bool $disable): array

@@ -78,12 +78,29 @@ class EpisodeService
         return $selectEpisode;
     }
 
-    public function getEpisodes(Season $season): array
+    public function getEpisodes(array $episodeData, Season $season): array
     {
-        return $this->episodeRepository->findBy(
+        $old = $this->episodeRepository->findBy(
             ['refseason' => $season],
             ['number' => 'ASC']
         );
+
+        $episodes = [];
+        foreach ($episodeData as $data) {
+            $episode           = $this->getEpisode($season, $data);
+            $number            = $data['episode_number'];
+            $episodes[$number] = $episode;
+        }
+
+        foreach ($old as $episode) {
+            $number = $episode->getNumber();
+            if (!isset($episodes[$number])) {
+                $this->episodeRepository->delete($episode);
+            }
+        }
+
+        return $episodes;
+
     }
 
     public function save(Episode $episode): void
@@ -111,36 +128,9 @@ class EpisodeService
 
     private function updateCredits(Episode $episode, array $details): bool
     {
-        $cast = [];
-        $crew = [];
+        $casting = $this->personService->getCasting($details);
 
-        if (isset($details['credits']['cast']) && is_array($details['credits']['cast'])) {
-            foreach ($details['credits']['cast'] as $c) {
-                $person = $this->personService->getPerson($c);
-                $cast[] = [
-                    'personId'  => $person->getId(),
-                    'character' => $c['character'] ?? null,
-                ];
-            }
-        }
-
-        if (isset($details['credits']['crew']) && is_array($details['credits']['crew'])) {
-            foreach ($details['credits']['crew'] as $c) {
-                $person = $this->personService->getPerson($c);
-                $crew[] = [
-                    'personId'   => $person->getId(),
-                    'department' => $c['department'] ?? null,
-                    'job'        => $c['job'] ?? null,
-                ];
-            }
-        }
-
-        $episode->setCasting(
-            [
-                'cast' => $cast,
-                'crew' => $crew,
-            ]
-        );
+        $episode->setCasting($casting);
 
         return true;
     }

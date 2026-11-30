@@ -12,12 +12,10 @@ class TmdbMoviesApi extends AbstractTmdbApi
 {
     /**
      * Discover movies with filters.
-     *
      * @param array<string, mixed> $filters  Optional filters (genre, year, etc.)
      * @param string|null          $language Language (e.g., 'en-US', 'fr-FR')
      * @param string|null          $region   Region (ISO 3166-1 code)
      * @param int                  $page     Page number
-     *
      * @return array<string, mixed>|null
      */
     public function discover(
@@ -89,9 +87,7 @@ class TmdbMoviesApi extends AbstractTmdbApi
 
     /**
      * Get movie credits (cast and crew).
-     *
      * @param string|null $language Language (e.g., 'en-US', 'fr-FR')
-     *
      * @return array<string, mixed>|null
      */
     public function getCredits(string $movieId, ?string $language = null): ?array
@@ -132,10 +128,8 @@ class TmdbMoviesApi extends AbstractTmdbApi
 
     /**
      * Get movie details by ID.
-     *
      * @param string|null $language         Language (e.g., 'en-US', 'fr-FR')
      * @param string|null $appendToResponse Comma-separated list of sub-requests (credits,images,videos,etc.)
-     *
      * @return array<string, mixed>|null
      */
     public function getDetails(string $movieId, ?string $language = null, ?string $appendToResponse = null): ?array
@@ -171,9 +165,7 @@ class TmdbMoviesApi extends AbstractTmdbApi
 
     /**
      * Get movie images.
-     *
      * @param string|null $includeImageLanguage Comma-separated list of languages (e.g., 'en,fr,null')
-     *
      * @return array<string, mixed>|null
      */
     public function getImages(string $movieId, ?string $includeImageLanguage = null): ?array
@@ -208,9 +200,7 @@ class TmdbMoviesApi extends AbstractTmdbApi
 
     /**
      * Get movie collection details.
-     *
      * @param string|null $language     Language (e.g., 'en-US', 'fr-FR')
-     *
      * @return array<string, mixed>|null
      */
     public function getMovieCollection(string $collectionId, ?string $language = null): ?array
@@ -283,7 +273,6 @@ class TmdbMoviesApi extends AbstractTmdbApi
 
     /**
      * @param array<string, mixed> $additionalFilters Additional query parameters
-     *
      * @return array<string, mixed>|null
      */
     public function getMovieRecommendations(string $movieId, array $additionalFilters = []): ?array
@@ -314,7 +303,6 @@ class TmdbMoviesApi extends AbstractTmdbApi
 
     /**
      * Get movie release dates.
-     *
      * @return array<string, mixed>|null
      */
     public function getMovieReleasesDates(string $movieId): ?array
@@ -348,9 +336,7 @@ class TmdbMoviesApi extends AbstractTmdbApi
 
     /**
      * Get similar movies.
-     *
      * @param array<string, mixed> $additionalFilters Additional query parameters (language, page)
-     *
      * @return array<string, mixed>|null
      */
     public function getMovieSimilar(string $movieId, array $additionalFilters = []): ?array
@@ -381,11 +367,9 @@ class TmdbMoviesApi extends AbstractTmdbApi
 
     /**
      * Get popular movies.
-     *
      * @param int         $page     Page number
      * @param string|null $language Language (e.g., 'en-US', 'fr-FR')
      * @param string|null $region   Region (ISO 3166-1 code)
-     *
      * @return array<string, mixed>|null
      */
     public function getPopular(int $page = 1, ?string $language = null, ?string $region = null): ?array
@@ -424,9 +408,7 @@ class TmdbMoviesApi extends AbstractTmdbApi
 
     /**
      * Get movie videos/trailers.
-     *
      * @param string|null $language Language (e.g., 'en-US', 'fr-FR')
-     *
      * @return array<string, mixed>|null
      */
     public function getVideos(string $movieId, ?string $language = null): ?array
@@ -461,13 +443,11 @@ class TmdbMoviesApi extends AbstractTmdbApi
 
     /**
      * Search for movies.
-     *
      * @param int         $page               Page number
      * @param string|null $language           Language (e.g., 'en-US', 'fr-FR')
      * @param string|null $region             Region (ISO 3166-1 code)
      * @param bool|null   $includeAdult       Include adult content
      * @param int|null    $year               Primary release year
-     *
      * @return array<string, mixed>|null
      */
     public function search(

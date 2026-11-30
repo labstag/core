@@ -11,7 +11,6 @@ class TrashStatsService
 {
     /**
      * @param array<string, string> $controllers
-     *
      * @return array<int, array{label: TranslatableMessage, count: int, url: string}>
      */
     public function getTrashItems(array $controllers, EntityManagerInterface $entityManager, AdminUrlGeneratorInterface $urlGenerator): array

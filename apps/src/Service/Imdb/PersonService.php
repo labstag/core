@@ -21,14 +21,36 @@ class PersonService
     {
     }
 
+    public function getCasting(array $data): array
+    {
+        $casting = [];
+        foreach ($data['credits'] as $type => $credits) {
+            foreach ($credits['cast'] ?? [] as $credit) {
+                $person           = $this->getPerson($credit);
+                $casting[$type][] = [
+                    'personId'  => $person->getId(),
+                    'character' => $credit['character'] ?? null,
+                ];
+            }
+        }
+
+        return $casting;
+    }
+
     public function getPerson(array $data): Person
     {
+        $filters = $this->entityManager->getFilters();
+        if ($filters->has('softdeleteable') && $filters->isEnabled('softdeleteable')) {
+            $filters->disable('softdeleteable');
+        }
+
         $entityRepository = $this->entityManager->getRepository(Person::class);
         $person           = $entityRepository->findOneBy(
             [
                 'tmdb' => $data['id'],
             ]
         );
+
         if (!$person instanceof Person) {
             $person = new Person();
             $person->setEnable(true);

@@ -133,7 +133,6 @@ class MenuItemFactory
 
     /**
      * @param array<string, array<string, string>> $controllers
-     *
      * @return array<string, CrudMenuItem>
      */
     private function createMenuItems(array $controllers, TranslatableMessage $translatableMessage, string $icon): array

@@ -84,7 +84,6 @@ class FileService
 
     /**
      * @param mixed[]|object $entity
-     *
      * @return mixed[]
      */
     public function getMappingForEntity(object|array $entity): array

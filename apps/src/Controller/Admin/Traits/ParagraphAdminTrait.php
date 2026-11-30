@@ -13,9 +13,9 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * Trait isolating paragraph management in admin.
  * It assumes that the consuming class has methods:
- *   - getRepository(): RepositoryAbstract
- *   - render(string $view, array $params = []): Response
- *   - redirect(string $url): RedirectResponse.
+ * - getRepository(): RepositoryAbstract
+ * - render(string $view, array $params = []): Response
+ * - redirect(string $url): RedirectResponse.
  */
 trait ParagraphAdminTrait
 {

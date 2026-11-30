@@ -10,9 +10,7 @@ trait ParagraphProcessingTrait
 {
     /**
      * Process paragraphs for blocks that handle paragraph collections.
-     *
      * @param mixed[] $data
-     *
      * @return mixed[]|null Returns processed paragraphs or null if no paragraphs found
      */
     protected function processParagraphs(Block $block, array $data, bool $disable): ?array
@@ -55,7 +53,6 @@ trait ParagraphProcessingTrait
 
     /**
      * Validate that required data exists for paragraph processing.
-     *
      * @param mixed[] $data
      */
     protected function validateParagraphData(array $data): bool

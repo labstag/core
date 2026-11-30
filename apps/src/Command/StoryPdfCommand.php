@@ -13,7 +13,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Translation\TranslatableMessage;
 
-#[AsCommand(name: 'labstag:story-pdf', description: 'Generate PDF for story',)]
+#[AsCommand(name: 'labstag:story-pdf', description: 'Generate PDF for story')]
 class StoryPdfCommand
 {
     public function __construct(

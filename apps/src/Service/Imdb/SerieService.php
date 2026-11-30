@@ -2,16 +2,12 @@
 
 namespace Labstag\Service\Imdb;
 
-use Doctrine\ORM\EntityManagerInterface;
-use Labstag\Entity\Season;
 use Labstag\Entity\Serie;
 use Labstag\Message\SeasonMessage;
-use Labstag\Repository\SeasonRepository;
 use Labstag\Repository\SerieRepository;
 use Labstag\Service\Imdb\Serie\ApiService;
 use Labstag\Service\Imdb\Serie\CategoryService as SerieCategoryService;
 use Labstag\Service\Imdb\Serie\CompanyService as SerieCompanyService;
-use Labstag\Service\Imdb\Serie\CreditService;
 use Labstag\Service\Imdb\Serie\DetailService;
 use Labstag\Service\Imdb\Serie\ImageService;
 use Labstag\Service\MessageDispatcherService;
@@ -31,13 +27,12 @@ class SerieService
 
     public function __construct(
         private MessageDispatcherService $messageDispatcherService,
-        private EntityManagerInterface $entityManager,
+        private PersonService $personService,
         private SeasonService $seasonService,
         private SerieRepository $serieRepository,
         private ApiService $apiService,
         private ImageService $imageService,
         private DetailService $detailService,
-        private CreditService $creditService,
         private SerieCategoryService $categoryService,
         private SerieCompanyService $companyService,
     )
@@ -127,65 +122,18 @@ class SerieService
             $this->categoryService->updateCategory($serie, $details),
             $this->detailService->updateTrailer($serie, $details),
             $this->companyService->updateCompany($serie, $details),
-            $this->creditService->updateCredits($serie, $details),
+            $this->updateCredits($serie, $details),
             $this->updateSeasons($serie, $details),
         ];
 
         return in_array(true, $statuses, true);
     }
 
-    private function cleanupTrashSerie(Serie $serie): void
+    private function updateCredits(Serie $serie, array $details): bool
     {
-        $repository = $this->entityManager->getRepository(Season::class);
-        if (!$repository instanceof SeasonRepository) {
-            return;
-        }
+        $casting = $this->personService->getCasting($details);
 
-        $filters = $this->entityManager->getFilters();
-        if ($filters->has('softdeleteable') && $filters->isEnabled('softdeleteable')) {
-            $filters->disable('softdeleteable');
-        }
-
-        $paragraphs = $repository->getdeleteTrashBySerie($serie);
-        foreach ($paragraphs as $paragraph) {
-            $this->entityManager->remove($paragraph);
-        }
-
-        $this->entityManager->flush();
-        if ($filters->has('softdeleteable') && !$filters->isEnabled('softdeleteable')) {
-            $filters->enable('softdeleteable');
-        }
-    }
-
-    /**
-     * @param array<string, mixed> $details
-     */
-    /**
-     * @param array<string, mixed> $details
-     */
-    /**
-     * @param array<string, mixed> $details
-     */
-    /**
-     * @param array<string, mixed> $details
-     */
-    private function updateSeasons(Serie $serie, array $details): bool
-    {
-        if (isset($details['tmdb']['seasons']) && is_array($details['tmdb']['seasons'])) {
-            foreach ($details['tmdb']['seasons'] as $seasonData) {
-                $season = $this->seasonService->getSeason($serie, $seasonData);
-                if ($season instanceof Season) {
-                    $this->seasonService->save($season);
-                }
-            }
-        }
-
-        $seasons = $this->seasonService->getSeasons($serie);
-        foreach ($seasons as $season) {
-            $this->messageDispatcherService->dispatch(new SeasonMessage($season->getId()));
-        }
-
-        $this->cleanupTrashSerie($serie);
+        $serie->setCasting($casting);
 
         return true;
     }
@@ -193,7 +141,15 @@ class SerieService
     /**
      * @param array<string, mixed> $details
      */
-    /**
-     * @param array<string, mixed> $details
-     */
+    private function updateSeasons(Serie $serie, array $details): bool
+    {
+        $seasonData = (isset($details['tmdb']['seasons']) && is_array($details['tmdb']['seasons'])) ? $details['tmdb']['seasons'] : [];
+        $seasons    = $this->seasonService->getSeasons($seasonData, $serie);
+        foreach ($seasons as $season) {
+            $this->messageDispatcherService->dispatch(new SeasonMessage($season->getId()));
+        }
+
+        return true;
+    }
+
 }

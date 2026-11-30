@@ -114,7 +114,6 @@ class SerieRepository extends RepositoryAbstract
 
     /**
      * @param array<string> $excludedImdbIds
-     *
      * @return list<Serie>
      */
     public function findSeriesNotInImdbList(array $excludedImdbIds = []): array

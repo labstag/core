@@ -25,9 +25,7 @@ abstract class AbstractTmdbApi
 
     /**
      * Helper method to build query parameters.
-     *
      * @param array<string, mixed> $params Parameters to filter and encode
-     *
      * @return string Query string
      */
     protected function buildQueryParams(array $params): string
@@ -39,10 +37,8 @@ abstract class AbstractTmdbApi
 
     /**
      * Generic cache wrapper for API requests.
-     *
      * @param callable $callback     Function to execute if cache miss
      * @param int      $cacheTimeout Cache timeout in seconds
-     *
      * @return array<string, mixed>|null
      */
     protected function getCached(string $cacheKey, callable $callback, int $cacheTimeout = 60): ?array
@@ -52,7 +48,6 @@ abstract class AbstractTmdbApi
 
     /**
      * Make authenticated HTTP request to TMDB API.
-     *
      * @return array<string, mixed>|null
      */
     protected function makeRequest(string $url): ?array

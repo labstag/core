@@ -12,11 +12,9 @@ class TmdbOtherApi extends AbstractTmdbApi
 {
     /**
      * Find content by external ID (IMDB).
-     *
      * @param string      $externalId     External ID (e.g., IMDB ID)
      * @param string|null $language       Language (e.g., 'en-US', 'fr-FR')
      * @param string      $externalSource External source ('imdb_id', 'freebase_mid', etc.)
-     *
      * @return array<string, mixed>|null
      */
     public function findByImdb(string $externalId, ?string $language = null, string $externalSource = 'imdb_id'): ?array
@@ -58,7 +56,6 @@ class TmdbOtherApi extends AbstractTmdbApi
 
     /**
      * Get company details by ID.
-     *
      * @return array<string, mixed>|null
      */
     public function getCompanyDetails(string $companyId): ?array

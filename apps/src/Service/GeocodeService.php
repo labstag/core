@@ -47,7 +47,6 @@ class GeocodeService
 
     /**
      * @param mixed[] $csv
-     *
      * @return mixed[]
      */
     public function tables(array $csv): array

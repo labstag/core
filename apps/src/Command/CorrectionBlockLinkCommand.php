@@ -11,7 +11,7 @@ use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'correction:block:link', description: 'Add a short description for your command',)]
+#[AsCommand(name: 'correction:block:link', description: 'Add a short description for your command')]
 class CorrectionBlockLinkCommand
 {
     public function __construct(

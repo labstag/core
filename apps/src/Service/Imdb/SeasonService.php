@@ -5,12 +5,10 @@ namespace Labstag\Service\Imdb;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Labstag\Api\TheMovieDbApi;
-use Labstag\Entity\Episode;
 use Labstag\Entity\Season;
 use Labstag\Entity\Serie;
 use Labstag\Message\EpisodeMessage;
 use Labstag\Message\SeasonBackdropMessage;
-use Labstag\Repository\EpisodeRepository;
 use Labstag\Repository\SeasonRepository;
 use Labstag\Service\File\FileStorageService;
 use Labstag\Service\File\FileUploadService;
@@ -83,12 +81,28 @@ class SeasonService
         return $selectSeason;
     }
 
-    public function getSeasons(Serie $serie): array
+    public function getSeasons(array $seasonData, Serie $serie): array
     {
-        return $this->seasonRepository->findBy(
+        $old = $this->seasonRepository->findBy(
             ['refserie' => $serie],
             ['number' => 'ASC']
         );
+
+        $seasons = [];
+        foreach ($seasonData as $data) {
+            $season           = $this->getSeason($serie, $data);
+            $number           = $data['season_number'];
+            $seasons[$number] = $season;
+        }
+
+        foreach ($old as $season) {
+            $number = $season->getNumber();
+            if (!isset($seasons[$number])) {
+                $this->seasonRepository->delete($season);
+            }
+        }
+
+        return $seasons;
     }
 
     /**
@@ -127,7 +141,6 @@ class SeasonService
         $statuses = [
             $this->updateSeason($season, $details),
             $this->updateImagePoster($season, $details),
-            $this->updateCredits(),
             $this->updateEpisodes($season, $details),
         ];
 
@@ -165,50 +178,13 @@ class SeasonService
         return true;
     }
 
-    private function cleanupTrashEpisodes(Season $season): void
-    {
-        $repository = $this->entityManager->getRepository(Episode::class);
-        if (!$repository instanceof EpisodeRepository) {
-            return;
-        }
-
-        $filters = $this->entityManager->getFilters();
-        if ($filters->has('softdeleteable') && $filters->isEnabled('softdeleteable')) {
-            $filters->disable('softdeleteable');
-        }
-
-        $episodes = $repository->getdeleteTrashBySeason($season);
-        foreach ($episodes as $episode) {
-            $this->entityManager->flush();
-            $this->entityManager->remove($episode);
-        }
-
-        $this->entityManager->flush();
-        if ($filters->has('softdeleteable') && !$filters->isEnabled('softdeleteable')) {
-            $filters->enable('softdeleteable');
-        }
-    }
-
-    private function updateCredits(): bool
-    {
-        return true;
-    }
-
     private function updateEpisodes(Season $season, array $details): bool
     {
-        if (isset($details['tmdb']['episodes']) && is_array($details['tmdb']['episodes'])) {
-            foreach ($details['tmdb']['episodes'] as $episodeData) {
-                $episode = $this->episodeService->getEpisode($season, $episodeData);
-                $this->episodeService->save($episode);
-            }
-        }
-
-        $episodes = $this->episodeService->getEpisodes($season);
+        $episodeData = (isset($details['tmdb']['episodes']) && is_array($details['tmdb']['episodes'])) ? $details['tmdb']['episodes'] : [];
+        $episodes    = $this->episodeService->getEpisodes($episodeData, $season);
         foreach ($episodes as $episode) {
             $this->messageDispatcherService->dispatch(new EpisodeMessage($episode->getId()));
         }
-
-        $this->cleanupTrashEpisodes($season);
 
         return true;
     }

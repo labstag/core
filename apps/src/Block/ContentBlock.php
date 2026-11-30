@@ -97,7 +97,6 @@ class ContentBlock extends BlockAbstract
 
     /**
      * Get aside content for the page.
-     *
      * @param mixed[] $data
      */
     private function getAside(array $data): null

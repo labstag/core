@@ -17,7 +17,7 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-#[AsCommand(name: 'labstag:execute:message', description: 'Execute selected messages',)]
+#[AsCommand(name: 'labstag:execute:message', description: 'Execute selected messages')]
 class ExecuteMessageCommand
 {
     public function __construct(

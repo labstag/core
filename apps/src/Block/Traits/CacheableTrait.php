@@ -28,7 +28,6 @@ trait CacheableTrait
 
     /**
      * Get cached value or compute and cache it.
-     *
      * @param callable $callback Function to compute the value if not cached
      */
     protected function getCached(string $key, callable $callback): mixed
