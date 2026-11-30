@@ -12,11 +12,9 @@ class TmdbTvApi extends AbstractTmdbApi
 {
     /**
      * Discover TV series with filters.
-     *
      * @param array<string, mixed> $filters  Optional filters (genre, year, etc.)
      * @param string|null          $language Language (e.g., 'en-US', 'fr-FR')
      * @param int                  $page     Page number
-     *
      * @return array<string, mixed>|null
      */
     public function discover(array $filters = [], ?string $language = null, int $page = 1): ?array
@@ -71,10 +69,8 @@ class TmdbTvApi extends AbstractTmdbApi
 
     /**
      * Get TV series credits (cast and crew).
-     *
      * @param string      $seriesId TV series ID
      * @param string|null $language Language (e.g., 'en-US', 'fr-FR')
-     *
      * @return array<string, mixed>|null
      */
     public function getCredits(string $seriesId, ?string $language = null): ?array
@@ -111,11 +107,9 @@ class TmdbTvApi extends AbstractTmdbApi
 
     /**
      * Get TV series details by ID.
-     *
      * @param string      $seriesId         TV series ID
      * @param string|null $language         Language (e.g., 'en-US', 'fr-FR')
      * @param string|null $appendToResponse Comma-separated list of sub-requests
-     *
      * @return array<string, mixed>|null
      */
     public function getDetails(string $seriesId, ?string $language = null, ?string $appendToResponse = null): ?array
@@ -151,10 +145,8 @@ class TmdbTvApi extends AbstractTmdbApi
 
     /**
      * Get episode credits (cast and crew).
-     *
      * @param string      $seriesId      TV series ID
      * @param string|null $language      Language (e.g., 'en-US', 'fr-FR')
-     *
      * @return array<string, mixed>|null
      */
     public function getEpisodeCredits(
@@ -199,7 +191,6 @@ class TmdbTvApi extends AbstractTmdbApi
     /**
      * @param string      $seriesId      TV series ID
      * @param string|null $language      Language (e.g., 'en-US', 'fr-FR')
-     *
      * @return array<string, mixed>|null
      */
     public function getEpisodeDetails(
@@ -241,7 +232,6 @@ class TmdbTvApi extends AbstractTmdbApi
 
     /**
      * @param string $seriesId      TV series ID
-     *
      * @return array<string, mixed>|null
      */
     public function getEpisodeExternalIds(string $seriesId, int $seasonNumber, int $episodeNumber): ?array
@@ -272,7 +262,6 @@ class TmdbTvApi extends AbstractTmdbApi
     /**
      * @param string      $seriesId             TV series ID
      * @param string|null $includeImageLanguage Comma-separated list of languages
-     *
      * @return array<string, mixed>|null
      */
     public function getEpisodeImages(
@@ -314,10 +303,8 @@ class TmdbTvApi extends AbstractTmdbApi
 
     /**
      * Get TV series images.
-     *
      * @param string      $seriesId             TV series ID
      * @param string|null $includeImageLanguage Comma-separated list of languages
-     *
      * @return array<string, mixed>|null
      */
     public function getImages(string $seriesId, ?string $includeImageLanguage = null): ?array
@@ -352,10 +339,8 @@ class TmdbTvApi extends AbstractTmdbApi
 
     /**
      * Get popular TV series.
-     *
      * @param int         $page     Page number
      * @param string|null $language Language (e.g., 'en-US', 'fr-FR')
-     *
      * @return array<string, mixed>|null
      */
     public function getPopular(int $page = 1, ?string $language = null): ?array
@@ -393,10 +378,8 @@ class TmdbTvApi extends AbstractTmdbApi
 
     /**
      * Get TV season credits (cast and crew).
-     *
      * @param string      $seriesId     TV series ID
      * @param string|null $language     Language (e.g., 'en-US', 'fr-FR')
-     *
      * @return array<string, mixed>|null
      */
     public function getSeasonCredits(string $seriesId, int $seasonNumber, ?string $language = null): ?array
@@ -433,10 +416,8 @@ class TmdbTvApi extends AbstractTmdbApi
 
     /**
      * Get TV season details.
-     *
      * @param string      $seriesId     TV series ID
      * @param string|null $language     Language (e.g., 'en-US', 'fr-FR')
-     *
      * @return array<string, mixed>|null
      */
     public function getSeasonDetails(string $seriesId, int $seasonNumber, ?string $language = null): ?array
@@ -471,10 +452,8 @@ class TmdbTvApi extends AbstractTmdbApi
 
     /**
      * Get TV season videos/trailers.
-     *
      * @param string      $seriesId     TV series ID
      * @param string|null $language     Language (e.g., 'en-US', 'fr-FR')
-     *
      * @return array<string, mixed>|null
      */
     public function getSeasonVideos(string $seriesId, int $seasonNumber, ?string $language = null): ?array
@@ -509,9 +488,7 @@ class TmdbTvApi extends AbstractTmdbApi
 
     /**
      * Get TV series external IDs.
-     *
      * @param string $tvId TV series ID
-     *
      * @return array<string, mixed>|null
      */
     public function getTvExternalIds(string $tvId): ?array
@@ -541,10 +518,8 @@ class TmdbTvApi extends AbstractTmdbApi
 
     /**
      * Get TV series recommendations.
-     *
      * @param string               $tvId              TV series ID
      * @param array<string, mixed> $additionalFilters Additional query parameters
-     *
      * @return array<string, mixed>|null
      */
     public function getTvRecommendations(string $tvId, array $additionalFilters = []): ?array
@@ -575,10 +550,8 @@ class TmdbTvApi extends AbstractTmdbApi
 
     /**
      * Get similar TV series.
-     *
      * @param string               $tvId              TV series ID
      * @param array<string, mixed> $additionalFilters Additional query parameters (language, page)
-     *
      * @return array<string, mixed>|null
      */
     public function getTvSimilar(string $tvId, array $additionalFilters = []): ?array
@@ -609,10 +582,8 @@ class TmdbTvApi extends AbstractTmdbApi
 
     /**
      * Get TV series videos/trailers.
-     *
      * @param string      $seriesId TV series ID
      * @param string|null $language Language (e.g., 'en-US', 'fr-FR')
-     *
      * @return array<string, mixed>|null
      */
     public function getVideos(string $seriesId, ?string $language = null): ?array
@@ -647,11 +618,9 @@ class TmdbTvApi extends AbstractTmdbApi
 
     /**
      * Search for TV series.
-     *
      * @param int         $page             Page number
      * @param string|null $language         Language (e.g., 'en-US', 'fr-FR')
      * @param bool|null   $includeAdult     Include adult content
-     *
      * @return array<string, mixed>|null
      */
     public function search(

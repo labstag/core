@@ -102,7 +102,6 @@ class ParagraphService
     /**
      * @param mixed[] $paragraphs
      * @param mixed[] $data
-     *
      * @return array{templates: mixed, paragraph: mixed}[]
      */
     public function generate(array $paragraphs, array $data, bool $disable): array

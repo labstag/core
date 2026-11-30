@@ -127,7 +127,6 @@ class SeasonService
         $statuses = [
             $this->updateSeason($season, $details),
             $this->updateImagePoster($season, $details),
-            $this->updateCredits(),
             $this->updateEpisodes($season, $details),
         ];
 
@@ -187,11 +186,6 @@ class SeasonService
         if ($filters->has('softdeleteable') && !$filters->isEnabled('softdeleteable')) {
             $filters->enable('softdeleteable');
         }
-    }
-
-    private function updateCredits(): bool
-    {
-        return true;
     }
 
     private function updateEpisodes(Season $season, array $details): bool

@@ -12,10 +12,8 @@ class TmdbImagesApi extends AbstractTmdbApi
 {
     /**
      * Get backdrop URL with optimal size.
-     *
      * @param string $backdropPath The backdrop path from TMDB API
      * @param int    $targetWidth  Desired width (default: 780px)
-     *
      * @return string|null Complete backdrop URL
      */
     public function getBackdropUrl(string $backdropPath, int $targetWidth = 780): ?string
@@ -25,10 +23,8 @@ class TmdbImagesApi extends AbstractTmdbApi
 
     /**
      * Get logo URL with optimal size.
-     *
      * @param string $logoPath    The logo path from TMDB API
      * @param int    $targetWidth Desired width (default: 185px)
-     *
      * @return string|null Complete logo URL
      */
     public function getLogoUrl(string $logoPath, int $targetWidth = 185): ?string
@@ -38,11 +34,9 @@ class TmdbImagesApi extends AbstractTmdbApi
 
     /**
      * Get optimized image URL based on image type and desired width.
-     *
      * @param string $imagePath   The image path from TMDB API
      * @param string $imageType   Type of image: 'backdrop', 'poster', 'profile', 'logo', 'still'
      * @param int    $targetWidth Desired width in pixels
-     *
      * @return string|null Optimized image URL
      */
     public function getOptimizedUrl(string $imagePath, string $imageType, int $targetWidth = 500): ?string
@@ -65,10 +59,8 @@ class TmdbImagesApi extends AbstractTmdbApi
 
     /**
      * Get poster URL with optimal size.
-     *
      * @param string $posterPath  The poster path from TMDB API
      * @param int    $targetWidth Desired width (default: 342px)
-     *
      * @return string|null Complete poster URL
      */
     public function getPosterUrl(string $posterPath, int $targetWidth = 342): ?string
@@ -78,10 +70,8 @@ class TmdbImagesApi extends AbstractTmdbApi
 
     /**
      * Get poster URL with optimal size.
-     *
      * @param string $profilePath The profile path from TMDB API
      * @param int    $targetWidth Desired width (default: 185px)
-     *
      * @return string|null Complete profile URL
      */
     public function getProfileUrl(string $profilePath, int $targetWidth = 185): ?string
@@ -91,10 +81,8 @@ class TmdbImagesApi extends AbstractTmdbApi
 
     /**
      * Get episode still image URL with optimal size.
-     *
      * @param string $stillPath   The still path from TMDB API (episode image)
      * @param int    $targetWidth Desired width (default: 300px)
-     *
      * @return string|null Complete still image URL
      */
     public function getStillUrl(string $stillPath, int $targetWidth = 300): ?string
@@ -104,10 +92,8 @@ class TmdbImagesApi extends AbstractTmdbApi
 
     /**
      * Build complete image URL from TMDB path.
-     *
      * @param string $imagePath The image path from TMDB API (e.g., "/kqjL17yufvn9OVLyXYpvtyrFfak.jpg")
      * @param string $size      The image size (e.g., "w500", "original")
-     *
      * @return string|null Complete image URL or null if configuration fails
      */
     public function getUrl(string $imagePath, string $size = 'w500'): ?string
@@ -127,7 +113,6 @@ class TmdbImagesApi extends AbstractTmdbApi
 
     /**
      * Get available image sizes for different image types.
-     *
      * @return array<string, array<string>> Available sizes by image type
      */
     private function getAvailableSizes(): array
@@ -217,7 +202,6 @@ class TmdbImagesApi extends AbstractTmdbApi
 
     /**
      * Get API configuration details.
-     *
      * @return array<string, mixed>|null
      */
     private function getConfiguration(): ?array

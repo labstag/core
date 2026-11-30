@@ -60,10 +60,8 @@ abstract class ParagraphBlockAbstract extends BlockAbstract
 
     /**
      * Build the data array for the block.
-     *
      * @param mixed[] $paragraphs
      * @param mixed[] $data
-     *
      * @return mixed[]
      */
     protected function buildBlockData(Block $block, array $paragraphs, array $data): array
@@ -78,7 +76,6 @@ abstract class ParagraphBlockAbstract extends BlockAbstract
 
     /**
      * Check if block should be hidden based on specific conditions.
-     *
      * @param mixed[] $data
      */
     protected function shouldHideBlock(Block $block, array $data): bool

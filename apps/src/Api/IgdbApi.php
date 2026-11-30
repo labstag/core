@@ -32,7 +32,6 @@ class IgdbApi
 
     /**
      * Build image URL from IGDB image hash.
-     *
      * @param string $imageId Image ID/hash
      * @param string $size    Size (thumb, cover_small, screenshot_med, screenshot_big, cover_big, logo_med, 720p, 1080p)
      */
@@ -43,7 +42,6 @@ class IgdbApi
 
     /**
      * Get game details by ID.
-     *
      * @return array<string, mixed>|null
      */
     public function getGameDetails(int $gameId): ?array
@@ -73,11 +71,9 @@ class IgdbApi
 
     /**
      * Search for games.
-     *
      * @param string $query  Search query
      * @param int    $limit  Number of results (max 500)
      * @param int    $offset Offset for pagination
-     *
      * @return array<string, mixed>|null
      */
     public function searchGames(string $query, int $limit = 10, int $offset = 0): ?array
@@ -201,7 +197,6 @@ class IgdbApi
 
     /**
      * Get cached data or execute callback.
-     *
      * @param string   $key      Cache key
      * @param callable $callback Callback to execute if cache miss
      * @param int      $ttl      Time to live in seconds
@@ -213,10 +208,8 @@ class IgdbApi
 
     /**
      * Make a request to IGDB API using Apicalypse query language.
-     *
      * @param string $endpoint API endpoint
      * @param string $body     Apicalypse query body
-     *
      * @return array<string, mixed>|null
      */
     private function makeRequest(string $endpoint, string $body): ?array

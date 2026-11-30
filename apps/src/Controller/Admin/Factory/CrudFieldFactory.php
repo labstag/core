@@ -218,7 +218,7 @@ final class CrudFieldFactory
      * Page-aware variant to avoid AssociationConfigurator errors on index/detail pages.
      * - On index/detail: always return a read-only CollectionField (count/list via template).
      * - On edit/new: only return an AssociationField if Doctrine metadata confirms the association,
-     *   otherwise hide the field on forms (no-op for safety).
+     * otherwise hide the field on forms (no-op for safety).
      */
     public function categoriesFieldForPage(string $entityFqcn, string $pageName): AssociationField
     {
@@ -378,7 +378,6 @@ final class CrudFieldFactory
 
     /**
      * Date tab helper (tab + createdAt + updatedAt).
-     *
      * @return array<int, mixed>
      */
     public function setTabDate(string $pageName): void
@@ -457,9 +456,7 @@ final class CrudFieldFactory
 
     /**
      * Helper group for TAC boolean configuration fields (Configuration entity).
-     *
      * @param array<string,string> $names label translation raw strings
-     *
      * @return array<int, BooleanField>
      */
     public function tacBooleanSet(array $names): array
@@ -484,7 +481,7 @@ final class CrudFieldFactory
      * Page-aware variant to avoid AssociationConfigurator errors on index/detail pages.
      * - On index/detail: always return a read-only CollectionField (count/list via template).
      * - On edit/new: only return an AssociationField if Doctrine metadata confirms the association,
-     *   otherwise hide the field on forms (no-op for safety).
+     * otherwise hide the field on forms (no-op for safety).
      */
     public function tagsFieldForPage(string $entityFqcn, string $pageName): AssociationField
     {
@@ -517,7 +514,6 @@ final class CrudFieldFactory
 
     /**
      * Helper returning taxonomy related fields (tags + categories) for a given type.
-     *
      * @return array<int, AssociationField>
      */
     public function taxonomySet(string $entityFqcn, string $pageName): array

@@ -27,7 +27,8 @@ class MessengerRepository extends ServiceEntityRepository
             $affected = $this->createQueryBuilder('m')->delete()->where('m.id IN (:ids)')->setParameter('ids', $ids)->getQuery()->execute();
 
             $total += $affected;
-        } while (count($ids) >= $batch);
+            $count = count($ids);
+        } while ($count >= $batch);
 
         return $total;
     }

@@ -163,8 +163,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Stringa
 
     /**
      * @param array<string, mixed> $data
-     */
-    /**
      * @param array{0: mixed, 1: mixed, 2: mixed} $data
      */
     public function __unserialize(array $data): void
@@ -368,7 +366,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Stringa
 
     /**
      * @see UserInterface
-     *
      * @return list<string>
      */
     #[Override]
@@ -391,7 +388,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Stringa
 
     /**
      * A visual identifier that represents this user.
-     *
      * @see UserInterface
      */
     #[Override]

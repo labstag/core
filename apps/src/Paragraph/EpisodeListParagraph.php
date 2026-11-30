@@ -106,7 +106,6 @@ class EpisodeListParagraph extends ParagraphAbstract implements ParagraphInterfa
 
     /**
      * @param array<string, mixed> $query
-     *
      * @return array<string, mixed>
      */
     private function setQuery(array $query): array

@@ -321,26 +321,4 @@ class DashboardController extends AbstractDashboardController
         return $entityRepository;
     }
 
-    /**
-     * Build content (sub) menus that share a common pattern.
-     *
-     * @param array<string, mixed> $categories
-     * @param array<string, mixed> $tags
-     *
-     * @return iterable<MenuItem>
-     */
-    /**
-     * Simple CRUD links sharing the same creation pattern.
-     */
-    /**
-     * @return iterable<MenuItem>
-     */
-    /**
-     * Utility / maintenance links.
-     *
-     * @return iterable<MenuItem>
-     */
-    /**
-     * Menu listing all soft-deletable entities' trash views.
-     */
 }

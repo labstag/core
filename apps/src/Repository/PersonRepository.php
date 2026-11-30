@@ -86,7 +86,6 @@ class PersonRepository extends RepositoryAbstract
 
     /**
      * @param array<string, mixed> $query
-     *
      * @return Query<mixed, mixed>
      */
     public function getQueryPaginator(array $query): Query

@@ -26,9 +26,7 @@ class LibreTranslationApi
 
     /**
      * Détecte automatiquement la langue d'un texte.
-     *
      * @param string $text Le texte à analyser
-     *
      * @return array{language: string, confidence: float, success: bool, error?: string}
      */
     public function detectLanguage(string $text): array
@@ -89,7 +87,6 @@ class LibreTranslationApi
 
     /**
      * Récupère la liste des langues disponibles.
-     *
      * @return array{languages: array<array{code: string, name: string}>, success: bool, error?: string}
      */
     public function getLanguages(): array
@@ -143,11 +140,9 @@ class LibreTranslationApi
 
     /**
      * Traduit un texte d'une langue source vers une langue cible.
-     *
      * @param string $text           Le texte à traduire
      * @param string $sourceLanguage La langue source (ex: 'fr', 'en')
      * @param string $targetLanguage La langue cible (ex: 'en', 'fr')
-     *
      * @return array{translatedText: string, success: bool, error?: string}
      */
     public function translate(string $text, string $sourceLanguage, string $targetLanguage): array

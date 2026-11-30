@@ -54,7 +54,6 @@ class BlockService
     /**
      * @param mixed[] $blocks
      * @param mixed[] $data
-     *
      * @return array{templates: mixed, block: mixed}[]
      */
     public function generate(array $blocks, array $data, bool $disable): array
