@@ -80,7 +80,7 @@ class MessengerCrudController extends CrudControllerAbstract
                 if (preg_match_all('/\x00[A-Za-z0-9_\\\\]+Message\x00(\w+)";(?:N|s:\d+:"([^"]*)"|i:(-?\d+))/', $norm, $pm, PREG_SET_ORDER)) {
                     foreach ($pm as $p) {
                         $name = $p[1];
-                        $val  = isset($p[3]) && '' !== $p[3] ? $p[3] : ($p[2] ?? 'null');
+                        $val  = $p[3] ?? ($p[2] ?? 'null');
                         if ('null' === $val && isset($p[2]) && '' === $p[2]) {
                             $val = '""';
                         }

@@ -4,6 +4,7 @@ namespace Labstag\Data;
 
 use Labstag\Entity\Movie;
 use Labstag\Entity\Page;
+use Labstag\Entity\Person;
 use Labstag\Entity\Saga;
 use Labstag\Enum\PageEnum;
 use Override;
@@ -182,14 +183,19 @@ class SagaData extends PageData implements DataInterface
     private function getJsonLdActors(Movie $movie): array
     {
         $actors = [];
-        foreach ($movie->getCastings() as $casting) {
-            $person             = $casting->getRefPerson();
-            $knownForDepartment = $casting->getKnownForDepartment();
-            if ('Acting' !== $knownForDepartment || false === $person->isEnable()) {
+        foreach ($movie->getCasting() ?? [] as $type => $credits) {
+            if ('cast' !== $type) {
                 continue;
             }
 
-            $actors[] = $this->getJsonLdPerson($person);
+            foreach ($credits as $credit) {
+                $person = $this->entityManager->getRepository(Person::class)->find($credit['personId'] ?? null);
+                if (!$person instanceof Person || !$person->isEnable()) {
+                    continue;
+                }
+
+                $actors[] = $this->getJsonLdPerson($person);
+            }
         }
 
         return $actors;

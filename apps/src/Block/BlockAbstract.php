@@ -4,7 +4,6 @@ namespace Labstag\Block;
 
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
-use Exception;
 use Labstag\Entity\Block;
 use Labstag\Repository\RepositoryAbstract;
 use Labstag\Service\ConfigurationService;
@@ -140,12 +139,7 @@ abstract class BlockAbstract extends AbstractController implements BlockInterfac
      */
     protected function getRepository(string $entity): object
     {
-        $entityRepository = $this->entityManager->getRepository($entity);
-        if (is_null($entityRepository)) {
-            throw new Exception('Repository not found');
-        }
-
-        return $entityRepository;
+        return $this->entityManager->getRepository($entity);
     }
 
     /**

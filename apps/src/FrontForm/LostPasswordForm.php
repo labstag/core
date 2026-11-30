@@ -20,7 +20,7 @@ class LostPasswordForm extends FrontFormAbstract
         return LostPasswordType::class;
     }
 
-    public function getName(): string
+    public function getName(): TranslatableMessage
     {
         return new TranslatableMessage('Form lost password');
     }

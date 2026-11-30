@@ -378,7 +378,6 @@ final class CrudFieldFactory
 
     /**
      * Date tab helper (tab + createdAt + updatedAt).
-     * @return array<int, mixed>
      */
     public function setTabDate(string $pageName): void
     {
@@ -547,12 +546,9 @@ final class CrudFieldFactory
         return $collectionField;
     }
 
-    private function getFqcn(): ?string
+    private function getFqcn(): string
     {
         $entityDto = $this->adminContext->getEntity();
-        if (is_null($entityDto)) {
-            return null;
-        }
 
         return $entityDto->getFqcn();
     }
@@ -560,9 +556,6 @@ final class CrudFieldFactory
     private function getInstance(): ?object
     {
         $entityDto = $this->adminContext->getEntity();
-        if (is_null($entityDto)) {
-            return null;
-        }
 
         return $entityDto->getInstance();
     }
@@ -590,9 +583,6 @@ final class CrudFieldFactory
         return in_array('ROLE_SUPER_ADMIN', $user->getRoles(), true);
     }
 
-    /**
-     * @return array<int, FormField|ParagraphsField>
-     */
     private function setTabParagraphs(string $pageName): void
     {
         $instance = $this->getInstance();
@@ -614,9 +604,6 @@ final class CrudFieldFactory
         $this->addFieldsToTab($key, [$paragraphsField]);
     }
 
-    /**
-     * @return array<int, FormField|TextField>
-     */
     private function setTabSEO(): void
     {
         $instance = $this->getInstance();
@@ -641,9 +628,6 @@ final class CrudFieldFactory
         $this->addFieldsToTab('seo', [$textField, $keywords, $description]);
     }
 
-    /**
-     * @return array<int, FormField|AssociationField>
-     */
     private function setTabUser(): void
     {
         if (!$this->isSuperAdmin()) {

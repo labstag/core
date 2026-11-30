@@ -49,12 +49,12 @@ class PostFixtures extends FixtureAbstract implements DependentFixtureInterface
     protected function addPost(Generator $generator, ObjectManager $objectManager): void
     {
         $post = new Post();
+        $post->setTitle($generator->unique()->colorName());
         $post->setResume($generator->unique()->text(200));
         $post->setCreatedAt($generator->unique()->dateTimeBetween('- 8 month', 'now'));
         $this->setImage($post, 'imgFile');
         $post->setEnable((bool) random_int(0, 1));
         $post->setRefuser($this->getReference(array_rand($this->users), User::class));
-        $post->setTitle($generator->unique()->colorName());
         $this->addParagraphText($post);
         $this->addTagToEntity($post, PostTag::class);
         $this->addCategoryToEntity($post, PostCategory::class);

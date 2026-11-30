@@ -26,7 +26,8 @@ class TextMediaParagraph extends ParagraphAbstract implements ParagraphInterface
     #[Override]
     public function generate(Paragraph $paragraph, array $data, bool $disable): void
     {
-        $media = $this->fileService->getMediaByUrl($paragraph->getUrl());
+        $url   = $paragraph instanceof EntityTextMediaParagraph ? $paragraph->getUrl() : null;
+        $media = $this->fileService->getMediaByUrl($url);
 
         unset($disable);
         if (!$media instanceof Media) {

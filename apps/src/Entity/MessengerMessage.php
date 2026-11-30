@@ -34,6 +34,15 @@ class MessengerMessage
     #[ORM\Column(name: 'queue_name', type: Types::STRING, length: 190)]
     private string $queueName;
 
+    public function __construct()
+    {
+        $this->availableAt = new DateTimeImmutable();
+        $this->body        = '';
+        $this->createdAt   = new DateTimeImmutable();
+        $this->headers     = '';
+        $this->queueName   = '';
+    }
+
     public function getAvailableAt(): DateTimeImmutable
     {
         return $this->availableAt;

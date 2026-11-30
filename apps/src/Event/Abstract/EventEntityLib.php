@@ -165,7 +165,7 @@ abstract class EventEntityLib
             return;
         }
 
-        $metaDeletedAt = method_exists($meta, 'getDeletedAt') ? $meta->getDeletedAt() : null;
+        $metaDeletedAt = $meta->getDeletedAt();
         if (null !== $metaDeletedAt) {
             $meta->setDeletedAt();
         }

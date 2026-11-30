@@ -21,6 +21,7 @@ use Labstag\Field\WysiwygField;
 use Labstag\Filter\CountriesFilter;
 use Labstag\Form\Admin\SerieImportType;
 use Labstag\Form\Admin\SerieType;
+use Labstag\Repository\SerieRepository;
 use Override;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -185,7 +186,9 @@ class SerieCrudController extends CrudControllerAbstract
         $this->crudFieldFactory->addFilterEnable($filters);
 
         $filters->add('releaseDate');
-        $countries = $this->getRepository()->getCountries();
+        $repository = $this->getRepository();
+        assert($repository instanceof SerieRepository);
+        $countries = $repository->getCountries();
         if ([] != $countries) {
             $translatableMessage  = new TranslatableMessage('Countries');
             $countriesFilter      = CountriesFilter::new('countries', $translatableMessage->getMessage());

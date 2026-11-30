@@ -363,7 +363,7 @@ class Movie implements Stringable, EntityWithParagraphsInterface
     public function removeParagraph(Paragraph $paragraph): static
     {
         // set the owning side to null (unless already changed)
-        if ($this->paragraphs->removeElement($paragraph) && $paragraph->getPage() === $this
+        if ($this->paragraphs->removeElement($paragraph) && $paragraph->getMovie() === $this
         ) {
             $paragraph->setMovie(null);
         }

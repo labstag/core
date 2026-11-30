@@ -264,7 +264,7 @@ abstract class ParagraphAbstract extends AbstractController
 
     public function getName(): TranslatableMessage
     {
-        return '';
+        return new TranslatableMessage('');
     }
 
     public function getType(): string

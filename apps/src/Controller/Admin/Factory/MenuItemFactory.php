@@ -2,8 +2,8 @@
 
 namespace Labstag\Controller\Admin\Factory;
 
+use EasyCorp\Bundle\EasyAdminBundle\Config\Menu\ControllerMenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
-use EasyCorp\Bundle\EasyAdminBundle\Config\Menu\CrudMenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Menu\SubMenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use Labstag\Controller\Admin\GameCategoryCrudController;
@@ -24,7 +24,7 @@ use Symfony\Contracts\Translation\TranslatableInterface;
 class MenuItemFactory
 {
     /**
-     * @return array<string, CrudMenuItem>
+     * @return array<string, ControllerMenuItem>
      */
     public function createCategoryMenuItems(): array
     {
@@ -109,7 +109,7 @@ class MenuItemFactory
     }
 
     /**
-     * @return array<string, CrudMenuItem>
+     * @return array<string, ControllerMenuItem>
      */
     public function createTagMenuItems(): array
     {
@@ -133,7 +133,7 @@ class MenuItemFactory
 
     /**
      * @param array<string, array<string, string>> $controllers
-     * @return array<string, CrudMenuItem>
+     * @return array<string, ControllerMenuItem>
      */
     private function createMenuItems(array $controllers, TranslatableMessage $translatableMessage, string $icon): array
     {

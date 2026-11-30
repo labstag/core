@@ -8,7 +8,7 @@ use Labstag\Entity\Platform;
 use SortDirection;
 
 /**
- * @extends ServiceRepositoryAbstractEntityRepository<Platform>
+ * @extends RepositoryAbstract<Platform>
  */
 class PlatformRepository extends RepositoryAbstract
 {

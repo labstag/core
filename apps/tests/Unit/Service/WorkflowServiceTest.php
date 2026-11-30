@@ -29,7 +29,6 @@ final class WorkflowServiceTest extends TestCase
         );
         $em->expects($this->never())->method('flush');
         $service->change('Foo', 't', 1);
-        $this->assertTrue(true);
     }
 
     #[Test]

@@ -7,6 +7,7 @@ use Labstag\Context\ExceptionContext;
 use Symfony\Component\ErrorHandler\Exception\FlattenException;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Translation\TranslatableMessage;
@@ -35,6 +36,7 @@ class ExceptionSubscriber
 
             if (is_string($crudController) && '' !== $crudController) {
                 $session = $request->getSession();
+                assert($session instanceof Session);
                 $session->getFlashBag()->add('danger', new TranslatableMessage('The requested data does not exist.'));
                 $query = [
                     'crudControllerFqcn' => $crudController,

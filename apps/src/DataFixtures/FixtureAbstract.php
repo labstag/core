@@ -16,6 +16,7 @@ use Labstag\Service\FileService;
 use Labstag\Service\ParagraphService;
 use Labstag\Service\UserService;
 use Labstag\Service\WorkflowService;
+use Labstag\Template\TemplateAbstract;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Component\PropertyAccess\PropertyPathInterface;
 

@@ -6,14 +6,13 @@ use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use Labstag\Entity\Meta;
 use Labstag\Message\MetaMessage;
-use Labstag\Service\MetaService;
+use Labstag\Repository\RepositoryAbstract;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
 final class MetaMessageHandler
 {
     public function __construct(
-        private MetaService $metaService,
         private EntityManagerInterface $entityManager,
     )
     {
@@ -24,6 +23,7 @@ final class MetaMessageHandler
         $entity = $metaMessage->getEntity();
         try {
             $repository = $this->entityManager->getRepository($entity);
+            assert($repository instanceof RepositoryAbstract);
             $items      = $repository->findAll();
             foreach ($items as $item) {
                 $meta = $item->getMeta();

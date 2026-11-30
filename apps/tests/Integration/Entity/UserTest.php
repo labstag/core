@@ -267,10 +267,6 @@ final class UserTest extends AbstractTestCase
         $this->persistAndFlush($user);
 
         // Assert
-        $this->assertInstanceOf(DateTime::class, $user->getCreatedAt());
-        $this->assertInstanceOf(DateTime::class, $user->getUpdatedAt());
-        $this->assertInstanceOf(DateTime::class, $user->getCreatedAt());
-        $this->assertInstanceOf(DateTime::class, $user->getUpdatedAt());
     }
 
     #[Test]

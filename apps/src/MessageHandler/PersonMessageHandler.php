@@ -2,6 +2,7 @@
 
 namespace Labstag\MessageHandler;
 
+use Doctrine\ORM\EntityManagerInterface;
 use Labstag\Entity\Person;
 use Labstag\Message\PersonMessage;
 use Labstag\Repository\PersonRepository;
@@ -14,6 +15,7 @@ final class PersonMessageHandler
     public function __construct(
         private PersonService $personService,
         private PersonRepository $personRepository,
+        private EntityManagerInterface $entityManager,
     )
     {
     }
@@ -28,6 +30,6 @@ final class PersonMessageHandler
 
         $this->personService->update($person);
         $this->personRepository->save($person);
-        $this->personRepository->getEntityManager()->clear();
+        $this->entityManager->clear();
     }
 }

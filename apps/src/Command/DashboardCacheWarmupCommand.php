@@ -3,7 +3,6 @@
 namespace Labstag\Command;
 
 use Doctrine\ORM\EntityManagerInterface;
-use Labstag\Service\TrashStatsService;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -17,7 +16,6 @@ class DashboardCacheWarmupCommand extends Command
     public function __construct(
         private CacheInterface $cache,
         private EntityManagerInterface $entityManager,
-        private TrashStatsService $trashStatsService,
         #[AutowireIterator('labstag.admincontroller')]
         private iterable $crudControllers,
     )

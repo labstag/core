@@ -248,9 +248,8 @@ class FileUploadService
                 if (200 === $response->getStatusCode()) {
                     return $response->getContent();
                 }
-            } catch (Throwable) {
-                // retry
-                null;
+            } catch (Throwable) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch
+                // Ignore download errors and retry
             }
 
             usleep(200000);
@@ -282,7 +281,7 @@ class FileUploadService
         }
 
         $imgInfo = @getimagesize($file);
-        if (false === $imgInfo || !isset($imgInfo['mime'])) {
+        if (false === $imgInfo) {
             return false;
         }
 

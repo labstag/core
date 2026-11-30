@@ -144,7 +144,7 @@ final class EasyadminVoter extends Voter
             return true;
         }
 
-        if ($user instanceof User) {
+        if (!$user instanceof User) {
             return false;
         }
 

@@ -5,6 +5,7 @@ namespace Labstag\Service;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Labstag\Entity\Meta;
+use Labstag\Repository\RepositoryAbstract;
 use ReflectionClass;
 use stdClass;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
@@ -119,6 +120,7 @@ class MetaService
         $meta = $entity->getMeta();
         if (!$meta instanceof Meta) {
             $repository = $this->entityManager->getRepository($entity::class);
+            assert($repository instanceof RepositoryAbstract);
             $meta       = new Meta();
             $entity->setMeta($meta);
             $repository->save($entity);

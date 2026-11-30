@@ -9,6 +9,7 @@ use Labstag\Entity\GameParagraph as EntityGameParagraph;
 use Labstag\Entity\Page;
 use Labstag\Entity\Paragraph;
 use Labstag\Enum\PageEnum;
+use Labstag\Repository\GameRepository;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
@@ -28,9 +29,10 @@ class GameParagraph extends ParagraphAbstract implements ParagraphInterface
         $query        = $this->setQuery($request->query->all());
         $categorySlug = $this->getCategorySlug();
 
+        $nbr        = $paragraph instanceof EntityGameParagraph ? $paragraph->getNbr() : null;
         $pagination = $this->getPaginator(
             $entityRepository->getQueryPaginator($query, $categorySlug),
-            $paragraph->getNbr()
+            $nbr
         );
 
         $templates = $this->templates($paragraph, 'header');

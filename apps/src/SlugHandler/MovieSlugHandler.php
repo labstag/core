@@ -11,9 +11,10 @@ use Symfony\Component\String\Slugger\AsciiSlugger;
 class MovieSlugHandler implements SlugHandlerInterface
 {
     public function __construct(
-        private SluggableListener $sluggableListener,
+        SluggableListener $sluggable,
     )
     {
+        unset($sluggable);
     }
 
     public function handlesUrlization(): bool
@@ -41,7 +42,7 @@ class MovieSlugHandler implements SlugHandlerInterface
         $objectRepository = $objectManager->getRepository($classMetadata->getName());
 
         $asciiSlugger = new AsciiSlugger();
-        $slug         = $asciiSlugger->slug((string) $object->getTitle())->lower();
+        $slug         = (string) $asciiSlugger->slug((string) $object->getTitle())->lower();
         if (preg_match('/^\d+$/', $slug)) {
             $slug .= '-movie';
         }

@@ -313,12 +313,7 @@ class DashboardController extends AbstractDashboardController
      */
     protected function getRepository(string $entity): object
     {
-        $entityRepository = $this->entityManager->getRepository($entity);
-        if (is_null($entityRepository)) {
-            throw new Exception('Repository not found');
-        }
-
-        return $entityRepository;
+        return $this->entityManager->getRepository($entity);
     }
 
 }

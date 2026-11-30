@@ -11,9 +11,10 @@ use Symfony\Component\String\Slugger\AsciiSlugger;
 class SeasonSlugHandler implements SlugHandlerInterface
 {
     public function __construct(
-        private SluggableListener $sluggableListener,
+        SluggableListener $sluggable,
     )
     {
+        unset($sluggable);
     }
 
     public function handlesUrlization(): bool
@@ -39,7 +40,7 @@ class SeasonSlugHandler implements SlugHandlerInterface
         $sluggableAdapter->getObjectManager();
 
         $asciiSlugger = new AsciiSlugger();
-        $slug         = $asciiSlugger->slug((string) $object->getTitle())->lower();
+        $slug         = (string) $asciiSlugger->slug((string) $object->getTitle())->lower();
     }
 
     public function postSlugBuild(SluggableAdapter $sluggableAdapter, array &$config, $object, &$slug): void

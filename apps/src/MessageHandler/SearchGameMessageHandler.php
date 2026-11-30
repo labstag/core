@@ -7,7 +7,7 @@ use Labstag\Entity\Game;
 use Labstag\Entity\Platform;
 use Labstag\Message\AddGameMessage;
 use Labstag\Message\SearchGameMessage;
-use Labstag\Service\Igdb\GameService;
+use Labstag\Service\Igdb\Game\GameApiService;
 use Labstag\Service\MessageDispatcherService;
 use Labstag\Service\NotificationService;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
@@ -17,7 +17,7 @@ final class SearchGameMessageHandler
 {
     public function __construct(
         private MessageDispatcherService $messageDispatcherService,
-        private GameService $gameService,
+        private GameApiService $gameService,
         private NotificationService $notificationService,
         private EntityManagerInterface $entityManager,
     )

@@ -7,7 +7,7 @@ use Doctrine\Persistence\ManagerRegistry;
 use Labstag\Entity\Notification;
 
 /**
- * @extends ServiceEntityReRepositoryAbstractpository<Notification>
+ * @extends RepositoryAbstract<Notification>
  */
 class NotificationRepository extends RepositoryAbstract
 {

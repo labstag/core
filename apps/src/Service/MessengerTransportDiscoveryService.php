@@ -21,7 +21,6 @@ class MessengerTransportDiscoveryService
         }
     }
 
-
     private function detectType(string $dsn): string
     {
         if (str_starts_with($dsn, 'doctrine://')) {

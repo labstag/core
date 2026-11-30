@@ -26,6 +26,7 @@ use Labstag\Entity\Paragraph;
 use Labstag\Entity\Person;
 use Labstag\Entity\Season;
 use Labstag\Entity\Serie;
+use Labstag\Entity\User;
 use Labstag\Repository\ParagraphRepository;
 use Labstag\Repository\RepositoryAbstract;
 use Labstag\Service\Admin\BlockActionService;
@@ -308,6 +309,7 @@ abstract class CrudControllerAbstract extends AbstractCrudController
         $reflectionClass = new ReflectionClass($this->getEntityFqcn());
         if ($reflectionClass->hasMethod('setUser')) {
             $queryBuilder->andWhere('entity.user = :user');
+            assert($user instanceof User);
             $queryBuilder->setParameter('user', $user->getId());
         }
 

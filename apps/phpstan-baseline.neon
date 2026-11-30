@@ -1,12 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Class Labstag\\DataFixtures\\PersonParagraph not found\.$#'
-			identifier: class.notFound
-			count: 1
-			path: src/DataFixtures/PageFixtures.php
-
-		-
 			message: '#^Access to undefined constant Doctrine\\ORM\\Query\\Lexer\:\:T_CLOSE_PARENTHESIS\.$#'
 			identifier: classConstant.notFound
 			count: 1

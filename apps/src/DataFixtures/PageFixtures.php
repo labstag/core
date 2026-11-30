@@ -14,6 +14,7 @@ use Labstag\Entity\NewsListParagraph;
 use Labstag\Entity\Page;
 use Labstag\Entity\PageCategory;
 use Labstag\Entity\PageTag;
+use Labstag\Entity\PersonParagraph;
 use Labstag\Entity\SerieParagraph;
 use Labstag\Entity\StarParagraph;
 use Labstag\Entity\StoryListParagraph;

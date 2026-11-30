@@ -43,7 +43,7 @@ class BlockFixtures extends FixtureAbstract implements DependentFixtureInterface
 
     private function addLinksFooter1(LinksBlock $linksBlock): void
     {
-        $links          = $linksBlock->getLinks();
+        $links          = $linksBlock->getLinks() ?? [];
         $page           = $this->getPageByTitle('Contact');
         $this->setLink($page, $links);
         $page = $this->getPageByTitle('Plan du site');
@@ -54,7 +54,7 @@ class BlockFixtures extends FixtureAbstract implements DependentFixtureInterface
 
     private function addLinksFooter2(LinksBlock $linksBlock): void
     {
-        $links          = $linksBlock->getLinks();
+        $links          = $linksBlock->getLinks() ?? [];
         $page           = $this->getPageByTitle('Mentions légales');
         $this->setLink($page, $links);
         $page = $this->getPageByTitle('Données personnelles');
@@ -64,7 +64,7 @@ class BlockFixtures extends FixtureAbstract implements DependentFixtureInterface
 
     private function addLinksHeader(LinksBlock $linksBlock): void
     {
-        $links          = $linksBlock->getLinks();
+        $links          = $linksBlock->getLinks() ?? [];
         $page           = $this->getPageByTitle('Posts');
         $this->setLink($page, $links);
         $page = $this->getPageByTitle('Mes étoiles github');
@@ -238,12 +238,8 @@ class BlockFixtures extends FixtureAbstract implements DependentFixtureInterface
         return new $blockClass();
     }
 
-    private function setLink(?Page $page, ?array &$data): void
+    private function setLink(?Page $page, array &$data): void
     {
-        if (!is_array($data)) {
-            $data = [];
-        }
-
         if (!$page instanceof Page) {
             return;
         }

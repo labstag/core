@@ -78,10 +78,6 @@ class GameUpdateService
 
         foreach ($data['franchises'] as $franchiseData) {
             $franchise = $this->getFranchise($franchiseData);
-            if (is_null($franchise)) {
-                continue;
-            }
-
             $game->addFranchise($franchise);
         }
 

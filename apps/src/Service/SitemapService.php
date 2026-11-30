@@ -4,7 +4,6 @@ namespace Labstag\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\EntityRepository;
-use Exception;
 use Labstag\Entity\Chapter;
 use Labstag\Entity\Game;
 use Labstag\Entity\Movie;
@@ -198,12 +197,7 @@ class SitemapService
      */
     private function getRepository(string $entity): EntityRepository
     {
-        $entityRepository = $this->entityManager->getRepository($entity);
-        if (is_null($entityRepository)) {
-            throw new Exception('Repository not found');
-        }
-
-        return $entityRepository;
+        return $this->entityManager->getRepository($entity);
     }
 
     /**

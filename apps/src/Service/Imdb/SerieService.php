@@ -109,10 +109,10 @@ class SerieService
             return false;
         }
 
+        $this->detailService->setCertification($serie, $details);
         $statuses = [
             $this->detailService->updateSerie($serie, $details),
             $this->detailService->updateOther($serie, $details),
-            $this->detailService->setCertification($serie, $details),
             $this->detailService->setCitation($serie, $details),
             $this->detailService->setDescription($serie, $details),
             $this->detailService->setReleaseDate($serie, $details),

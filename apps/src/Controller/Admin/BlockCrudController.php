@@ -224,9 +224,10 @@ class BlockCrudController extends CrudControllerAbstract
         );
 
         $repositoryAbstract = $this->getRepository();
-        $methods            = get_class_methods($repositoryAbstract);
-        if (in_array('findAllOrderedByRegion', $methods)) {
-            $repositoryAbstract->findAllOrderedByRegion($queryBuilder);
+        if (method_exists($repositoryAbstract, 'findAllOrderedByRegion')) {
+            /** @var BlockRepository $repository */
+            $repository = $repositoryAbstract;
+            $repository->findAllOrderedByRegion($queryBuilder);
         }
 
         return $queryBuilder;

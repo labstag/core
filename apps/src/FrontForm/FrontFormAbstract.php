@@ -3,7 +3,6 @@
 namespace Labstag\FrontForm;
 
 use Doctrine\ORM\EntityManagerInterface;
-use Exception;
 use Labstag\Entity\Submission;
 use Labstag\Repository\RepositoryAbstract;
 use Labstag\Repository\SubmissionRepository;
@@ -83,12 +82,7 @@ abstract class FrontFormAbstract extends AbstractController implements FrontForm
      */
     protected function getRepository(string $entity): object
     {
-        $entityRepository = $this->entityManager->getRepository($entity);
-        if (is_null($entityRepository)) {
-            throw new Exception('Repository not found');
-        }
-
-        return $entityRepository;
+        return $this->entityManager->getRepository($entity);
     }
 
     /**

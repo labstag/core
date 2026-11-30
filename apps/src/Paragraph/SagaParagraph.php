@@ -7,6 +7,7 @@ use Generator;
 use Labstag\Entity\Paragraph;
 use Labstag\Entity\Saga;
 use Labstag\Entity\SagaParagraph as EntitySagaParagraph;
+use Labstag\Repository\SagaRepository;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
@@ -21,10 +22,12 @@ class SagaParagraph extends ParagraphAbstract implements ParagraphInterface
         unset($disable);
 
         $request          = $this->requestStack->getCurrentRequest();
+        /** @var SagaRepository $entityRepository */
         $entityRepository = $this->getRepository(Saga::class);
         $query            = $this->setQuery($request->query->all());
 
-        $pagination = $this->getPaginator($entityRepository->getQueryPaginator($query), $paragraph->getNbr());
+        $nbr        = $paragraph instanceof EntitySagaParagraph ? $paragraph->getNbr() : null;
+        $pagination = $this->getPaginator($entityRepository->getQueryPaginator($query), $nbr);
 
         $templates = $this->templates($paragraph, 'header');
         $this->setHeader(

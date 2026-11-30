@@ -5,13 +5,12 @@ namespace Labstag\Service;
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use ReflectionClass;
-use Symfony\Component\Translation\TranslatableMessage;
 
 class TrashStatsService
 {
     /**
      * @param array<string, string> $controllers
-     * @return array<int, array{label: TranslatableMessage, count: int, url: string}>
+     * @return array<int, array{label: string, count: int, url: string}>
      */
     public function getTrashItems(array $controllers, EntityManagerInterface $entityManager, AdminUrlGeneratorInterface $urlGenerator): array
     {

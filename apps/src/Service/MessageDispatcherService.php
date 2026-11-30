@@ -2,7 +2,6 @@
 
 namespace Labstag\Service;
 
-use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use ReflectionClass;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -14,11 +13,6 @@ use Throwable;
  */
 class MessageDispatcherService
 {
-
-    /**
-     * @var array<string, DateTimeImmutable>
-     */
-    private array $dispatchedDates = [];
 
     /**
      * @var array<string, array<string, bool>>
@@ -44,21 +38,17 @@ class MessageDispatcherService
 
         if (!$forceDispatch && $this->isAlreadyDispatched($messageKey)) {
             // Message déjà dispatché : on met juste à jour la date.
-            $this->dispatchedDates[$messageKey] = new DateTimeImmutable();
-
             return;
         }
 
         // Vérifier en base qu'un message identique n'est pas déjà en attente.
         if (!$forceDispatch && $this->isAlreadyInDatabase($message)) {
             $this->markAsDispatched($messageKey);
-            $this->dispatchedDates[$messageKey] = new DateTimeImmutable();
 
             return;
         }
 
         $this->markAsDispatched($messageKey);
-        $this->dispatchedDates[$messageKey] = new DateTimeImmutable();
         $this->messageBus->dispatch($message, $stamps);
     }
 
@@ -104,7 +94,6 @@ class MessageDispatcherService
     public function reset(): void
     {
         $this->dispatchedMessages = [];
-        $this->dispatchedDates    = [];
     }
 
     /**

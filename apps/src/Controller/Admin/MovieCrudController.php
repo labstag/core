@@ -22,6 +22,7 @@ use Labstag\Field\WysiwygField;
 use Labstag\Filter\CountriesFilter;
 use Labstag\Form\Admin\MovieImportType;
 use Labstag\Form\Admin\MovieType;
+use Labstag\Repository\MovieRepository;
 use Override;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -185,6 +186,7 @@ class MovieCrudController extends CrudControllerAbstract
     {
         $this->crudFieldFactory->addFilterEnable($filters);
         $repositoryAbstract = $this->getRepository();
+        assert($repositoryAbstract instanceof MovieRepository);
         $certifications     = $repositoryAbstract->getCertifications();
         $filters->add('releaseDate');
         $countries = $repositoryAbstract->getCountries();

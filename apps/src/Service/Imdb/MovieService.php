@@ -91,10 +91,10 @@ class MovieService
             return false;
         }
 
+        $this->detailService->setCertification($movie, $details);
         $statuses = [
             $this->detailService->updateMovie($movie, $details),
             $this->detailService->updateOther($movie, $details),
-            $this->detailService->setCertification($movie, $details),
             $this->imageService->updateImagePoster($movie, $details),
             $this->imageService->updateImageBackdrop($movie, $details),
             $this->updateSaga($movie, $details),
