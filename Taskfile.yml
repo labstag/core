@@ -316,9 +316,9 @@ tasks:
     desc: "Install Composer dependencies for production"
     silent: true
     cmds:
-    - task: labstag:cmd-exec
+    - task: composer:exec
       vars:
-        COMMAND: "env APP_ENV=prod symfony composer install --no-progress --prefer-dist --optimize-autoloader --no-dev"
+        CMD: "install --no-progress --prefer-dist --optimize-autoloader --no-dev"
 
   ecs-check:
     desc: "Check code with PHP CS Fixer"
