@@ -87,8 +87,8 @@ class EpisodeService
 
         $episodes = [];
         foreach ($episodeData as $data) {
-            $episode = $this->getEpisode($season, $data);
-            $number = $data['episode_number'];
+            $episode           = $this->getEpisode($season, $data);
+            $number            = $data['episode_number'];
             $episodes[$number] = $episode;
         }
 
@@ -100,7 +100,6 @@ class EpisodeService
         }
 
         return $episodes;
-
 
     }
 

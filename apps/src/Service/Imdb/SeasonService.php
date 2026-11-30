@@ -5,12 +5,10 @@ namespace Labstag\Service\Imdb;
 use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Labstag\Api\TheMovieDbApi;
-use Labstag\Entity\Episode;
 use Labstag\Entity\Season;
 use Labstag\Entity\Serie;
 use Labstag\Message\EpisodeMessage;
 use Labstag\Message\SeasonBackdropMessage;
-use Labstag\Repository\EpisodeRepository;
 use Labstag\Repository\SeasonRepository;
 use Labstag\Service\File\FileStorageService;
 use Labstag\Service\File\FileUploadService;
@@ -92,8 +90,8 @@ class SeasonService
 
         $seasons = [];
         foreach ($seasonData as $data) {
-            $season = $this->getSeason($serie, $data);
-            $number = $data['season_number'];
+            $season           = $this->getSeason($serie, $data);
+            $number           = $data['season_number'];
             $seasons[$number] = $season;
         }
 
@@ -183,7 +181,7 @@ class SeasonService
     private function updateEpisodes(Season $season, array $details): bool
     {
         $episodeData = (isset($details['tmdb']['episodes']) && is_array($details['tmdb']['episodes'])) ? $details['tmdb']['episodes'] : [];
-        $episodes = $this->episodeService->getEpisodes($episodeData, $season);
+        $episodes    = $this->episodeService->getEpisodes($episodeData, $season);
         foreach ($episodes as $episode) {
             $this->messageDispatcherService->dispatch(new EpisodeMessage($episode->getId()));
         }

@@ -2,11 +2,8 @@
 
 namespace Labstag\Service\Imdb;
 
-use Doctrine\ORM\EntityManagerInterface;
-use Labstag\Entity\Season;
 use Labstag\Entity\Serie;
 use Labstag\Message\SeasonMessage;
-use Labstag\Repository\SeasonRepository;
 use Labstag\Repository\SerieRepository;
 use Labstag\Service\Imdb\Serie\ApiService;
 use Labstag\Service\Imdb\Serie\CategoryService as SerieCategoryService;
@@ -30,7 +27,6 @@ class SerieService
 
     public function __construct(
         private MessageDispatcherService $messageDispatcherService,
-        private EntityManagerInterface $entityManager,
         private PersonService $personService,
         private SeasonService $seasonService,
         private SerieRepository $serieRepository,
@@ -148,7 +144,7 @@ class SerieService
     private function updateSeasons(Serie $serie, array $details): bool
     {
         $seasonData = (isset($details['tmdb']['seasons']) && is_array($details['tmdb']['seasons'])) ? $details['tmdb']['seasons'] : [];
-        $seasons = $this->seasonService->getSeasons($seasonData, $serie);
+        $seasons    = $this->seasonService->getSeasons($seasonData, $serie);
         foreach ($seasons as $season) {
             $this->messageDispatcherService->dispatch(new SeasonMessage($season->getId()));
         }
