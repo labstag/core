@@ -144,8 +144,6 @@ class SeasonService
             $this->updateEpisodes($season, $details),
         ];
 
-        $this->messageDispatcherService->dispatch(new SeasonBackdropMessage((string) $season->getId()));
-
         return in_array(true, $statuses, true);
     }
 
