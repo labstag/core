@@ -80,7 +80,7 @@ class EpisodeService
 
     public function getEpisodes(array $episodeData, Season $season): array
     {
-        old = $this->episodeRepository->findBy(
+        $old = $this->episodeRepository->findBy(
             ['refseason' => $season],
             ['number' => 'ASC']
         );
