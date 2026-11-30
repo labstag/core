@@ -196,9 +196,7 @@ class SeasonService
             return false;
         }
 
-        $this->fileUploadService->setUploadedFile($poster, $season, 'posterFile');
-
-        return true;
+        return $this->fileUploadService->setUploadedFile($poster, $season, 'posterFile');
     }
 
     private function updateSeason(Season $season, array $details): bool

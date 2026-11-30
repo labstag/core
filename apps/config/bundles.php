@@ -34,16 +34,32 @@ return [
     KnpMenuBundle::class            => ['all' => true],
     KnpPaginatorBundle::class       => ['all' => true],
     TwigExtraBundle::class          => ['all' => true],
-    ...(class_exists('Symfony\Bundle\MakerBundle\MakerBundle') ? [MakerBundle::class => ['dev' => true]] : []),
-    ...(class_exists('Symfony\Bundle\WebProfilerBundle\WebProfilerBundle') ? [WebProfilerBundle::class => ['dev' => true, 'test' => true]] : []),
+    ...(class_exists(MakerBundle::class) ? [
+        MakerBundle::class => ['dev' => true],
+    ] : []),
+    ...(class_exists(WebProfilerBundle::class) ? [
+        WebProfilerBundle::class => [
+            'dev'  => true,
+            'test' => true,
+        ],
+    ] : []),
     NelmioCorsBundle::class         => ['all' => true],
-    ...(class_exists('Symfony\Bundle\DebugBundle\DebugBundle') ? [DebugBundle::class => ['dev' => true]] : []),
+    ...(class_exists(DebugBundle::class) ? [
+        DebugBundle::class => ['dev' => true],
+    ] : []),
     VichUploaderBundle::class       => ['all' => true],
     FlysystemBundle::class          => ['all' => true],
     LiipImagineBundle::class        => ['all' => true],
-    ...(class_exists('Doctrine\Bundle\FixturesBundle\DoctrineFixturesBundle') ? [DoctrineFixturesBundle::class => ['dev' => true, 'test' => true]] : []),
+    ...(class_exists(DoctrineFixturesBundle::class) ? [
+        DoctrineFixturesBundle::class => [
+            'dev'  => true,
+            'test' => true,
+        ],
+    ] : []),
     WebpackEncoreBundle::class      => ['all' => true],
     TwigComponentBundle::class      => ['all' => true],
     MonologBundle::class            => ['all' => true],
-    ...(class_exists('DAMA\DoctrineTestBundle\DAMADoctrineTestBundle') ? [DAMADoctrineTestBundle::class => ['test' => true]] : []),
+    ...(class_exists(DAMADoctrineTestBundle::class) ? [
+        DAMADoctrineTestBundle::class => ['test' => true],
+    ] : []),
 ];
