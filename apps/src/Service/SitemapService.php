@@ -208,7 +208,6 @@ class SitemapService
 
     /**
      * @param mixed[] $data
-     *
      * @return mixed[]
      */
     private function setTabs(array $data): array
@@ -223,7 +222,6 @@ class SitemapService
 
     /**
      * @param mixed[] $urls
-     *
      * @return mixed[]
      */
     private function setTabsByParent(array $urls, string $parent): array

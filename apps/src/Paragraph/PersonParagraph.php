@@ -87,7 +87,6 @@ class PersonParagraph extends ParagraphAbstract implements ParagraphInterface
 
     /**
      * @param array<string, mixed> $query
-     *
      * @return array<string, mixed>
      */
     private function setQuery(array $query): array

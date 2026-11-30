@@ -184,7 +184,6 @@ class UserCrudController extends CrudControllerAbstract
 
     /**
      * @param FormBuilderInterface<mixed> $formBuilder
-     *
      * @return FormBuilderInterface<mixed>
      */
     private function addPasswordEventListener(FormBuilderInterface $formBuilder): FormBuilderInterface

@@ -7,7 +7,6 @@ use Labstag\Entity\Movie;
 use Labstag\Service\Imdb\Movie\ApiService;
 use Labstag\Service\Imdb\Movie\CategoryService as MovieCategoryService;
 use Labstag\Service\Imdb\Movie\CompanyService as MovieCompanyService;
-use Labstag\Service\Imdb\Movie\CreditService;
 use Labstag\Service\Imdb\Movie\DetailService;
 use Labstag\Service\Imdb\Movie\ImageService;
 
@@ -29,9 +28,9 @@ class MovieService
         private EntityManagerInterface $entityManager,
         private ApiService $apiService,
         private ImageService $imageService,
-        private CreditService $creditService,
         private MovieCategoryService $movieCategoryService,
         private MovieCompanyService $movieCompanyService,
+        private PersonService $personService,
         private DetailService $detailService,
     )
     {
@@ -101,22 +100,21 @@ class MovieService
             $this->updateSaga($movie, $details),
             $this->movieCategoryService->updateCategory($movie, $details),
             $this->movieCompanyService->updateCompany($movie, $details),
-            $this->creditService->updateCredits($movie, $details),
+            $this->updateCredits($movie, $details),
             $this->detailService->updateTrailer($movie, $details),
         ];
 
         return in_array(true, $statuses, true);
     }
 
-    /**
-     * @param array<string, mixed> $details
-     */
-    /**
-     * @param array<string, mixed> $details
-     */
-    /**
-     * @param array<string, mixed> $details
-     */
+    private function updateCredits(Movie $movie, array $details): bool
+    {
+        $casting = $this->personService->getCasting($details);
+
+        $movie->setCasting($casting);
+
+        return true;
+    }
 
     /**
      * @param array<string, mixed> $details

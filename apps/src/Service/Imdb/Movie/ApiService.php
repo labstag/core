@@ -60,7 +60,6 @@ class ApiService
     /**
      * @param mixed[] $movies
      * @param mixed[] $tmdbs
-     *
      * @return array<string, mixed>
      */
     private function updateResult(array $movies, array $tmdbs): array

@@ -12,10 +12,8 @@ class TmdbPersonApi extends AbstractTmdbApi
 {
     /**
      * Get person details by ID.
-     *
      * @param string|null $language         Language (e.g., 'en-US', 'fr-FR')
      * @param string|null $appendToResponse Comma-separated list of sub-requests (combined_credits,images,etc.)
-     *
      * @return array<string, mixed>|null
      */
     public function getDetails(string $personId, ?string $language = null, ?string $appendToResponse = null): ?array

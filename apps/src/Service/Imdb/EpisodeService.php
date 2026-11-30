@@ -111,36 +111,9 @@ class EpisodeService
 
     private function updateCredits(Episode $episode, array $details): bool
     {
-        $cast = [];
-        $crew = [];
+        $casting = $this->personService->getCasting($details);
 
-        if (isset($details['credits']['cast']) && is_array($details['credits']['cast'])) {
-            foreach ($details['credits']['cast'] as $c) {
-                $person = $this->personService->getPerson($c);
-                $cast[] = [
-                    'personId'  => $person->getId(),
-                    'character' => $c['character'] ?? null,
-                ];
-            }
-        }
-
-        if (isset($details['credits']['crew']) && is_array($details['credits']['crew'])) {
-            foreach ($details['credits']['crew'] as $c) {
-                $person = $this->personService->getPerson($c);
-                $crew[] = [
-                    'personId'   => $person->getId(),
-                    'department' => $c['department'] ?? null,
-                    'job'        => $c['job'] ?? null,
-                ];
-            }
-        }
-
-        $episode->setCasting(
-            [
-                'cast' => $cast,
-                'crew' => $crew,
-            ]
-        );
+        $episode->setCasting($casting);
 
         return true;
     }

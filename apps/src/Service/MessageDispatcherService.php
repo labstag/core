@@ -34,7 +34,6 @@ class MessageDispatcherService
 
     /**
      * Dispatch un message seulement s'il n'a pas déjà été dispatché.
-     *
      * @param object $message       Le message à dispatcher
      * @param array  $stamps        Les stamps Symfony Messenger optionnels
      * @param bool   $forceDispatch Force le dispatch même si déjà dispatché
@@ -65,7 +64,6 @@ class MessageDispatcherService
 
     /**
      * Retourne le nombre de messages dispatchés par type.
-     *
      * @return array<string, int>
      */
     public function getDispatchStats(): array

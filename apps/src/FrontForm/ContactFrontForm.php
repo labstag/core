@@ -46,7 +46,6 @@ class ContactFrontForm extends FrontFormAbstract
 
     /**
      * @param array<string, mixed> $data
-     *
      * @return iterable<mixed>
      */
     #[Override]

@@ -71,7 +71,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[AutoconfigureTag('labstag.admincontroller')]
 /**
  * @template TEntity of object
- *
  * @extends AbstractCrudController<TEntity>
  */
 abstract class CrudControllerAbstract extends AbstractCrudController
@@ -317,7 +316,6 @@ abstract class CrudControllerAbstract extends AbstractCrudController
 
     /**
      * Backward compatibility helper - new code should call getRepository() or inject repositories directly.
-     *
      * @return RepositoryAbstract<object>
      */
     protected function getRepository(?string $entity = null): object
@@ -385,8 +383,6 @@ abstract class CrudControllerAbstract extends AbstractCrudController
 
     /**
      * Internal helper to fetch a Doctrine repository with generics-like safety.
-     */
-    /**
      * @return RepositoryAbstract<object>
      */
     private function getDoctrineRepository(string $entity): object

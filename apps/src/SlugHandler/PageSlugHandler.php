@@ -25,7 +25,6 @@ use function Symfony\Component\String\u;
  * Sluggable handler which slugs all parent nodes
  * recursively and synchronizes on updates. For instance
  * category tree slug could look like "food/fruits/apples".
- *
  * @final since gedmo/doctrine-extensions 3.11
  */
 class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
@@ -147,7 +146,6 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
     /**
      * Transliterates the slug and prefixes the slug
      * by collection of parent slugs.
-     *
      * @param string $separator
      * @param object $object
      */

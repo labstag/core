@@ -11,7 +11,6 @@ use Labstag\Repository\SerieRepository;
 use Labstag\Service\Imdb\Serie\ApiService;
 use Labstag\Service\Imdb\Serie\CategoryService as SerieCategoryService;
 use Labstag\Service\Imdb\Serie\CompanyService as SerieCompanyService;
-use Labstag\Service\Imdb\Serie\CreditService;
 use Labstag\Service\Imdb\Serie\DetailService;
 use Labstag\Service\Imdb\Serie\ImageService;
 use Labstag\Service\MessageDispatcherService;
@@ -32,12 +31,12 @@ class SerieService
     public function __construct(
         private MessageDispatcherService $messageDispatcherService,
         private EntityManagerInterface $entityManager,
+        private PersonService $personService,
         private SeasonService $seasonService,
         private SerieRepository $serieRepository,
         private ApiService $apiService,
         private ImageService $imageService,
         private DetailService $detailService,
-        private CreditService $creditService,
         private SerieCategoryService $categoryService,
         private SerieCompanyService $companyService,
     )
@@ -127,7 +126,7 @@ class SerieService
             $this->categoryService->updateCategory($serie, $details),
             $this->detailService->updateTrailer($serie, $details),
             $this->companyService->updateCompany($serie, $details),
-            $this->creditService->updateCredits($serie, $details),
+            $this->updateCredits($serie, $details),
             $this->updateSeasons($serie, $details),
         ];
 
@@ -157,15 +156,15 @@ class SerieService
         }
     }
 
-    /**
-     * @param array<string, mixed> $details
-     */
-    /**
-     * @param array<string, mixed> $details
-     */
-    /**
-     * @param array<string, mixed> $details
-     */
+    private function updateCredits(Serie $serie, array $details): bool
+    {
+        $casting = $this->personService->getCasting($details);
+
+        $serie->setCasting($casting);
+
+        return true;
+    }
+
     /**
      * @param array<string, mixed> $details
      */
@@ -190,10 +189,4 @@ class SerieService
         return true;
     }
 
-    /**
-     * @param array<string, mixed> $details
-     */
-    /**
-     * @param array<string, mixed> $details
-     */
 }

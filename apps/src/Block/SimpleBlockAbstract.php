@@ -53,9 +53,7 @@ abstract class SimpleBlockAbstract extends BlockAbstract
 
     /**
      * Build the data array for simple blocks.
-     *
      * @param mixed[] $data
-     *
      * @return mixed[]
      */
     protected function buildSimpleBlockData(Block $block, array $data): array
@@ -68,7 +66,6 @@ abstract class SimpleBlockAbstract extends BlockAbstract
 
     /**
      * Validate block data before processing.
-     *
      * @param mixed[] $data
      */
     protected function validateBlockData(array $data): bool

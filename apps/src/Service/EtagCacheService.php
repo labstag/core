@@ -21,7 +21,6 @@ class EtagCacheService
     /**
      * Cache of calculated ETags to avoid multiple recalculations
      * during the same request.
-     *
      * @var array<string, string>
      */
     private array $etagCache = [];
@@ -29,7 +28,6 @@ class EtagCacheService
     /**
      * Cache of last modifications to avoid multiple recalculations
      * during the same request.
-     *
      * @var array<string, DateTimeInterface|null>
      */
     private array $lastModifiedCache = [];
@@ -45,7 +43,6 @@ class EtagCacheService
 
     /**
      * Generates an ETag for a collection of entities.
-     *
      * @param object[] $entities
      */
     public function generateCollectionEtag(array $entities): string
@@ -67,7 +64,6 @@ class EtagCacheService
 
     /**
      * Generates a unique ETag for a given entity.
-     *
      * The ETag is based on:
      * - The entity's class name
      * - The entity's ID (if available)
@@ -92,7 +88,6 @@ class EtagCacheService
 
     /**
      * Generates all necessary cache headers for an entity.
-     *
      * @return array{etag: string, lastModified: DateTimeInterface|null, headers: array<string, string>}
      */
     public function getCacheHeaders(object $entity): array
@@ -118,7 +113,6 @@ class EtagCacheService
 
     /**
      * Retrieves the last modification date of an entity.
-     *
      * Priority:
      * 1. updatedAt (if available and not null)
      * 2. createdAt (if available and not null)
@@ -140,7 +134,6 @@ class EtagCacheService
 
     /**
      * Generates optimized cache headers according to entity type.
-     *
      * @return array{etag: string, lastModified: DateTimeInterface|null, headers: array<string, string>}
      */
     public function getOptimizedCacheHeaders(object $entity): array
@@ -225,7 +218,6 @@ class EtagCacheService
 
     /**
      * Builds the ETag parts for an entity.
-     *
      * @return string[]
      */
     private function buildEtagParts(object $entity): array
@@ -256,7 +248,6 @@ class EtagCacheService
     /**
      * Extracts critical properties of an entity for ETag generation.
      * These properties influence rendering and should trigger an ETag change.
-     *
      * @return array<string, mixed>
      */
     private function extractCriticalProperties(object $entity): array

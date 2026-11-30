@@ -133,7 +133,7 @@ class SeasonCrudController extends CrudControllerAbstract
      * Page-aware variant to avoid AssociationConfigurator errors on index/detail pages.
      * - On index/detail: always return a read-only CollectionField (count/list via template).
      * - On edit/new: only return an AssociationField if Doctrine metadata confirms the association,
-     *   otherwise hide the field on forms (no-op for safety).
+     * otherwise hide the field on forms (no-op for safety).
      */
     public function episodesFieldForPage(string $entityFqcn, string $pageName): AssociationField|CollectionField
     {

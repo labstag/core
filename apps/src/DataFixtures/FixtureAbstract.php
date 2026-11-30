@@ -147,7 +147,6 @@ abstract class FixtureAbstract extends Fixture
 
     /**
      * @param mixed[] $data
-     *
      * @return mixed[]
      */
     private function correctionArray(array $data): array
