@@ -180,7 +180,12 @@ class SeasonService
         $episodeData = (isset($details['tmdb']['episodes']) && is_array($details['tmdb']['episodes'])) ? $details['tmdb']['episodes'] : [];
         $episodes    = $this->episodeService->getEpisodes($episodeData, $season);
         foreach ($episodes as $episode) {
-            $this->messageDispatcherService->dispatch(new EpisodeMessage($episode->getId()));
+            if (is_null($episode->getId())) {
+                $this->episodeService->save($episode);
+            }
+            if (!is_null($episode->getId())) {
+                $this->messageDispatcherService->dispatch(new EpisodeMessage($episode->getId()));
+            }
         }
 
         return true;

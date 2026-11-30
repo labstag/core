@@ -2,6 +2,7 @@
 
 namespace Labstag\Service\Imdb;
 
+use Labstag\Entity\Season;
 use Labstag\Entity\Serie;
 use Labstag\Message\SeasonMessage;
 use Labstag\Repository\SerieRepository;
@@ -146,7 +147,15 @@ class SerieService
         $seasonData = (isset($details['tmdb']['seasons']) && is_array($details['tmdb']['seasons'])) ? $details['tmdb']['seasons'] : [];
         $seasons    = $this->seasonService->getSeasons($seasonData, $serie);
         foreach ($seasons as $season) {
-            $this->messageDispatcherService->dispatch(new SeasonMessage($season->getId()));
+            if (!$season instanceof Season) {
+                continue;
+            }
+            if (is_null($season->getId())) {
+                $this->seasonService->save($season);
+            }
+            if (!is_null($season->getId())) {
+                $this->messageDispatcherService->dispatch(new SeasonMessage($season->getId()));
+            }
         }
 
         return true;
