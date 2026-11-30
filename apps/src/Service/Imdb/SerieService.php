@@ -133,29 +133,6 @@ class SerieService
         return in_array(true, $statuses, true);
     }
 
-    private function cleanupTrashSerie(Serie $serie): void
-    {
-        $repository = $this->entityManager->getRepository(Season::class);
-        if (!$repository instanceof SeasonRepository) {
-            return;
-        }
-
-        $filters = $this->entityManager->getFilters();
-        if ($filters->has('softdeleteable') && $filters->isEnabled('softdeleteable')) {
-            $filters->disable('softdeleteable');
-        }
-
-        $paragraphs = $repository->getdeleteTrashBySerie($serie);
-        foreach ($paragraphs as $paragraph) {
-            $this->entityManager->remove($paragraph);
-        }
-
-        $this->entityManager->flush();
-        if ($filters->has('softdeleteable') && !$filters->isEnabled('softdeleteable')) {
-            $filters->enable('softdeleteable');
-        }
-    }
-
     private function updateCredits(Serie $serie, array $details): bool
     {
         $casting = $this->personService->getCasting($details);
@@ -170,21 +147,11 @@ class SerieService
      */
     private function updateSeasons(Serie $serie, array $details): bool
     {
-        if (isset($details['tmdb']['seasons']) && is_array($details['tmdb']['seasons'])) {
-            foreach ($details['tmdb']['seasons'] as $seasonData) {
-                $season = $this->seasonService->getSeason($serie, $seasonData);
-                if ($season instanceof Season) {
-                    $this->seasonService->save($season);
-                }
-            }
-        }
-
-        $seasons = $this->seasonService->getSeasons($serie);
+        $seasonData = (isset($details['tmdb']['seasons']) && is_array($details['tmdb']['seasons'])) ? $details['tmdb']['seasons'] : [];
+        $seasons = $this->seasonService->getSeasons($seasonData, $serie);
         foreach ($seasons as $season) {
             $this->messageDispatcherService->dispatch(new SeasonMessage($season->getId()));
         }
-
-        $this->cleanupTrashSerie($serie);
 
         return true;
     }

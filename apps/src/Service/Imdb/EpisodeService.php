@@ -78,12 +78,30 @@ class EpisodeService
         return $selectEpisode;
     }
 
-    public function getEpisodes(Season $season): array
+    public function getEpisodes(array $episodeData, Season $season): array
     {
-        return $this->episodeRepository->findBy(
+        old = $this->episodeRepository->findBy(
             ['refseason' => $season],
             ['number' => 'ASC']
         );
+
+        $episodes = [];
+        foreach ($episodeData as $data) {
+            $episode = $this->getEpisode($season, $data);
+            $number = $data['episode_number'];
+            $episodes[$number] = $episode;
+        }
+
+        foreach ($old as $episode) {
+            $number = $episode->getNumber();
+            if (!isset($episodes[$number])) {
+                $this->episodeRepository->delete($episode);
+            }
+        }
+
+        return $episodes;
+
+
     }
 
     public function save(Episode $episode): void
