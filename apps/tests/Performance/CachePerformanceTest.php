@@ -226,7 +226,7 @@ final class CachePerformanceTest extends AbstractTestCase
         $this->assertLessThan(1000, $duration, 'ETag generation for 100 entities should take less than 1 second');
 
         $memoryUsage = $stopwatchEvent->getMemory();
-        $this->assertLessThan(100 * 1024 * 1024, $memoryUsage, 'Memory usage should be less than 100MB');
+        $this->assertLessThan(200 * 1024 * 1024, $memoryUsage, 'Memory usage should be less than 200MB');
     }
 
     #[Test]

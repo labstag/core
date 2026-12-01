@@ -84,6 +84,11 @@ abstract class FileStorageAbstract
         return $this->type;
     }
 
+    public function saveFileInAdapter(string $fileName, mixed $content): void
+    {
+        $this->getFilesystem()->write($fileName, (string) $content);
+    }
+
     public function setAdapter(mixed $adapter): self
     {
         $this->adapter = $adapter;
