@@ -8,6 +8,9 @@ use Labstag\Entity\MovieCategory;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CategoryCrudControllerAbstract<object>
+ */
 class MovieCategoryCrudController extends CategoryCrudControllerAbstract
 {
     #[Override]

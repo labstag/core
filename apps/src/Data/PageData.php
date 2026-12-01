@@ -8,6 +8,9 @@ use Override;
 
 class PageData extends HomeData implements DataInterface
 {
+    /**
+     * @return array<string, mixed>
+     */
     #[Override]
     public function generateSlug(object $entity): array
     {
@@ -17,6 +20,9 @@ class PageData extends HomeData implements DataInterface
         return $slug;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function generateSlugPage(object $entity): array
     {
         $slug = parent::generateSlug($entity);
@@ -36,6 +42,9 @@ class PageData extends HomeData implements DataInterface
         return $this->getEntityBySlugPage($slug);
     }
 
+    /**
+     * @return array<int, string>
+     */
     #[Override]
     public function getShortCodes(): array
     {

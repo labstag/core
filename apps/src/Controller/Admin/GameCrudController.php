@@ -24,6 +24,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class GameCrudController extends CrudControllerAbstract
 {
     #[AdminRoute(path: '/add-by-api')]

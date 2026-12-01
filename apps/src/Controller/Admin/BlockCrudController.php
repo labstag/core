@@ -32,6 +32,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class BlockCrudController extends CrudControllerAbstract
 {
     #[Override]

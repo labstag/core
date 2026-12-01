@@ -54,6 +54,11 @@ class MovieService
         return $country;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     *
+     * @return array<string, mixed>
+     */
     public function getMovieApi(array $data, int $page = 1): array
     {
         return $this->apiService->getMovieApi($data, $page);
@@ -107,6 +112,9 @@ class MovieService
         return in_array(true, $statuses, true);
     }
 
+    /**
+     * @param array<string, mixed> $details
+     */
     private function updateCredits(Movie $movie, array $details): bool
     {
         $casting = $this->personService->getCasting($details);

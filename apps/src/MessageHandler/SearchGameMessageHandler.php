@@ -63,6 +63,9 @@ final class SearchGameMessageHandler
         );
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     private function getGameByRow(array $data): ?Game
     {
         $entityRepository = $this->entityManager->getRepository(Game::class);
@@ -74,6 +77,11 @@ final class SearchGameMessageHandler
         );
     }
 
+    /**
+     * @param array<mixed> $data
+     *
+     * @return array<mixed>|null
+     */
     private function getResultApiForData(array $data, string $platformId): ?array
     {
         $entityRepository = $this->entityManager->getRepository(Platform::class);

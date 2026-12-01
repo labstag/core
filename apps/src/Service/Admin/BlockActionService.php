@@ -18,6 +18,9 @@ class BlockActionService
     {
     }
 
+    /**
+     * @return Block[]
+     */
     public function getBlocksOrdered(): array
     {
         $queryBuilder = $this->blockRepository->createQueryBuilder('b');
@@ -28,11 +31,18 @@ class BlockActionService
         return $query->getResult();
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function newBlock(): array
     {
         return $this->blockService->getAll(null);
     }
 
+    /**
+     * @param string[] $allTypes
+     * @param array<string, mixed> $request
+     */
     public function processPositionBlock(array $allTypes, array $request, BlockRepository $repository): void
     {
         foreach ($allTypes as $allType) {

@@ -15,6 +15,9 @@ use Symfony\Component\Translation\TranslatableMessage;
 
 class CategoryData extends DataAbstract implements DataInterface
 {
+    /**
+     * @return array<string, mixed>
+     */
     #[Override]
     public function generateSlug(object $entity): array
     {
@@ -113,7 +116,11 @@ class CategoryData extends DataAbstract implements DataInterface
 
         $slugSecond = str_replace('category-', '', $slugSecond);
 
-        return $this->entityManager->getRepository($typeclass)->findOneBy(
+        /** @var \Doctrine\ORM\EntityRepository<object> $repository */
+        /** @phpstan-ignore-next-line */
+        $repository = $this->entityManager->getRepository($typeclass);
+
+        return $repository->findOneBy(
             ['slug' => $slugSecond]
         );
     }
@@ -156,7 +163,10 @@ class CategoryData extends DataAbstract implements DataInterface
         }
 
         $slugSecond = str_replace('category-', '', $slugSecond);
-        $category   = $this->entityManager->getRepository($typeclass)->findOneBy(
+        /** @var \Doctrine\ORM\EntityRepository<object> $repository */
+        /** @phpstan-ignore-next-line */
+        $repository = $this->entityManager->getRepository($typeclass);
+        $category   = $repository->findOneBy(
             ['slug' => $slugSecond]
         );
         if (!$category instanceof Category) {

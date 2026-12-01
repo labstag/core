@@ -26,6 +26,13 @@ class LoginForm extends FrontFormAbstract
         return new TranslatableMessage('Form login');
     }
 
+    /**
+     * @param FormInterface<mixed> $form
+     * @param mixed $paragraph
+     * @param mixed $data
+     *
+     * @return array<string, mixed>
+     */
     #[Override]
     public function setParamsTwig(
         FormInterface $form,

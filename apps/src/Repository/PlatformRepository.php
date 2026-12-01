@@ -17,6 +17,9 @@ class PlatformRepository extends RepositoryAbstract
         parent::__construct($registry, Platform::class);
     }
 
+    /**
+     * @return string[]
+     */
     public function getAllIgdb(): array
     {
         $queryBuilder = $this->createQueryBuilder('p');
@@ -27,6 +30,9 @@ class PlatformRepository extends RepositoryAbstract
         return array_column($result, 'igdb');
     }
 
+    /**
+     * @return Platform[]
+     */
     public function notInGame(Game $game): array
     {
         $queryBuilder = $this->createQueryBuilder('p');

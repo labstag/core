@@ -35,6 +35,10 @@ final class ImportMessageHandler
         };
     }
 
+    /**
+     * @param array<string, mixed> $row
+     * @param array<string, mixed> $data
+     */
     private function createMessage(string $type, array $row, array $data): ?object
     {
         return match ($type) {
@@ -61,6 +65,9 @@ final class ImportMessageHandler
         };
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function importCsvFile(string $path, array $data, string $type): void
     {
         $delimiter = match ($type) {
@@ -88,6 +95,9 @@ final class ImportMessageHandler
         }
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function importXmlFile(string $path, array $data, string $type): void
     {
         $rows   = $this->fileService->getimportXmlFile($path);

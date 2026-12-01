@@ -9,6 +9,9 @@ use Override;
 
 class GameData extends PageData implements DataInterface
 {
+    /**
+     * @return array<string, mixed>
+     */
     #[Override]
     public function generateSlug(object $entity): array
     {
@@ -37,6 +40,9 @@ class GameData extends PageData implements DataInterface
         return $this->getEntityBySlugGame($slug);
     }
 
+    /**
+     * @return array<int, string>
+     */
     #[Override]
     public function getShortCodes(): array
     {

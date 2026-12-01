@@ -67,16 +67,25 @@ class FileService
         return $this->fileStorageService->getFullBasePath($entity, $type);
     }
 
+    /**
+     * @return array<int, mixed>
+     */
     public function getimportCsvFile(string $path, string $delimiter = ','): array
     {
         return $this->fileImportService->getimportCsvFile($path, $delimiter);
     }
 
+    /**
+     * @return array<int, mixed>
+     */
     public function getimportXmlFile(string $path): array
     {
         return $this->fileImportService->getimportXmlFile($path);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getInfoImage(string $file): array
     {
         return $this->fileUploadService->getInfoImage($file);
@@ -101,13 +110,16 @@ class FileService
         return $this->fileUploadService->getSizeFormat($size);
     }
 
-    public function saveFileInAdapter(string $type, string $fileName, $content): null
+    public function saveFileInAdapter(string $type, string $fileName, mixed $content): null
     {
         $this->fileStorageService->saveFileInAdapter($type, $fileName, $content);
 
         return null;
     }
 
+    /**
+     * @param array<int, string> $files
+     */
     public function setImgPatchwork(?Season $season, array $files): ?string
     {
         return $this->fileUploadService->setImgPatchwork($season, $files);

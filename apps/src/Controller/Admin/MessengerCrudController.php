@@ -16,6 +16,9 @@ use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 use Throwable;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class MessengerCrudController extends CrudControllerAbstract
 {
     public function configureActions(Actions $actions): Actions

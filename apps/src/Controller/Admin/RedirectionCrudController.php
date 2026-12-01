@@ -25,6 +25,9 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Translation\TranslatableMessage;
 use ZipArchive;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class RedirectionCrudController extends CrudControllerAbstract
 {
     private const FIELDCSV = 2;
@@ -167,7 +170,7 @@ class RedirectionCrudController extends CrudControllerAbstract
 
     public function testSource(Request $request): RedirectResponse
     {
-        $entityId = $request->query->get('entityId');
+        $entityId = $request->query->getInt('entityId');
 
         return $this->redirectionActionService->testSource($entityId);
     }

@@ -40,6 +40,9 @@ class EpisodeRepository extends RepositoryAbstract
         parent::delete($entity);
     }
 
+    /**
+     * @return Episode[]
+     */
     public function getByCasting(string $personId): array
     {
         $queryBuilder = $this->createQueryBuilder('e');
@@ -52,6 +55,9 @@ class EpisodeRepository extends RepositoryAbstract
         return $query->getResult();
     }
 
+    /**
+     * @return Episode[]
+     */
     public function getdeleteTrashBySeason(Season $season): array
     {
         $queryBuilder = $this->createQueryBuilder('e');

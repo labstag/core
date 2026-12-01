@@ -180,6 +180,9 @@ class SagaData extends PageData implements DataInterface
         );
     }
 
+    /**
+     * @return array<int, object>
+     */
     private function getJsonLdActors(Movie $movie): array
     {
         $actors = [];

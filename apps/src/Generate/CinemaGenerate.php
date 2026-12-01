@@ -126,6 +126,9 @@ class CinemaGenerate
         }
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function getMovies(DateTime $gte, DateTime $lte, Configuration $configuration): array
     {
         $locale        = $configuration->getLanguageTmdb();
@@ -158,6 +161,10 @@ class CinemaGenerate
         return $this->entityManager->getRepository(User::class)->find($userId);
     }
 
+    /**
+     * @param array<string, mixed> $movieData
+     * @param array<int, string> $images
+     */
     private function setMovie(Page $page, array $movieData, string $locale, array &$images, int $key): void
     {
         if (!isset($movieData['release_date'])) {
@@ -203,6 +210,9 @@ class CinemaGenerate
         $this->setVideo($page, $movieData);
     }
 
+    /**
+     * @param array<string, mixed> $movies
+     */
     private function setMovies(Page $page, array $movies, string $locale): void
     {
         $images = [];
@@ -216,6 +226,9 @@ class CinemaGenerate
         }
     }
 
+    /**
+     * @param array<string, mixed> $movieData
+     */
     private function setVideo(Page $page, array $movieData): void
     {
         $videos   = $this->theMovieDbApi->getVideosMovie($movieData['id']);

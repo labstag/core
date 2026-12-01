@@ -5,6 +5,7 @@ namespace Labstag\Field\HttpLogs;
 use EasyCorp\Bundle\EasyAdminBundle\Contracts\Field\FieldInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Field\FieldTrait;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Translation\TranslatableMessage;
 
 final class IsBotField implements FieldInterface
 {
@@ -18,7 +19,7 @@ final class IsBotField implements FieldInterface
     public const OPTION_TOGGLE_URL = 'toggleUrl';
 
     /**
-     * @param false|string|null $label
+     * @param false|string|TranslatableMessage|null $label
      */
     public static function new(string $propertyName, $label = null): self
     {

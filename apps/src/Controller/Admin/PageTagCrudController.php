@@ -8,6 +8,9 @@ use Labstag\Entity\PageTag;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends TagCrudControllerAbstract<object>
+ */
 class PageTagCrudController extends TagCrudControllerAbstract
 {
     #[Override]

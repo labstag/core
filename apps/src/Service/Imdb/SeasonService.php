@@ -27,6 +27,9 @@ class SeasonService
     {
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function getSeason(Serie $serie, array $data): ?Season
     {
         $filters = $this->entityManager->getFilters();
@@ -80,6 +83,11 @@ class SeasonService
         return $selectSeason;
     }
 
+    /**
+     * @param array<int, array<string, mixed>> $seasonData
+     *
+     * @return array<int, ?Season>
+     */
     public function getSeasons(array $seasonData, Serie $serie): array
     {
         $old = $this->seasonRepository->findBy(
@@ -175,6 +183,9 @@ class SeasonService
         return true;
     }
 
+    /**
+     * @param array<string, mixed> $details
+     */
     private function updateEpisodes(Season $season, array $details): bool
     {
         $episodeData = (isset($details['tmdb']['episodes']) && is_array($details['tmdb']['episodes'])) ? $details['tmdb']['episodes'] : [];
@@ -183,6 +194,7 @@ class SeasonService
             if (is_null($episode->getId())) {
                 $this->episodeService->save($episode);
             }
+
             if (!is_null($episode->getId())) {
                 $this->messageDispatcherService->dispatch(new EpisodeMessage($episode->getId()));
             }
@@ -204,6 +216,9 @@ class SeasonService
         return $this->fileUploadService->setUploadedFile($poster, $season, 'posterFile');
     }
 
+    /**
+     * @param array<string, mixed> $details
+     */
     private function updateSeason(Season $season, array $details): bool
     {
         $season->setTitle($details['tmdb']['name']);

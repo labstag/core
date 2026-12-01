@@ -45,7 +45,7 @@ final class ParagraphParentConfigurator implements FieldConfiguratorInterface
         $fieldDto->setValue($object->value);
         $fieldDto->setProperty($object->name);
         $fieldDto->getDoctrineMetadata()
-            ->set('targetEntity', ClassUtils::getClass($object->value));
+            ->set('targetEntity', ClassUtils::getClass((object) $object->value));
 
         $targetEntityFqcn = $fieldDto->getDoctrineMetadata()
             ->get('targetEntity');
@@ -92,6 +92,9 @@ final class ParagraphParentConfigurator implements FieldConfiguratorInterface
         return ParagraphParentField::class === $fieldDto->getFieldFqcn();
     }
 
+    /**
+     * @param AdminContext<object> $adminContext
+     */
     private function configureAutocomplete(FieldDto $fieldDto, AdminContext $adminContext, object $object): void
     {
         $targetCrudControllerFqcn = $fieldDto->getCustomOption(ParagraphParentField::OPTION_CRUD_CONTROLLER);
@@ -124,6 +127,9 @@ final class ParagraphParentConfigurator implements FieldConfiguratorInterface
         $fieldDto->setFormTypeOption('attr.data-ea-autocomplete-endpoint-url', $adminUrlGenerator);
     }
 
+    /**
+     * @param EntityDto<object> $entityDto
+     */
     private function configureSecond(FieldDto $fieldDto, EntityDto $entityDto, string $propertyName): void
     {
         if ($entityDto->getClassMetadata()->isSingleValuedAssociation($propertyName)) {
@@ -135,6 +141,9 @@ final class ParagraphParentConfigurator implements FieldConfiguratorInterface
         }
     }
 
+    /**
+     * @param EntityDto<object> $entityDto
+     */
     private function configureTest(FieldDto $fieldDto, EntityDto $entityDto, string $propertyName): void
     {
         $propertyNameParts = explode('.', $propertyName);
@@ -218,6 +227,9 @@ final class ParagraphParentConfigurator implements FieldConfiguratorInterface
         return (string) $entityInstance;
     }
 
+    /**
+     * @param EntityDto<object> $entityDto
+     */
     private function generateLinkToAssociatedEntity(?string $crudController, EntityDto $entityDto): ?string
     {
         if (is_null($crudController)) {

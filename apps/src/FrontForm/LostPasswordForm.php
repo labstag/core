@@ -25,6 +25,13 @@ class LostPasswordForm extends FrontFormAbstract
         return new TranslatableMessage('Form lost password');
     }
 
+    /**
+     * @param FormInterface<mixed> $form
+     * @param mixed $paragraph
+     * @param mixed $data
+     *
+     * @return array<string, mixed>
+     */
     #[Override]
     public function setParamsTwig(
         FormInterface $form,

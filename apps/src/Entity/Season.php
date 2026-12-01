@@ -27,10 +27,10 @@ class Season implements Stringable, EntityWithParagraphsInterface
     use TimestampableTrait;
 
     #[ORM\Column(length: 255, nullable: true)]
-    public $backdrop;
+    public ?string $backdrop = null;
 
     #[Vich\UploadableField(mapping: 'season', fileNameProperty: 'backdrop')]
-    public $backdropFile;
+    public ?File $backdropFile = null;
 
     #[ORM\Column(name: 'air_date', type: Types::DATE_MUTABLE, nullable: true)]
     protected ?DateTime $airDate = null;

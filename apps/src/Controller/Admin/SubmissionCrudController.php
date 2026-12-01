@@ -12,6 +12,9 @@ use Labstag\FrontForm\FrontFormAbstract;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class SubmissionCrudController extends CrudControllerAbstract
 {
     #[Override]

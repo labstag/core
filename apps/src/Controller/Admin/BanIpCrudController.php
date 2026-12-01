@@ -11,6 +11,9 @@ use Labstag\Field\WysiwygField;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class BanIpCrudController extends CrudControllerAbstract
 {
     #[Override]

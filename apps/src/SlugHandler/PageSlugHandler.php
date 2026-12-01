@@ -9,8 +9,9 @@
 
 namespace Labstag\SlugHandler;
 
-use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\Mapping\ClassMetadata;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\UnitOfWork;
 use Doctrine\Persistence\ObjectManager;
 use Doctrine\Persistence\Proxy;
 use Gedmo\Exception\InvalidMappingException;
@@ -169,9 +170,6 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
         return $this->prefix . $slug;
     }
 
-    /**
-     * @param ClassMetadata<object> $meta
-     */
     public static function validate(array $options, ClassMetadata $meta): void
     {
         if (!$meta->isSingleValuedAssociation($options['parentRelationField'])) {
@@ -185,6 +183,14 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
         }
     }
 
+    /**
+     * @param iterable<mixed> $objects
+     * @param ClassMetadata $meta
+     * @param array<mixed> $config
+     * @param mixed $target
+     * @param mixed $slug
+     * @param UnitOfWork $uow
+     */
     private function otherObjects(
         SluggableAdapter $sluggableAdapter,
         $objects,
@@ -205,18 +211,24 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
                 continue;
             }
 
-            $objectSlug = (string) $meta->getFieldValue($object, $config['slug']);
+            /** @var \Doctrine\ORM\Mapping\ClassMetadata $ormMeta */
+            $ormMeta    = $meta;
+            $objectSlug = (string) $ormMeta->getFieldValue($object, $config['slug']);
             if (preg_match(sprintf('@^%s%s@smi', $target, $config['pathSeparator']), $objectSlug)) {
                 $objectSlug = str_replace($target, $slug, $objectSlug);
-                $meta->setFieldValue($object, $config['slug'], $objectSlug);
+                $ormMeta->setFieldValue($object, $config['slug'], $objectSlug);
                 $sluggableAdapter->setOriginalObjectProperty($uow, $object, $config['slug'], $objectSlug);
             }
         }
     }
 
+    /**
+     * @param object $object
+     */
     private function setHome(SluggableAdapter $sluggableAdapter, $object): void
     {
         $objectManager    = $sluggableAdapter->getObjectManager();
+        /** @var \Doctrine\ORM\Mapping\ClassMetadata $classMetadata */
         $classMetadata    = $objectManager->getClassMetadata($object::class);
         $objectRepository = $objectManager->getRepository($classMetadata->getName());
 

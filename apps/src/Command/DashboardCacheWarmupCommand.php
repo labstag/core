@@ -13,6 +13,9 @@ use Symfony\Contracts\Cache\CacheInterface;
 #[AsCommand(name: 'dashboard:cache:warmup', description: 'Pre-warm the admin dashboard cache')]
 class DashboardCacheWarmupCommand extends Command
 {
+    /**
+     * @param iterable<int, mixed> $crudControllers
+     */
     public function __construct(
         private CacheInterface $cache,
         private EntityManagerInterface $entityManager,
@@ -45,6 +48,7 @@ class DashboardCacheWarmupCommand extends Command
                 continue;
             }
 
+            /** @var class-string $entityFqcn */
             $stats[] = [
                 'label' => $label,
                 'count' => $this->entityManager->getRepository($entityFqcn)->count([]),

@@ -155,6 +155,9 @@ class Serie implements Stringable, EntityWithParagraphsInterface
     #[ORM\Column(nullable: true)]
     protected ?int $votes = null;
 
+    /**
+     * @var array<mixed>|null
+     */
     #[ORM\Column(type: Types::JSON, nullable: true)]
     private ?array $casting = null;
 
@@ -233,6 +236,9 @@ class Serie implements Stringable, EntityWithParagraphsInterface
         return $this->backdropFile;
     }
 
+    /**
+     * @return array<mixed>|null
+     */
     public function getCasting(): ?array
     {
         return $this->casting;
@@ -435,6 +441,9 @@ class Serie implements Stringable, EntityWithParagraphsInterface
         $this->backdropFile = $backdropFile;
     }
 
+    /**
+     * @param array<mixed>|null $casting
+     */
     public function setCasting(?array $casting): static
     {
         $this->casting = $casting;

@@ -8,6 +8,9 @@ use Labstag\Entity\PostTag;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends TagCrudControllerAbstract<object>
+ */
 class PostTagCrudController extends TagCrudControllerAbstract
 {
     #[Override]

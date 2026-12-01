@@ -50,6 +50,9 @@ abstract class BlockAbstract extends AbstractController implements BlockInterfac
      */
     protected array $templates = [];
 
+    /**
+     * @param iterable<int, mixed> $datas
+     */
     public function __construct(
         #[AutowireIterator('labstag.datas')]
         protected iterable $datas,
@@ -135,6 +138,8 @@ abstract class BlockAbstract extends AbstractController implements BlockInterfac
     }
 
     /**
+     * @param class-string $entity
+     *
      * @return RepositoryAbstract<object>
      */
     protected function getRepository(string $entity): object

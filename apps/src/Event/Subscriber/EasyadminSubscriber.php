@@ -9,6 +9,9 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
 class EasyadminSubscriber extends EventEntityLib
 {
+    /**
+     * @param BeforeEntityPersistedEvent<object> $beforeEntityPersistedEvent
+     */
     #[AsEventListener(event: BeforeEntityPersistedEvent::class)]
     public function beforePersisted(BeforeEntityPersistedEvent $beforeEntityPersistedEvent): void
     {
@@ -16,6 +19,9 @@ class EasyadminSubscriber extends EventEntityLib
         $this->prePersistMethods($instance, $this->entityManager);
     }
 
+    /**
+     * @param BeforeEntityUpdatedEvent<object> $beforeEntityUpdatedEvent
+     */
     #[AsEventListener(event: BeforeEntityUpdatedEvent::class)]
     public function beforeUpdated(BeforeEntityUpdatedEvent $beforeEntityUpdatedEvent): void
     {

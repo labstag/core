@@ -90,7 +90,7 @@ abstract class EventEntityLib
         $workflow->apply($object, 'submit');
     }
 
-    protected function postPersistMethods(object $object, EntityManagerInterface $entityManager)
+    protected function postPersistMethods(object $object, EntityManagerInterface $entityManager): void
     {
         $this->updateEntityStory($object);
         $this->updateEntityChapter($object);
@@ -102,7 +102,7 @@ abstract class EventEntityLib
         $entityManager->flush();
     }
 
-    protected function prePersistMethods(object $object, EntityManagerInterface $entityManager)
+    protected function prePersistMethods(object $object, EntityManagerInterface $entityManager): void
     {
         $this->initworkflow($object);
         $this->updateEntityBanIp($object, $entityManager);

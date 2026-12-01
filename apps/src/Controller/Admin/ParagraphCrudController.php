@@ -16,6 +16,9 @@ use Override;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class ParagraphCrudController extends CrudControllerAbstract
 {
     #[Override]

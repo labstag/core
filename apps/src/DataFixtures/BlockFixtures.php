@@ -149,6 +149,7 @@ class BlockFixtures extends FixtureAbstract implements DependentFixtureInterface
         $block->setTitle('Header Link');
         $block->setRegion('header');
         $block->setClasses('headerlink_principal');
+        assert($block instanceof LinksBlock);
         $this->addLinksHeader($block);
         yield $block;
 
@@ -199,12 +200,14 @@ class BlockFixtures extends FixtureAbstract implements DependentFixtureInterface
         $block = $this->newBlock('links');
         $block->setRegion('footer');
         $block->setTitle('Footer Link');
+        assert($block instanceof LinksBlock);
         $this->addLinksFooter1($block);
         yield $block;
 
         $block = $this->newBlock('links');
         $block->setRegion('footer');
         $block->setTitle('Footer Link');
+        assert($block instanceof LinksBlock);
         $this->addLinksFooter2($block);
         yield $block;
     }

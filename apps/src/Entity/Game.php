@@ -70,6 +70,10 @@ class Game implements EntityWithParagraphsInterface
     protected ?string $slug = null;
 
     #[ORM\Column(nullable: true)]
+
+    /**
+     * @var array<mixed>|null
+     */
     private ?array $artworks = null;
 
     /**
@@ -112,6 +116,10 @@ class Game implements EntityWithParagraphsInterface
     private ?DateTime $release_date = null;
 
     #[ORM\Column(nullable: true)]
+
+    /**
+     * @var array<mixed>|null
+     */
     private ?array $screenshots = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -124,6 +132,10 @@ class Game implements EntityWithParagraphsInterface
     private ?string $url = null;
 
     #[ORM\Column(nullable: true)]
+
+    /**
+     * @var array<mixed>|null
+     */
     private ?array $videos = null;
 
     public function __construct()
@@ -171,6 +183,9 @@ class Game implements EntityWithParagraphsInterface
         return $this;
     }
 
+    /**
+     * @return array<mixed>|null
+     */
     public function getArtworks(): ?array
     {
         return $this->artworks;
@@ -217,6 +232,9 @@ class Game implements EntityWithParagraphsInterface
         return $this->meta;
     }
 
+    /**
+     * @return Collection<int, Paragraph>
+     */
     public function getParagraphs(): Collection
     {
         return $this->paragraphs;
@@ -235,6 +253,9 @@ class Game implements EntityWithParagraphsInterface
         return $this->release_date;
     }
 
+    /**
+     * @return array<mixed>|null
+     */
     public function getScreenshots(): ?array
     {
         return $this->screenshots;
@@ -260,6 +281,9 @@ class Game implements EntityWithParagraphsInterface
         return $this->url;
     }
 
+    /**
+     * @return array<mixed>|null
+     */
     public function getVideos(): ?array
     {
         return $this->videos;
@@ -302,6 +326,9 @@ class Game implements EntityWithParagraphsInterface
         return $this;
     }
 
+    /**
+     * @param array<mixed>|null $artworks
+     */
     public function setArtworks(?array $artworks): static
     {
         $this->artworks = $artworks;
@@ -347,6 +374,9 @@ class Game implements EntityWithParagraphsInterface
         return $this;
     }
 
+    /**
+     * @param array<mixed>|null $screenshots
+     */
     public function setScreenshots(?array $screenshots): static
     {
         $this->screenshots = $screenshots;
@@ -382,6 +412,9 @@ class Game implements EntityWithParagraphsInterface
         return $this;
     }
 
+    /**
+     * @param array<mixed>|null $videos
+     */
     public function setVideos(?array $videos): static
     {
         $this->videos = $videos;

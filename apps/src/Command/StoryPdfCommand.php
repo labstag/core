@@ -11,7 +11,6 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use Symfony\Component\Translation\TranslatableMessage;
 
 #[AsCommand(name: 'labstag:story-pdf', description: 'Generate PDF for story')]
 class StoryPdfCommand
@@ -36,7 +35,7 @@ class StoryPdfCommand
 
         $progressBar->finish();
 
-        $symfonyStyle->success(new TranslatableMessage('All stories PDF generation messages have been dispatched.'));
+        $symfonyStyle->success('All stories PDF generation messages have been dispatched.');
 
         return Command::SUCCESS;
     }

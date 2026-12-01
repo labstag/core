@@ -12,6 +12,9 @@ use Labstag\Field\MetaParentField;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class MetaCrudController extends CrudControllerAbstract
 {
     #[Override]

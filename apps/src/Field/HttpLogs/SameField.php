@@ -5,6 +5,7 @@ namespace Labstag\Field\HttpLogs;
 use EasyCorp\Bundle\EasyAdminBundle\Contracts\Field\FieldInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Field\FieldTrait;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Translation\TranslatableMessage;
 
 final class SameField implements FieldInterface
 {
@@ -13,7 +14,7 @@ final class SameField implements FieldInterface
     public const OPTION_NUMBER_FORMAT = 'numberFormat';
 
     /**
-     * @param false|string|null $label
+     * @param false|string|TranslatableMessage|null $label
      */
     public static function new(string $propertyName, $label = null): self
     {

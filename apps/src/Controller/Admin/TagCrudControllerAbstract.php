@@ -7,6 +7,10 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @template TEntity of object
+ * @extends CrudControllerAbstract<TEntity>
+ */
 abstract class TagCrudControllerAbstract extends CrudControllerAbstract
 {
     #[Override]

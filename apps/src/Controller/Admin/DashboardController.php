@@ -37,6 +37,9 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[AdminDashboard(routePath: '/admin', routeName: 'admin')]
 class DashboardController extends AbstractDashboardController
 {
+    /**
+     * @param iterable<object> $crudControllers
+     */
     public function __construct(
         protected EntityManagerInterface $entityManager,
         protected ParagraphService $paragraphService,
@@ -203,7 +206,7 @@ class DashboardController extends AbstractDashboardController
 
             $trashCount = 0;
             $trashUrl   = null;
-            if (method_exists($this->entityManager->getRepository($fqcn), 'findDeleted')) {
+            if (method_exists($this->getRepository($fqcn), 'findDeleted')) {
                 $trashItems = $this->trashStatsService->getTrashItems(
                     [
                         $label => $controller::class,
@@ -220,7 +223,7 @@ class DashboardController extends AbstractDashboardController
             return new JsonResponse(
                 [
                     'label'      => $this->translator->trans($label),
-                    'count'      => $this->entityManager->getRepository($fqcn)->count([]),
+                    'count'      => $this->getRepository($fqcn)->count([]),
                     'url'        => $url,
                     'trashCount' => $trashCount,
                     'trashUrl'   => $trashUrl,
@@ -266,7 +269,7 @@ class DashboardController extends AbstractDashboardController
             $trash   = $trashMap[$label] ?? null;
             $stats[] = [
                 'label'      => $this->translator->trans($label),
-                'count'      => $this->entityManager->getRepository($entityFqcn)->count([]),
+                'count'      => $this->getRepository($entityFqcn)->count([]),
                 'url'        => $urlGenerator->setController($controllerFqcn)->setAction('index')->generateUrl(),
                 'trashCount' => $trash['count'] ?? 0,
                 'trashUrl'   => $trash['url'] ?? null,
@@ -294,11 +297,11 @@ class DashboardController extends AbstractDashboardController
         $repositoryAbstract              = $this->getRepository($entity);
         $data                            = $repositoryAbstract->find($uuid);
         if (is_null($data)) {
-            throw new Exception(new TranslatableMessage('Data not found'));
+            throw new Exception('Data not found');
         }
 
         if (!method_exists($data, 'isDeleted')) {
-            throw new Exception(new TranslatableMessage('Method not found'));
+            throw new Exception('Method not found');
         }
 
         if ($data->isDeleted()) {
@@ -313,6 +316,7 @@ class DashboardController extends AbstractDashboardController
      */
     protected function getRepository(string $entity): object
     {
+        /** @phpstan-ignore-next-line */
         return $this->entityManager->getRepository($entity);
     }
 

@@ -51,11 +51,15 @@ class FormService
         return $form;
     }
 
+    /**
+     * @param FormInterface<mixed> $form
+     * @return array<string, mixed>
+     */
     public function setParamsTwig(
         FormInterface $form,
         string|bool $formCode,
-        $paragraph,
-        $data,
+        mixed $paragraph,
+        mixed $data,
         bool $disable = false,
         bool $save = true,
     ): array

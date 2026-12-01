@@ -8,12 +8,18 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 final class SearchGameMessage
 {
     public function __construct(
+        /**
+         * @var array<string, mixed>
+         */
         private array $data,
         private string $platform = '',
     )
     {
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getData(): array
     {
         return $this->data;

@@ -56,6 +56,11 @@ class SerieService
         return $country;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     *
+     * @return array<string, mixed>
+     */
     public function getSerieApi(array $data, int $page = 1): array
     {
         return $this->apiService->getSerieApi($data, $page);
@@ -130,6 +135,9 @@ class SerieService
         return in_array(true, $statuses, true);
     }
 
+    /**
+     * @param array<string, mixed> $details
+     */
     private function updateCredits(Serie $serie, array $details): bool
     {
         $casting = $this->personService->getCasting($details);
@@ -150,9 +158,11 @@ class SerieService
             if (!$season instanceof Season) {
                 continue;
             }
+
             if (is_null($season->getId())) {
                 $this->seasonService->save($season);
             }
+
             if (!is_null($season->getId())) {
                 $this->messageDispatcherService->dispatch(new SeasonMessage($season->getId()));
             }

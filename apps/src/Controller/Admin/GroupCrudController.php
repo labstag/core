@@ -10,6 +10,9 @@ use Labstag\Entity\Group;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class GroupCrudController extends CrudControllerAbstract
 {
     #[Override]

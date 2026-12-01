@@ -13,6 +13,9 @@ use Symfony\Component\Routing\RouterInterface;
 
 class PostData extends PageData implements DataInterface
 {
+    /**
+     * @return array<string, mixed>
+     */
     #[Override]
     public function generateSlug(object $entity): array
     {
@@ -72,6 +75,9 @@ class PostData extends PageData implements DataInterface
         return $blogPosting;
     }
 
+    /**
+     * @return array<int, string>
+     */
     #[Override]
     public function getShortCodes(): array
     {

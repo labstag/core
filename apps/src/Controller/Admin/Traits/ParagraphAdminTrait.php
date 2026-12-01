@@ -20,6 +20,9 @@ use Symfony\Component\HttpFoundation\Response;
 trait ParagraphAdminTrait
 {
     // Public paragraph management endpoints (add/delete/list/update)
+    /**
+     * @param AdminContext<object> $adminContext
+     */
     #[AdminRoute(path: '/add-paragraph')]
     public function addParagraph(
         AdminContext $adminContext,
@@ -45,6 +48,9 @@ trait ParagraphAdminTrait
         return $this->redirect($urlGenerator->generateUrl());
     }
 
+    /**
+     * @param AdminContext<object> $adminContext
+     */
     #[AdminRoute(path: '/delete-paragraph')]
 
     public function deleteParagraph(AdminContext $adminContext, AdminUrlGenerator $urlGenerator): RedirectResponse
@@ -67,6 +73,9 @@ trait ParagraphAdminTrait
         return $this->redirect($urlGenerator->generateUrl());
     }
 
+    /**
+     * @param AdminContext<object> $adminContext
+     */
     #[AdminRoute(path: '/list-paragraph')]
 
     public function listParagraph(AdminContext $adminContext): Response
@@ -81,6 +90,9 @@ trait ParagraphAdminTrait
         );
     }
 
+    /**
+     * @param AdminContext<object> $adminContext
+     */
     #[AdminRoute(path: '/update-paragraph')]
 
     public function updateParagraph(AdminContext $adminContext, AdminUrlGenerator $urlGenerator): RedirectResponse

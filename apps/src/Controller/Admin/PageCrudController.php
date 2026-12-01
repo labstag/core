@@ -14,6 +14,9 @@ use Labstag\Field\WysiwygField;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class PageCrudController extends CrudControllerAbstract
 {
     #[Override]

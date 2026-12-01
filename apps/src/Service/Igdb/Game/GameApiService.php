@@ -18,6 +18,9 @@ class GameApiService
     {
     }
 
+    /**
+     * @param mixed $platformId
+     */
     public function addByApi(string $id, $platformId): ?Game
     {
         $result = $this->getApiGameId($id);
@@ -37,6 +40,10 @@ class GameApiService
         return $game;
     }
 
+    /** @param array<mixed> $data */
+    /**
+     * @return array<mixed>
+     */
     public function buildDateFilter(array $data, bool $withSearch): array
     {
         $where = [];
@@ -66,6 +73,10 @@ class GameApiService
         return $where;
     }
 
+    /** @param array<mixed> $results */
+    /**
+     * @return array<mixed>|null
+     */
     public function findBestMatchingGame(array $results, ?string $name): ?array
     {
         $nameLower = strtolower((string) $name);
@@ -84,6 +95,9 @@ class GameApiService
         return null;
     }
 
+    /**
+     * @return array<mixed>|null
+     */
     public function getApiGameId(string $id): ?array
     {
         $where  = ['id = ' . $id];
@@ -106,6 +120,9 @@ class GameApiService
         return $results[0];
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     public function getFranchise(array $data): Franchise
     {
         $entityRepository = $this->entityManager->getRepository(Franchise::class);
@@ -127,6 +144,10 @@ class GameApiService
         return $franchise;
     }
 
+    /** @param array<mixed> $data */
+    /**
+     * @return array<mixed>
+     */
     public function getGameApi(array $data, int $limit, int $offset): array
     {
         $games = $this->getGameApiSearch($data, $limit, $offset, false);
@@ -137,6 +158,10 @@ class GameApiService
         return $this->getGameApiSearch($data, $limit, $offset, true);
     }
 
+    /** @param array<mixed> $data */
+    /**
+     * @return array<mixed>
+     */
     public function getGameApiSearch(array $data, int $limit, int $offset, bool $withSearch): array
     {
         $games                = [];
@@ -174,6 +199,9 @@ class GameApiService
         return array_filter($games, fn (array $game): bool => isset($game['first_release_date']));
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     public function getGameByRow(array $data): Game
     {
         $entityRepository = $this->entityManager->getRepository(Game::class);
@@ -200,6 +228,10 @@ class GameApiService
         return $game;
     }
 
+    /** @param array<mixed> $data */
+    /**
+     * @return array<mixed>|null
+     */
     public function getResultApiForDataArray(array $data, ?Platform $platform): ?array
     {
         $data = [
@@ -215,11 +247,17 @@ class GameApiService
         return $this->findBestMatchingGame($results, $data['title']);
     }
 
+    /**
+     * @param array<mixed> $result
+     */
     public function isMainGameType(array $result): bool
     {
         return isset($result['game_type']['id']) && 0 === $result['game_type']['id'];
     }
 
+    /**
+     * @param array<mixed> $result
+     */
     public function matchesGameName(array $result, string $name, string $nameLower): bool
     {
         $cleanName      = $this->setAnotherName($name);
@@ -258,6 +296,9 @@ class GameApiService
         );
     }
 
+    /**
+     * @param mixed $name
+     */
     public function setAnotherName($name): string
     {
         $name = preg_replace('/[^a-zA-Z0-9\s]/', '', (string) $name);
@@ -266,6 +307,9 @@ class GameApiService
         return trim((string) $name);
     }
 
+    /**
+     * @param mixed $name
+     */
     public function setWhereName($name): string
     {
         $codes = [

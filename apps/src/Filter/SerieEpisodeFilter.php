@@ -44,7 +44,7 @@ class SerieEpisodeFilter implements FilterInterface
         return $this;
     }
 
-    public function hasJoin($queryBuilder, $text): bool
+    public function hasJoin(QueryBuilder $queryBuilder, string $text): bool
     {
         $dql = $queryBuilder->getDQLParts();
         foreach ($dql['join'] as $joins) {

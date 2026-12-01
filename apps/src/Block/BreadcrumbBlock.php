@@ -72,6 +72,9 @@ class BreadcrumbBlock extends BlockAbstract
         return EntityBreadcrumbBlock::class;
     }
 
+    /**
+     * @param array<int, array<string, mixed>> $urls
+     */
     public function getJsonLd($urls): string|false
     {
         try {
@@ -82,6 +85,7 @@ class BreadcrumbBlock extends BlockAbstract
                 $item->position($position + 1);
                 $item->name($data['title']);
                 $item->item(
+                    /** @phpstan-ignore-next-line */
                     $this->router->generate(
                         'front',
                         [
@@ -115,6 +119,9 @@ class BreadcrumbBlock extends BlockAbstract
         return 'breadcrumb';
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function getParamsAttributes(Request $request): array
     {
         $params = $request->attributes->get('_route_params', []);

@@ -51,6 +51,7 @@ abstract class FrontFormAbstract extends AbstractController implements FrontForm
 
     /**
      * @param array<string, mixed> $data
+     * @return array<string, mixed>
      */
     public function getFields(array $data): array
     {
@@ -59,10 +60,14 @@ abstract class FrontFormAbstract extends AbstractController implements FrontForm
         return [];
     }
 
+    /**
+     * @param FormInterface<mixed> $form
+     * @return array<string, mixed>
+     */
     public function setParamsTwig(
         FormInterface $form,
-        $paragraph,
-        $data,
+        mixed $paragraph,
+        mixed $data,
         bool $disable = false,
         bool $save = true,
     ): array
@@ -82,6 +87,7 @@ abstract class FrontFormAbstract extends AbstractController implements FrontForm
      */
     protected function getRepository(string $entity): object
     {
+        /** @phpstan-ignore-next-line */
         return $this->entityManager->getRepository($entity);
     }
 

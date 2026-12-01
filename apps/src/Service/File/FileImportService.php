@@ -7,6 +7,9 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class FileImportService
 {
+    /**
+     * @return array<mixed>
+     */
     public function getimportCsvFile(string $path, string $delimiter = ','): array
     {
         $csv = new Csv();
@@ -19,6 +22,9 @@ class FileImportService
         return $this->generateJsonCSV($worksheet);
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getimportXmlFile(string $path): array
     {
         $xml = simplexml_load_file($path);
@@ -26,6 +32,9 @@ class FileImportService
         return json_decode(json_encode($xml), true);
     }
 
+    /**
+     * @return array<mixed>
+     */
     private function generateJsonCSV(Worksheet $worksheet): array
     {
         $rows    = [];

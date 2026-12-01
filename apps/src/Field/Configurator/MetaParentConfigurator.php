@@ -45,6 +45,7 @@ final class MetaParentConfigurator implements FieldConfiguratorInterface
         $fieldDto->setValue($object->value);
         $fieldDto->setProperty($object->name);
         $fieldDto->getDoctrineMetadata()
+            /** @phpstan-ignore-next-line */
             ->set('targetEntity', ClassUtils::getClass($object->value));
 
         $targetEntityFqcn = $fieldDto->getDoctrineMetadata()
@@ -72,6 +73,9 @@ final class MetaParentConfigurator implements FieldConfiguratorInterface
         $this->configureLast($fieldDto);
     }
 
+    /**
+     * @param EntityDto<object> $entityDto
+     */
     public function generateLinkToAssociatedEntity(?string $crudController, EntityDto $entityDto): ?string
     {
         if (is_null($crudController)) {
@@ -94,6 +98,9 @@ final class MetaParentConfigurator implements FieldConfiguratorInterface
         return MetaParentField::class === $fieldDto->getFieldFqcn();
     }
 
+    /**
+     * @param AdminContext<object> $adminContext
+     */
     private function configureAutocomplete(FieldDto $fieldDto, AdminContext $adminContext, object $object): void
     {
         $targetCrudControllerFqcn = $fieldDto->getCustomOption(MetaParentField::OPTION_CRUD_CONTROLLER);
@@ -127,7 +134,8 @@ final class MetaParentConfigurator implements FieldConfiguratorInterface
     }
 
     /**
-     * @param array<string> $propertyNameParts
+     * @param EntityDto<object> $entityDto
+     * @param array<int, string> $propertyNameParts
      */
     private function configureFirst(
         EntityDto &$entityDto,

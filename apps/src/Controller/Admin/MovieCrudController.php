@@ -31,6 +31,9 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Intl\Countries;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class MovieCrudController extends CrudControllerAbstract
 {
     #[AdminRoute(path: '/add-by-api')]

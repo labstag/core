@@ -53,6 +53,11 @@ class TmdbTvApi extends AbstractTmdbApi
         );
     }
 
+    /**
+     * @param array<string, mixed> $filters
+     *
+     * @return array<string, mixed>|null
+     */
     public function discovers(array $filters = [], ?string $language = null, int $page = 1): ?array
     {
         $data = $this->discover($filters, $language, $page);

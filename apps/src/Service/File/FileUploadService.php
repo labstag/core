@@ -59,6 +59,9 @@ class FileUploadService
         return $file;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getInfoImage(string $file): array
     {
         $size = getimagesize($file);
@@ -82,6 +85,9 @@ class FileUploadService
         ];
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getMappingForEntity(object|array $entity): array
     {
         return $this->propertyMappingFactory->fromObject($entity);
@@ -135,6 +141,9 @@ class FileUploadService
         return number_format($bytes, 2) . ' ' . $units[$unitIndex];
     }
 
+    /**
+     * @param array<mixed> $files
+     */
     public function setImgPatchwork(?Season $season, array $files): ?string
     {
         if ([] === $files) {
@@ -205,6 +214,9 @@ class FileUploadService
         }
     }
 
+    /**
+     * @param array<mixed> $files
+     */
     private function createCanvas(array $files, int $cellSize, int $cols): ?GdImage
     {
         $count       = count($files);
@@ -258,6 +270,10 @@ class FileUploadService
         return false;
     }
 
+    /** @param array<mixed> $files */
+    /**
+     * @return array<mixed>
+     */
     private function fillGridFiles(array $files): array
     {
         $count = count($files);
@@ -293,6 +309,9 @@ class FileUploadService
         };
     }
 
+    /**
+     * @param array<mixed> $files
+     */
     private function placeImagesOnCanvas(GdImage $gdImage, array $files, int $cellSize, int $cols): void
     {
         $i = 0;

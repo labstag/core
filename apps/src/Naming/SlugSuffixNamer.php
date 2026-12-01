@@ -16,6 +16,9 @@ use Vich\UploaderBundle\Naming\ConfigurableInterface;
 use Vich\UploaderBundle\Naming\NamerInterface;
 use Vich\UploaderBundle\Naming\Polyfill\FileExtensionTrait;
 
+/**
+ * @implements NamerInterface<object>
+ */
 final class SlugSuffixNamer implements NamerInterface, ConfigurableInterface
 {
     use FileExtensionTrait;
@@ -24,6 +27,9 @@ final class SlugSuffixNamer implements NamerInterface, ConfigurableInterface
 
     private string $property = 'slug';
 
+    /**
+     * @param array<string, mixed> $options
+     */
     public function configure(array $options): void
     {
         $this->keepExtension = isset($options['keep_extension']) ? (bool) $options['keep_extension'] : $this->keepExtension;
@@ -32,6 +38,9 @@ final class SlugSuffixNamer implements NamerInterface, ConfigurableInterface
         }
     }
 
+    /**
+     * @param object|array<string, mixed> $object
+     */
     public function name(object|array $object, PropertyMappingInterface $mapping): string
     {
         $file     = $mapping->getFile($object);
@@ -55,6 +64,9 @@ final class SlugSuffixNamer implements NamerInterface, ConfigurableInterface
         return $name;
     }
 
+    /**
+     * @param object|array<string, mixed> $object
+     */
     private function buildBaseName(object|array $object, PropertyAccessor $accessor): string // phpcs:ignore Generic.Metrics.CyclomaticComplexity
     {
         if ($object instanceof Serie) {

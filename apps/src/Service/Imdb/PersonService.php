@@ -21,6 +21,10 @@ class PersonService
     {
     }
 
+    /**
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
+     */
     public function getCasting(array $data): array
     {
         $casting = [];
@@ -37,6 +41,9 @@ class PersonService
         return $casting;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function getPerson(array $data): Person
     {
         $filters = $this->entityManager->getFilters();
@@ -96,6 +103,9 @@ class PersonService
         return true;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function updatePerson(Person $person, array $data): bool
     {
         if (!isset($data['tmdb'])) {

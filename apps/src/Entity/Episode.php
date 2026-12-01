@@ -68,6 +68,9 @@ class Episode implements Stringable
     #[ORM\Column(name: 'vote_count', nullable: true)]
     protected ?int $voteCount = null;
 
+    /**
+     * @var array<mixed>|null
+     */
     #[ORM\Column(type: Types::JSON, nullable: true)]
     private ?array $casting = null;
 
@@ -86,6 +89,9 @@ class Episode implements Stringable
         return $this->airDate;
     }
 
+    /**
+     * @return array<mixed>|null
+     */
     public function getCasting(): ?array
     {
         return $this->casting;
@@ -158,6 +164,9 @@ class Episode implements Stringable
         return $this;
     }
 
+    /**
+     * @param array<mixed>|null $casting
+     */
     public function setCasting(?array $casting): static
     {
         $this->casting = $casting;
