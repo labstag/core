@@ -42,13 +42,13 @@
                             {% if page is null %}
                                 <span class="{{ page_link_css_class }}"><span aria-hidden="true">&hellip;</span><span class="visually-hidden">{{ 'paginator.more_pages'|trans({}, this.translationDomain) }}</span></span>
                             {% else %}
-                                <a class="{{ page_link_css_class }}" href="{{ this.urlForPage(page) }}"{% if page == current_page %} aria-current="page"{% endif %}>{{ page }}</a>
+                                <a class="{{ page_link_css_class }}" href="{{ this.urlForPage(page) }}"{% if page == current_page %} aria-current="page"{% endif %}>{{ page|format_number }}</a>
                             {% endif %}
                         </li>
                     {% endfor %}
                 {% else %}
                     <li class="page-item active">
-                        <a class="{{ page_link_css_class }}" href="{{ this.urlForPage(current_page) }}" aria-current="page">{{ current_page }}</a>
+                        <a class="{{ page_link_css_class }}" href="{{ this.urlForPage(current_page) }}" aria-current="page">{{ current_page|format_number }}</a>
                     </li>
                 {% endif %}
 

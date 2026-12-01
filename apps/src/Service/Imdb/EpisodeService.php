@@ -7,8 +7,10 @@ use Doctrine\ORM\EntityManagerInterface;
 use Labstag\Api\TheMovieDbApi;
 use Labstag\Entity\Episode;
 use Labstag\Entity\Season;
+use Labstag\Message\EpisodeMessage;
 use Labstag\Repository\EpisodeRepository;
 use Labstag\Service\File\FileUploadService;
+use Labstag\Service\MessageDispatcherService;
 
 class EpisodeService
 {
@@ -18,6 +20,7 @@ class EpisodeService
         private TheMovieDbApi $theMovieDbApi,
         private EntityManagerInterface $entityManager,
         private PersonService $personService,
+        private MessageDispatcherService $messageDispatcherService,
     )
     {
     }
@@ -50,6 +53,8 @@ class EpisodeService
             $episode->setRefseason($season);
             $episode->setTitle($data['name']);
             $episode->setNumber($data['episode_number']);
+            $this->episodeRepository->save($episode);
+            $this->messageDispatcherService->dispatch(new EpisodeMessage($episode->getId()));
 
             return $episode;
         }
@@ -109,11 +114,6 @@ class EpisodeService
 
         return $episodes;
 
-    }
-
-    public function save(Episode $episode): void
-    {
-        $this->episodeRepository->save($episode);
     }
 
     public function update(Episode $episode): bool

@@ -7,7 +7,6 @@ use Doctrine\ORM\EntityManagerInterface;
 use Labstag\Api\TheMovieDbApi;
 use Labstag\Entity\Season;
 use Labstag\Entity\Serie;
-use Labstag\Message\EpisodeMessage;
 use Labstag\Repository\SeasonRepository;
 use Labstag\Service\File\FileStorageService;
 use Labstag\Service\File\FileUploadService;
@@ -54,6 +53,8 @@ class SeasonService
             $season->setRefserie($serie);
             $season->setNumber($data['season_number']);
             $season->setTitle($data['name']);
+            $this->seasonRepository->save($season);
+            $this->messageDispatcherService->dispatch(new SeasonMessage($season->getId()));
 
             return $season;
         }
@@ -131,11 +132,6 @@ class SeasonService
         return $choices;
     }
 
-    public function save(Season $season): void
-    {
-        $this->seasonRepository->save($season);
-    }
-
     public function update(Season $season): bool
     {
         $details = $this->theMovieDbApi->getDetailsSeason($season);
@@ -189,16 +185,7 @@ class SeasonService
     private function updateEpisodes(Season $season, array $details): bool
     {
         $episodeData = (isset($details['tmdb']['episodes']) && is_array($details['tmdb']['episodes'])) ? $details['tmdb']['episodes'] : [];
-        $episodes    = $this->episodeService->getEpisodes($episodeData, $season);
-        foreach ($episodes as $episode) {
-            if (is_null($episode->getId())) {
-                $this->episodeService->save($episode);
-            }
-
-            if (!is_null($episode->getId())) {
-                $this->messageDispatcherService->dispatch(new EpisodeMessage($episode->getId()));
-            }
-        }
+        $this->episodeService->getEpisodes($episodeData, $season);
 
         return true;
     }
