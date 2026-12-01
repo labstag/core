@@ -2,6 +2,7 @@
 
 namespace Labstag\Data;
 
+use Doctrine\ORM\EntityRepository;
 use Labstag\Entity\Page;
 use Labstag\Entity\PostTag;
 use Labstag\Entity\StoryTag;
@@ -121,7 +122,7 @@ class TagData extends DataAbstract implements DataInterface
         }
 
         $slugSecond = str_replace('tag-', '', $slugSecond);
-        /** @var \Doctrine\ORM\EntityRepository<object> $repository */
+        /** @var EntityRepository<object> $repository */
         $repository = $this->entityManager->getRepository($typeclass);
         $tag        = $repository->findOneBy(
             ['slug' => $slugSecond]
@@ -160,7 +161,7 @@ class TagData extends DataAbstract implements DataInterface
 
         $slugSecond = str_replace('tag-', '', $slugSecond);
 
-        /** @var \Doctrine\ORM\EntityRepository<object> $repository */
+        /** @var EntityRepository<object> $repository */
         $repository = $this->entityManager->getRepository($typeclass);
 
         return $repository->findOneBy(

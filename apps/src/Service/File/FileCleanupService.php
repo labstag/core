@@ -2,6 +2,7 @@
 
 namespace Labstag\Service\File;
 
+use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use ReflectionClass;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
@@ -83,7 +84,7 @@ class FileCleanupService
 
     private function findInEntity(string $entityClass, string $file): bool
     {
-        /** @var \Doctrine\ORM\EntityRepository<object> $repository */
+        /** @var EntityRepository<object> $repository */
         $repository = $this->entityManager->getRepository($entityClass);
         $fields     = $this->findVichFileNameProperties($entityClass);
         if ([] === $fields) {

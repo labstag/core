@@ -2,6 +2,7 @@
 
 namespace Labstag\Service;
 
+use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Labstag\Entity\Category;
 use Labstag\Entity\MovieCategory;
@@ -38,7 +39,7 @@ class CategoryService
 
     public function getType(string $title, string $class): Category
     {
-        /** @var \Doctrine\ORM\EntityRepository<object> $entityRepository */
+        /** @var EntityRepository<object> $entityRepository */
         $entityRepository = $this->entityManager->getRepository($class);
         $categories       = $entityRepository->findAll();
         foreach ($categories as $category) {

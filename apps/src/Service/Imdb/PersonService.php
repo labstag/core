@@ -27,9 +27,18 @@ class PersonService
      */
     public function getCasting(array $data): array
     {
+        $creditsData = $data['credits'] ?? [];
+        if (!is_array($creditsData)) {
+            return [];
+        }
+
         $casting = [];
-        foreach ($data['credits'] as $type => $credits) {
-            foreach ($credits['cast'] ?? [] as $credit) {
+        foreach ($creditsData as $type => $credits) {
+            if (!is_array($credits)) {
+                continue;
+            }
+
+            foreach ($credits ?? [] as $credit) {
                 $person           = $this->getPerson($credit);
                 $casting[$type][] = [
                     'personId'  => $person->getId(),
