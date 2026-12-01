@@ -232,7 +232,6 @@ class BackController extends AbstractController
      */
     protected function getRepository(string $entity): object
     {
-        /** @phpstan-ignore-next-line argument.templateType */
         return $this->entityManager->getRepository($entity);
     }
 }

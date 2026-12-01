@@ -7,6 +7,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Labstag\Api\TheMovieDbApi;
 use Labstag\Entity\Season;
 use Labstag\Entity\Serie;
+use Labstag\Message\SeasonMessage;
 use Labstag\Repository\SeasonRepository;
 use Labstag\Service\File\FileStorageService;
 use Labstag\Service\File\FileUploadService;

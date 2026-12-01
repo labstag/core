@@ -316,7 +316,6 @@ class DashboardController extends AbstractDashboardController
      */
     protected function getRepository(string $entity): object
     {
-        /** @phpstan-ignore-next-line */
         return $this->entityManager->getRepository($entity);
     }
 

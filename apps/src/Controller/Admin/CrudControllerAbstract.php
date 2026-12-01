@@ -397,7 +397,6 @@ abstract class CrudControllerAbstract extends AbstractCrudController
     {
         $objectManager = $this->managerRegistry->getManagerForClass($entity);
         /** @var RepositoryAbstract<object> $objectRepository */
-        /** @phpstan-ignore-next-line */
         $objectRepository = $objectManager->getRepository($entity);
         assert(!is_null($objectRepository));
 

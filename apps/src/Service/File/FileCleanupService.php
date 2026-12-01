@@ -84,7 +84,6 @@ class FileCleanupService
     private function findInEntity(string $entityClass, string $file): bool
     {
         /** @var \Doctrine\ORM\EntityRepository<object> $repository */
-        /** @phpstan-ignore-next-line */
         $repository = $this->entityManager->getRepository($entityClass);
         $fields     = $this->findVichFileNameProperties($entityClass);
         if ([] === $fields) {

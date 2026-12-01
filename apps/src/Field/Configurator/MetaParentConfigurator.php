@@ -45,7 +45,6 @@ final class MetaParentConfigurator implements FieldConfiguratorInterface
         $fieldDto->setValue($object->value);
         $fieldDto->setProperty($object->name);
         $fieldDto->getDoctrineMetadata()
-            /** @phpstan-ignore-next-line */
             ->set('targetEntity', ClassUtils::getClass($object->value));
 
         $targetEntityFqcn = $fieldDto->getDoctrineMetadata()

@@ -87,7 +87,6 @@ abstract class FrontFormAbstract extends AbstractController implements FrontForm
      */
     protected function getRepository(string $entity): object
     {
-        /** @phpstan-ignore-next-line */
         return $this->entityManager->getRepository($entity);
     }
 

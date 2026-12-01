@@ -85,7 +85,6 @@ class BreadcrumbBlock extends BlockAbstract
                 $item->position($position + 1);
                 $item->name($data['title']);
                 $item->item(
-                    /** @phpstan-ignore-next-line */
                     $this->router->generate(
                         'front',
                         [

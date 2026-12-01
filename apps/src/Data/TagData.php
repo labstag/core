@@ -122,7 +122,6 @@ class TagData extends DataAbstract implements DataInterface
 
         $slugSecond = str_replace('tag-', '', $slugSecond);
         /** @var \Doctrine\ORM\EntityRepository<object> $repository */
-        /** @phpstan-ignore-next-line */
         $repository = $this->entityManager->getRepository($typeclass);
         $tag        = $repository->findOneBy(
             ['slug' => $slugSecond]
@@ -162,7 +161,6 @@ class TagData extends DataAbstract implements DataInterface
         $slugSecond = str_replace('tag-', '', $slugSecond);
 
         /** @var \Doctrine\ORM\EntityRepository<object> $repository */
-        /** @phpstan-ignore-next-line */
         $repository = $this->entityManager->getRepository($typeclass);
 
         return $repository->findOneBy(

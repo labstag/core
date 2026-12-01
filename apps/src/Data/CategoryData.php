@@ -117,7 +117,6 @@ class CategoryData extends DataAbstract implements DataInterface
         $slugSecond = str_replace('category-', '', $slugSecond);
 
         /** @var \Doctrine\ORM\EntityRepository<object> $repository */
-        /** @phpstan-ignore-next-line */
         $repository = $this->entityManager->getRepository($typeclass);
 
         return $repository->findOneBy(
@@ -164,7 +163,6 @@ class CategoryData extends DataAbstract implements DataInterface
 
         $slugSecond = str_replace('category-', '', $slugSecond);
         /** @var \Doctrine\ORM\EntityRepository<object> $repository */
-        /** @phpstan-ignore-next-line */
         $repository = $this->entityManager->getRepository($typeclass);
         $category   = $repository->findOneBy(
             ['slug' => $slugSecond]

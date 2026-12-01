@@ -39,7 +39,6 @@ class CategoryService
     public function getType(string $title, string $class): Category
     {
         /** @var \Doctrine\ORM\EntityRepository<object> $entityRepository */
-        /** @phpstan-ignore-next-line */
         $entityRepository = $this->entityManager->getRepository($class);
         $categories       = $entityRepository->findAll();
         foreach ($categories as $category) {
