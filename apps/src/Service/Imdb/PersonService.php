@@ -40,10 +40,9 @@ class PersonService
 
             foreach ($credits ?? [] as $credit) {
                 $person           = $this->getPerson($credit);
-                $casting[$type][] = [
-                    'personId'  => $person->getId(),
-                    'character' => $credit['character'] ?? null,
-                ];
+                $row              = $credit;
+                $row['personId']  = $person->getId();
+                $casting[$type][] = $row;
             }
         }
 
