@@ -13,9 +13,10 @@ use Symfony\Component\String\Slugger\AsciiSlugger;
 class ChapterSlugHandler implements SlugHandlerInterface
 {
     public function __construct(
-        private SluggableListener $sluggableListener,
+        SluggableListener $sluggable,
     )
     {
+        unset($sluggable);
     }
 
     public function handlesUrlization(): bool
@@ -57,7 +58,7 @@ class ChapterSlugHandler implements SlugHandlerInterface
             $objectManager->persist($existingChapter);
         }
 
-        $slug = $this->setSlugForObject($objectRepository, $object);
+        $slug = (string) $this->setSlugForObject($objectRepository, $object);
     }
 
     public function postSlugBuild(SluggableAdapter $sluggableAdapter, array &$config, $object, &$slug): void
@@ -70,9 +71,8 @@ class ChapterSlugHandler implements SlugHandlerInterface
         $asciiSlugger        = new AsciiSlugger();
         $unicodeString       = $asciiSlugger->slug((string) $object->getTitle())->lower();
         $slug                = $unicodeString;
-        $find                = false;
         $number              = 1;
-        while (false === $find) {
+        while (true) {
             $testChapter = $objectRepository->findOneBy(
                 [
                     'refstory' => $object->getRefstory(),
@@ -80,12 +80,10 @@ class ChapterSlugHandler implements SlugHandlerInterface
                 ]
             );
             if (!$testChapter instanceof Chapter) {
-                $find = true;
                 break;
             }
 
-            if ($testChapter->getId() === $testChapter->getId()) {
-                $find = true;
+            if ($testChapter->getId() === $object->getId()) {
                 break;
             }
 

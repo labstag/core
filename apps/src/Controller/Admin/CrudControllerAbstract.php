@@ -26,6 +26,7 @@ use Labstag\Entity\Paragraph;
 use Labstag\Entity\Person;
 use Labstag\Entity\Season;
 use Labstag\Entity\Serie;
+use Labstag\Entity\User;
 use Labstag\Repository\ParagraphRepository;
 use Labstag\Repository\RepositoryAbstract;
 use Labstag\Service\Admin\BlockActionService;
@@ -68,11 +69,11 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-#[AutoconfigureTag('labstag.admincontroller')]
 /**
  * @template TEntity of object
  * @extends AbstractCrudController<TEntity>
  */
+#[AutoconfigureTag('labstag.admincontroller')]
 abstract class CrudControllerAbstract extends AbstractCrudController
 {
     use ParagraphAdminTrait;
@@ -242,6 +243,9 @@ abstract class CrudControllerAbstract extends AbstractCrudController
         return new ReflectionClass(static::getEntityFqcn())->getShortName();
     }
 
+    /**
+     * @param AdminContext<object> $adminContext
+     */
     #[AdminRoute(path: '/link-public')]
 
     public function linkPublic(AdminContext $adminContext): RedirectResponse
@@ -255,6 +259,9 @@ abstract class CrudControllerAbstract extends AbstractCrudController
         return $this->redirectToRoute('front', $params);
     }
 
+    /**
+     * @param AdminContext<object> $adminContext
+     */
     #[AdminRoute(path: '/linkw3-c-validator')]
 
     public function linkw3CValidator(AdminContext $adminContext): RedirectResponse
@@ -308,6 +315,7 @@ abstract class CrudControllerAbstract extends AbstractCrudController
         $reflectionClass = new ReflectionClass($this->getEntityFqcn());
         if ($reflectionClass->hasMethod('setUser')) {
             $queryBuilder->andWhere('entity.user = :user');
+            assert($user instanceof User);
             $queryBuilder->setParameter('user', $user->getId());
         }
 
@@ -389,6 +397,7 @@ abstract class CrudControllerAbstract extends AbstractCrudController
     {
         $objectManager = $this->managerRegistry->getManagerForClass($entity);
         /** @var RepositoryAbstract<object> $objectRepository */
+        /** @phpstan-ignore-next-line */
         $objectRepository = $objectManager->getRepository($entity);
         assert(!is_null($objectRepository));
 

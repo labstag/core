@@ -39,6 +39,9 @@ abstract class DataAbstract
         return $this->fileService->asset($entity, $field);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function generateSlug(object $entity): array
     {
         unset($entity);
@@ -53,6 +56,9 @@ abstract class DataAbstract
         return new stdClass();
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getShortcodes(): array
     {
         return [];

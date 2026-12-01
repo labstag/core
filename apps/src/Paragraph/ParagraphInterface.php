@@ -10,10 +10,16 @@ interface ParagraphInterface
 {
     public function content(string $view, Paragraph $paragraph): ?Response;
 
+    /**
+     * @param array<mixed> $data
+     */
     public function generate(Paragraph $paragraph, array $data, bool $disable): void;
 
     public function getClass(): string;
 
+    /**
+     * @return array<mixed>
+     */
     public function getClasses(Paragraph $paragraph): array;
 
     public function getFields(Paragraph $paragraph, string $pageName): mixed;
@@ -28,6 +34,9 @@ interface ParagraphInterface
 
     public function supports(?object $object): bool;
 
+    /**
+     * @return array<mixed>
+     */
     public function templates(Paragraph $paragraph, string $type): array;
 
     public function update(Paragraph $paragraph): void;

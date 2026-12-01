@@ -8,6 +8,9 @@ use Labstag\Entity\PostCategory;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CategoryCrudControllerAbstract<object>
+ */
 class PostCategoryCrudController extends CategoryCrudControllerAbstract
 {
     #[Override]

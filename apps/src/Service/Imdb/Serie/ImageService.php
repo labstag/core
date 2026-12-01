@@ -15,6 +15,9 @@ class ImageService
     {
     }
 
+    /**
+     * @param array<string, mixed> $details
+     */
     public function updateImageBackdrop(Serie $serie, array $details): bool
     {
         $backdrop = $this->theMovieDbApi->images()->getBackdropUrl($details['tmdb']['backdrop_path'] ?? '');
@@ -25,6 +28,9 @@ class ImageService
         return $this->fileUploadService->setUploadedFile($backdrop, $serie, 'backdropFile');
     }
 
+    /**
+     * @param array<string, mixed> $details
+     */
     public function updateImagePoster(Serie $serie, array $details): bool
     {
         $poster = $this->theMovieDbApi->images()->getPosterUrl($details['tmdb']['poster_path'] ?? '');

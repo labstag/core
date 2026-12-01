@@ -15,6 +15,9 @@ use Labstag\Repository\GeoCodeRepository;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class GeoCodeCrudController extends CrudControllerAbstract
 {
     #[Override]

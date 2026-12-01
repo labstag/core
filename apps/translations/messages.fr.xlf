@@ -49,6 +49,14 @@
         <source>Created At</source>
         <target>Créé le</target>
       </trans-unit>
+      <trans-unit id="MsgAvail1" resname="Available At">
+        <source>Available At</source>
+        <target>Disponible le</target>
+      </trans-unit>
+      <trans-unit id="MsgDeliv1" resname="Delivered At">
+        <source>Delivered At</source>
+        <target>Livré le</target>
+      </trans-unit>
       <trans-unit id="1cuPpsS" resname="Date">
         <source>Date</source>
         <target>Date</target>
@@ -2548,6 +2556,10 @@
       <trans-unit id="MsgByClass" resname="Messages by class">
         <source>Messages by class</source>
         <target>Messages par classe</target>
+      </trans-unit>
+      <trans-unit id="ReqDataNotExist" resname="The requested data does not exist.">
+        <source>The requested data does not exist.</source>
+        <target>La donnée demandée n'existe pas.</target>
       </trans-unit>
     </body>
   </file>

@@ -2,7 +2,6 @@
 
 namespace Labstag\Service\File;
 
-use Throwable;
 use DateTime;
 use DateTimeInterface;
 use Essence\Essence;
@@ -17,6 +16,7 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 use Symfony\Component\PropertyAccess\PropertyPathInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
+use Throwable;
 use Vich\UploaderBundle\Handler\UploadHandlerInterface;
 use Vich\UploaderBundle\Mapping\PropertyMappingFactoryInterface;
 
@@ -59,6 +59,9 @@ class FileUploadService
         return $file;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getInfoImage(string $file): array
     {
         $size = getimagesize($file);
@@ -82,6 +85,9 @@ class FileUploadService
         ];
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getMappingForEntity(object|array $entity): array
     {
         return $this->propertyMappingFactory->fromObject($entity);
@@ -135,6 +141,9 @@ class FileUploadService
         return number_format($bytes, 2) . ' ' . $units[$unitIndex];
     }
 
+    /**
+     * @param array<mixed> $files
+     */
     public function setImgPatchwork(?Season $season, array $files): ?string
     {
         if ([] === $files) {
@@ -205,6 +214,9 @@ class FileUploadService
         }
     }
 
+    /**
+     * @param array<mixed> $files
+     */
     private function createCanvas(array $files, int $cellSize, int $cols): ?GdImage
     {
         $count       = count($files);
@@ -248,8 +260,8 @@ class FileUploadService
                 if (200 === $response->getStatusCode()) {
                     return $response->getContent();
                 }
-            } catch (Throwable) {
-                // retry
+            } catch (Throwable) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch
+                // Ignore download errors and retry
             }
 
             usleep(200000);
@@ -258,6 +270,10 @@ class FileUploadService
         return false;
     }
 
+    /** @param array<mixed> $files */
+    /**
+     * @return array<mixed>
+     */
     private function fillGridFiles(array $files): array
     {
         $count = count($files);
@@ -281,7 +297,7 @@ class FileUploadService
         }
 
         $imgInfo = @getimagesize($file);
-        if (false === $imgInfo || !isset($imgInfo['mime'])) {
+        if (false === $imgInfo) {
             return false;
         }
 
@@ -293,6 +309,9 @@ class FileUploadService
         };
     }
 
+    /**
+     * @param array<mixed> $files
+     */
     private function placeImagesOnCanvas(GdImage $gdImage, array $files, int $cellSize, int $cols): void
     {
         $i = 0;

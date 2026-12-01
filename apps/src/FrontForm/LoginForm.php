@@ -21,11 +21,18 @@ class LoginForm extends FrontFormAbstract
         return LoginType::class;
     }
 
-    public function getName(): string
+    public function getName(): TranslatableMessage
     {
         return new TranslatableMessage('Form login');
     }
 
+    /**
+     * @param FormInterface<mixed> $form
+     * @param mixed $paragraph
+     * @param mixed $data
+     *
+     * @return array<string, mixed>
+     */
     #[Override]
     public function setParamsTwig(
         FormInterface $form,

@@ -176,7 +176,7 @@ abstract class Paragraph implements Stringable
         return $this->memo;
     }
 
-    public function getMovie(): ?Page
+    public function getMovie(): ?Movie
     {
         return $this->movie;
     }
@@ -201,7 +201,7 @@ abstract class Paragraph implements Stringable
         return $this->post;
     }
 
-    public function getSaga(): ?Serie
+    public function getSaga(): ?Saga
     {
         return $this->saga;
     }

@@ -79,11 +79,17 @@ class GameActionService
         );
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function jsonGame(string $igdbId): ?array
     {
         return $this->gameApiService->getApiGameId($igdbId);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function jsonMovie(Movie $movie): array
     {
         return $this->theMovieDbApi->getDetailsMovie($movie);

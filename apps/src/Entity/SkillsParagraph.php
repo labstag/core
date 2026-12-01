@@ -11,9 +11,15 @@ class SkillsParagraph extends Paragraph
     #[ORM\Column(length: 255, nullable: true)]
     protected ?string $title = null;
 
+    /**
+     * @var array<mixed>|null
+     */
     #[ORM\Column(nullable: true)]
     private ?array $skills = null;
 
+    /**
+     * @return array<mixed>|null
+     */
     public function getSkills(): ?array
     {
         return $this->skills;
@@ -24,6 +30,9 @@ class SkillsParagraph extends Paragraph
         return $this->title;
     }
 
+    /**
+     * @param array<mixed>|null $skills
+     */
     public function setSkills(?array $skills): static
     {
         $this->skills = $skills;

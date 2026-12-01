@@ -16,6 +16,9 @@ use Labstag\Repository\StarRepository;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class StarCrudController extends CrudControllerAbstract
 {
     #[Override]

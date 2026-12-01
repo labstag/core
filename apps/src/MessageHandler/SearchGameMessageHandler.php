@@ -7,7 +7,7 @@ use Labstag\Entity\Game;
 use Labstag\Entity\Platform;
 use Labstag\Message\AddGameMessage;
 use Labstag\Message\SearchGameMessage;
-use Labstag\Service\Igdb\GameService;
+use Labstag\Service\Igdb\Game\GameApiService;
 use Labstag\Service\MessageDispatcherService;
 use Labstag\Service\NotificationService;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
@@ -17,7 +17,7 @@ final class SearchGameMessageHandler
 {
     public function __construct(
         private MessageDispatcherService $messageDispatcherService,
-        private GameService $gameService,
+        private GameApiService $gameService,
         private NotificationService $notificationService,
         private EntityManagerInterface $entityManager,
     )
@@ -63,6 +63,9 @@ final class SearchGameMessageHandler
         );
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     private function getGameByRow(array $data): ?Game
     {
         $entityRepository = $this->entityManager->getRepository(Game::class);
@@ -74,6 +77,11 @@ final class SearchGameMessageHandler
         );
     }
 
+    /**
+     * @param array<mixed> $data
+     *
+     * @return array<mixed>|null
+     */
     private function getResultApiForData(array $data, string $platformId): ?array
     {
         $entityRepository = $this->entityManager->getRepository(Platform::class);

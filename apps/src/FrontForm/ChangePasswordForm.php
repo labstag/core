@@ -20,11 +20,18 @@ class ChangePasswordForm extends FrontFormAbstract
         return ChangePasswordType::class;
     }
 
-    public function getName(): string
+    public function getName(): TranslatableMessage
     {
         return new TranslatableMessage('Form change password');
     }
 
+    /**
+     * @param FormInterface<mixed> $form
+     * @param mixed $paragraph
+     * @param mixed $data
+     *
+     * @return array<string, mixed>
+     */
     #[Override]
     public function setParamsTwig(
         FormInterface $form,

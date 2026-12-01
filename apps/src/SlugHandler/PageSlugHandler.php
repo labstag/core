@@ -9,6 +9,8 @@
 
 namespace Labstag\SlugHandler;
 
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\UnitOfWork;
 use Doctrine\Persistence\Mapping\ClassMetadata;
 use Doctrine\Persistence\ObjectManager;
 use Doctrine\Persistence\Proxy;
@@ -44,7 +46,7 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
     /**
      * Transliterated parent slug.
      */
-    private ?string $parentSlug = '';
+    private string $parentSlug = '';
 
     private string $prefix = '';
 
@@ -82,7 +84,9 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
     {
         unset($slug);
         $this->objectManager       = $sluggableAdapter->getObjectManager();
-        $this->isInsert            = $this->objectManager->getUnitOfWork()->isScheduledForInsert($object);
+        /** @var EntityManagerInterface $objectManager */
+        $objectManager             = $this->objectManager;
+        $this->isInsert            = $objectManager->getUnitOfWork()->isScheduledForInsert($object);
         $options                   = $config['handlers'][static::class];
 
         $this->usedPathSeparator = $options['separator'] ?? self::SEPARATOR;
@@ -90,7 +94,9 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
         $this->suffix            = $options['suffix'] ?? '';
 
         if (!$this->isInsert && !$needToChangeSlug) {
-            $changeSet = $sluggableAdapter->getObjectChangeSet($this->objectManager->getUnitOfWork(), $object);
+            /** @var EntityManagerInterface $objectManager */
+            $objectManager = $this->objectManager;
+            $changeSet     = $sluggableAdapter->getObjectChangeSet($objectManager->getUnitOfWork(), $object);
             if (isset($changeSet[$options['parentRelationField']])) {
                 $needToChangeSlug = true;
             }
@@ -113,7 +119,9 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
         $target                           = $wrapper->getPropertyValue($config['slug']);
         $config['pathSeparator']          = $this->usedPathSeparator;
         $sluggableAdapter->replaceRelative($object, $config, $target . $config['pathSeparator'], $slug);
-        $uow = $this->objectManager->getUnitOfWork();
+        /** @var EntityManagerInterface $objectManager */
+        $objectManager = $this->objectManager;
+        $uow           = $objectManager->getUnitOfWork();
         // update in memory objects
         foreach ($uow->getIdentityMap() as $className => $objects) {
             // for inheritance mapped classes, only root is always in the identity map
@@ -154,7 +162,7 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
         unset($separator, $object);
         $slug = ($text ?? '') . $this->suffix;
 
-        if (0 !== strlen((string) $this->parentSlug)) {
+        if (0 !== strlen($this->parentSlug)) {
             return $this->parentSlug . $this->usedPathSeparator . $slug;
         }
 
@@ -162,9 +170,6 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
         return $this->prefix . $slug;
     }
 
-    /**
-     * @param ClassMetadata<object> $meta
-     */
     public static function validate(array $options, ClassMetadata $meta): void
     {
         if (!$meta->isSingleValuedAssociation($options['parentRelationField'])) {
@@ -178,6 +183,14 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
         }
     }
 
+    /**
+     * @param iterable<mixed> $objects
+     * @param ClassMetadata $meta
+     * @param array<mixed> $config
+     * @param mixed $target
+     * @param mixed $slug
+     * @param UnitOfWork $uow
+     */
     private function otherObjects(
         SluggableAdapter $sluggableAdapter,
         $objects,
@@ -198,18 +211,24 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
                 continue;
             }
 
-            $objectSlug = (string) $meta->getFieldValue($object, $config['slug']);
+            /** @var \Doctrine\ORM\Mapping\ClassMetadata $ormMeta */
+            $ormMeta    = $meta;
+            $objectSlug = (string) $ormMeta->getFieldValue($object, $config['slug']);
             if (preg_match(sprintf('@^%s%s@smi', $target, $config['pathSeparator']), $objectSlug)) {
                 $objectSlug = str_replace($target, $slug, $objectSlug);
-                $meta->setFieldValue($object, $config['slug'], $objectSlug);
+                $ormMeta->setFieldValue($object, $config['slug'], $objectSlug);
                 $sluggableAdapter->setOriginalObjectProperty($uow, $object, $config['slug'], $objectSlug);
             }
         }
     }
 
+    /**
+     * @param object $object
+     */
     private function setHome(SluggableAdapter $sluggableAdapter, $object): void
     {
         $objectManager    = $sluggableAdapter->getObjectManager();
+        /** @var \Doctrine\ORM\Mapping\ClassMetadata $classMetadata */
         $classMetadata    = $objectManager->getClassMetadata($object::class);
         $objectRepository = $objectManager->getRepository($classMetadata->getName());
 

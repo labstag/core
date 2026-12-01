@@ -11,6 +11,9 @@ use Labstag\Entity\Franchise;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class FranchiseCrudController extends CrudControllerAbstract
 {
     #[Override]

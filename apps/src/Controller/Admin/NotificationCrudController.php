@@ -14,9 +14,13 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use Labstag\Entity\Notification;
+use Labstag\Entity\User;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class NotificationCrudController extends CrudControllerAbstract
 {
     #[Override]
@@ -69,6 +73,11 @@ class NotificationCrudController extends CrudControllerAbstract
     {
         $queryBuilder = parent::createIndexQueryBuilder($searchDto, $entityDto, $fieldCollection, $filterCollection);
         $user         = $this->getUser();
+        if (!is_object($user)) {
+            return $queryBuilder;
+        }
+
+        assert($user instanceof User);
         $queryBuilder->andWhere('entity.refuser = :user');
         $queryBuilder->setParameter('user', $user->getId());
 

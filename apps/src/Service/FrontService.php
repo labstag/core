@@ -4,6 +4,7 @@ namespace Labstag\Service;
 
 use Carbon\Carbon;
 use Doctrine\ORM\EntityManagerInterface;
+use Labstag\Data\DataInterface;
 use Labstag\Entity\Page;
 use Labstag\Enum\PageEnum;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -13,6 +14,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 class FrontService extends AbstractController
 {
+    /**
+     * @param iterable<DataInterface> $datas
+     */
     public function __construct(
         #[AutowireIterator('labstag.datas')]
         private readonly iterable $datas,
@@ -38,7 +42,7 @@ class FrontService extends AbstractController
         return $this->getResponse($entity);
     }
 
-    public function getPageError()
+    public function getPageError(): Page
     {
         $entityRepository = $this->entityManager->getRepository(Page::class);
         $page             = $entityRepository->findOneBy(
@@ -61,7 +65,7 @@ class FrontService extends AbstractController
         return $page;
     }
 
-    public function getResponse($entity)
+    public function getResponse(mixed $entity): Response
     {
         if (!is_object($entity)) {
             throw $this->createNotFoundException();

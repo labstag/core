@@ -17,54 +17,8 @@ class MessengerTransportDiscoveryService
     {
         foreach ($transportConfig as $name => $dsn) {
             $type = $this->detectType((string) $dsn);
-            $caps = $this->capabilities($type);
-            $this->registry->register(new GenericTransportAdapter($name, $type, $caps));
+            $this->registry->register(new GenericTransportAdapter($name, $type));
         }
-    }
-
-    /**
-     * @return string[]
-     */
-    private function capabilities(string $type): array
-    {
-        return match ($type) {
-            'doctrine'  => [
-                'count',
-                'list',
-                'failed',
-                'retry',
-                'delete',
-                'delayed',
-            ],
-            'redis'     => [
-                'count',
-                'list',
-                'failed',
-                'retry',
-                'delete',
-                'delayed',
-            ],
-            'amqp'      => [
-                'count',
-                'list',
-                'failed',
-                'retry',
-                'delete',
-            ],
-            'sqs'       => [
-                'count',
-                'list',
-                'failed',
-                'retry',
-                'delete',
-            ],
-            'sync'      => ['list'],
-            'in-memory' => [
-                'count',
-                'list',
-            ],
-            default     => [],
-        };
     }
 
     private function detectType(string $dsn): string

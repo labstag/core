@@ -8,6 +8,9 @@ use Labstag\Entity\GameCategory;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CategoryCrudControllerAbstract<object>
+ */
 class GameCategoryCrudController extends CategoryCrudControllerAbstract
 {
     #[Override]

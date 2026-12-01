@@ -9,6 +9,9 @@ use Vich\UploaderBundle\Mapping\Attribute\UploadableField;
 
 class FileCleanupService
 {
+    /**
+     * @param iterable<mixed> $fileStorages
+     */
     public function __construct(
         #[AutowireIterator('labstag.filestorage')]
         private readonly iterable $fileStorages,
@@ -63,6 +66,9 @@ class FileCleanupService
         }
     }
 
+    /**
+     * @param string[] $entities
+     */
     private function findInEntities(array $entities, string $file): bool
     {
         foreach ($entities as $entity) {
@@ -77,6 +83,8 @@ class FileCleanupService
 
     private function findInEntity(string $entityClass, string $file): bool
     {
+        /** @var \Doctrine\ORM\EntityRepository<object> $repository */
+        /** @phpstan-ignore-next-line */
         $repository = $this->entityManager->getRepository($entityClass);
         $fields     = $this->findVichFileNameProperties($entityClass);
         if ([] === $fields) {
@@ -95,6 +103,9 @@ class FileCleanupService
         return false;
     }
 
+    /**
+     * @return string[]
+     */
     private function findVichFileNameProperties(string $entityClass): array
     {
         $reflection = new ReflectionClass($entityClass);

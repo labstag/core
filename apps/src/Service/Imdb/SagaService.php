@@ -22,6 +22,9 @@ class SagaService
     {
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function getSaga(array $data): Saga
     {
         $saga = $this->sagaRepository->findOneBy(
@@ -86,6 +89,9 @@ class SagaService
         return trim(str_replace('- Saga', '', $name));
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function updateImageBackdrop(Saga $saga, array $data): bool
     {
         $backdrop = $this->theMovieDbApi->images()->getBackdropUrl($data['tmdb']['backdrop_path'] ?? '');
@@ -98,6 +104,9 @@ class SagaService
         return true;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function updateImagePoster(Saga $saga, array $data): bool
     {
         $poster = $this->theMovieDbApi->images()->getPosterUrl($data['tmdb']['poster_path'] ?? '');
@@ -110,6 +119,9 @@ class SagaService
         return true;
     }
 
+    /**
+     * @param array<string, mixed> $details
+     */
     private function updateSaga(Saga $saga, array $details): bool
     {
         $saga->setTitle($this->setName($details['tmdb']['name']));

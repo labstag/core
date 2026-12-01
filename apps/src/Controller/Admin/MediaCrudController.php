@@ -12,6 +12,9 @@ use Labstag\Field\UploadFileField;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class MediaCrudController extends CrudControllerAbstract
 {
     #[Override]

@@ -8,6 +8,9 @@ use Labstag\Entity\PageCategory;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CategoryCrudControllerAbstract<object>
+ */
 class PageCategoryCrudController extends CategoryCrudControllerAbstract
 {
     #[Override]

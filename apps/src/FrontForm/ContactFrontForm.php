@@ -46,7 +46,7 @@ class ContactFrontForm extends FrontFormAbstract
 
     /**
      * @param array<string, mixed> $data
-     * @return iterable<mixed>
+     * @return array<mixed>
      */
     #[Override]
     public function getFields(array $data): array
@@ -72,7 +72,7 @@ class ContactFrontForm extends FrontFormAbstract
         return ContactType::class;
     }
 
-    public function getName(): string
+    public function getName(): TranslatableMessage
     {
         return new TranslatableMessage('Form contact');
     }

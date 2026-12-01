@@ -9,6 +9,9 @@ use Labstag\Entity\Edito;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class EditoCrudController extends CrudControllerAbstract
 {
     #[Override]

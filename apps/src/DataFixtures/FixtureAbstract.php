@@ -16,6 +16,7 @@ use Labstag\Service\FileService;
 use Labstag\Service\ParagraphService;
 use Labstag\Service\UserService;
 use Labstag\Service\WorkflowService;
+use Labstag\Template\TemplateAbstract;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Component\PropertyAccess\PropertyPathInterface;
 
@@ -50,6 +51,9 @@ abstract class FixtureAbstract extends Fixture
     {
     }
 
+    /**
+     * @param class-string<Category> $class
+     */
     protected function addCategoryToEntity(object $entity, string $class): void
     {
         if ([] === $this->categories) {
@@ -65,6 +69,7 @@ abstract class FixtureAbstract extends Fixture
         shuffle($categories);
         $categories = array_slice($categories, 0, $max);
         foreach ($categories as $categoryId) {
+            /** @var Category $category */
             $category = $this->getReference($categoryId, $class);
             $entity->addCategory($category);
         }
@@ -84,6 +89,9 @@ abstract class FixtureAbstract extends Fixture
         $paragraph->setContent($text);
     }
 
+    /**
+     * @param class-string<Tag> $class
+     */
     protected function addTagToEntity(object $entity, string $class): void
     {
         if ([] === $this->tags) {
@@ -99,6 +107,7 @@ abstract class FixtureAbstract extends Fixture
         shuffle($tags);
         $tags = array_slice($tags, 0, $max);
         foreach ($tags as $tagId) {
+            /** @var Tag $tag */
             $tag = $this->getReference($tagId, $class);
             $entity->addTag($tag);
         }

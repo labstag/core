@@ -2,7 +2,6 @@
 
 namespace Labstag\Command;
 
-use Exception;
 use Labstag\Entity\GeoCode;
 use Labstag\Message\GeocodeMessage;
 use Labstag\Service\GeocodeService;
@@ -33,10 +32,6 @@ class GeocodeInstallCommand
     public function __invoke(SymfonyStyle $symfonyStyle, OutputInterface $output, #[Argument] string $country): int
     {
         $symfonyStyle->title('Retrieving postal codes');
-        if (!is_string($country)) {
-            throw new Exception('Argument country invalide');
-        }
-
         if ('' === $country || '0' === $country) {
             $symfonyStyle->note(sprintf('Argument country invalide: %s', $country));
 

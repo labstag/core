@@ -54,6 +54,9 @@ class TheMovieDbApi
         $this->tmdbPersonApi             = new TmdbPersonApi($cacheService, $httpClient, $tmdbBearerToken);
     }
 
+    /**
+     * @return array<mixed>|null
+     */
     public function getDetailPerson(Person $person): ?array
     {
         $json = $this->getJson($person);
@@ -69,6 +72,9 @@ class TheMovieDbApi
         return $details;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getDetailsCompany(Company $company): array
     {
         $json = $this->getJson($company);
@@ -84,6 +90,9 @@ class TheMovieDbApi
         return $details;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getDetailsEpisode(Episode $episode): array
     {
         $json = $this->getJson($episode);
@@ -155,6 +164,9 @@ class TheMovieDbApi
         return $details;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getDetailsSaga(Saga $saga): array
     {
         $json = $this->getJson($saga);
@@ -171,6 +183,9 @@ class TheMovieDbApi
         return $details;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getDetailsSeason(Season $season): array
     {
         $json = $this->getJson($season);
@@ -232,6 +247,9 @@ class TheMovieDbApi
         return $details;
     }
 
+    /**
+     * @return array<mixed>|null
+     */
     public function getVideosMovie(string $tmdbId): ?array
     {
         $locale = $this->configurationService->getLocaleTmdb();
@@ -243,6 +261,9 @@ class TheMovieDbApi
         return $videos;
     }
 
+    /**
+     * @return array<mixed>|null
+     */
     public function getVideosSeason(string $tmdbId, int $numberSeason): ?array
     {
         $locale = $this->configurationService->getLocaleTmdb();
@@ -283,7 +304,10 @@ class TheMovieDbApi
         return $this->tmdbTvApi;
     }
 
-    private function getJson(object $object)
+    /**
+     * @return array<mixed>
+     */
+    private function getJson(object $object): array
     {
         $cacheKey      = 'api_tmdb_' . $object->getId();
         $cacheItem     = $this->filesystemAdapter->getItem($cacheKey);
@@ -294,6 +318,9 @@ class TheMovieDbApi
         return [];
     }
 
+    /**
+     * @return array<mixed>|null
+     */
     private function getVideosSerie(string $tmdbId): ?array
     {
         $locale = $this->configurationService->getLocaleTmdb();
@@ -305,6 +332,9 @@ class TheMovieDbApi
         return $videos;
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     private function setJson(object $object, array $data, int $ttl = 3600): void
     {
         $cacheKey      = 'api_tmdb_' . $object->getId();

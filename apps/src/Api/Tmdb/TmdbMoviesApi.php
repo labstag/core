@@ -60,6 +60,11 @@ class TmdbMoviesApi extends AbstractTmdbApi
         );
     }
 
+    /**
+     * @param array<string, mixed> $filters
+     *
+     * @return array<string, mixed>|null
+     */
     public function discovers(
         array $filters = [],
         ?string $language = null,

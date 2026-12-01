@@ -36,6 +36,9 @@ abstract class FileStorageAbstract
         }
     }
 
+    /**
+     * @return string[]
+     */
     public function getEntity(): array
     {
         return [];
@@ -44,7 +47,7 @@ abstract class FileStorageAbstract
     /**
      * @return mixed[]
      */
-    public function getFilesByDirectory($filesystem, string $directory): array
+    public function getFilesByDirectory(Filesystem $filesystem, string $directory): array
     {
         $files            = [];
         $directoryListing = $filesystem->listContents($directory);

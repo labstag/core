@@ -140,6 +140,10 @@ class ExperiencesParagraph extends ParagraphAbstract implements ParagraphInterfa
         $paragraph->setSkills($skills);
     }
 
+    /**
+     * @param array<int, mixed> $tab
+     * @return array<int, mixed>
+     */
     private function updateSkills(array $tab): array
     {
         $old = $tab;

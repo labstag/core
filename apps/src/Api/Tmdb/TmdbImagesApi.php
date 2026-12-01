@@ -169,7 +169,10 @@ class TmdbImagesApi extends AbstractTmdbApi
         ];
     }
 
-    private function getBestSize(array $typeSizes, int $targetWidth)
+    /**
+     * @param array<int, string> $typeSizes
+     */
+    private function getBestSize(array $typeSizes, int $targetWidth): string
     {
         $bestSize = 'original';
         $bestDiff = PHP_INT_MAX;

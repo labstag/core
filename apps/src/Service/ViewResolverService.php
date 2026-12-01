@@ -5,6 +5,7 @@ namespace Labstag\Service;
 use Doctrine\ORM\EntityManagerInterface;
 use Labstag\Entity\Meta;
 use Labstag\Repository\BlockRepository;
+use Labstag\Repository\RepositoryAbstract;
 use ReflectionClass;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Twig\Environment;
@@ -80,7 +81,9 @@ class ViewResolverService
         if (!$meta instanceof Meta) {
             $meta = new Meta();
             $entity->setMeta($meta);
-            $this->entityManager->getRepository($entity::class)->save($entity);
+            $repository = $this->entityManager->getRepository($entity::class);
+            assert($repository instanceof RepositoryAbstract);
+            $repository->save($entity);
         }
 
         return $this->requestCache[$cacheKey] = [

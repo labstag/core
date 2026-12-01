@@ -8,6 +8,9 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends AbstractType<mixed>
+ */
 class GameOtherPlatformType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
@@ -34,6 +37,11 @@ class GameOtherPlatformType extends AbstractType
         );
     }
 
+    /**
+     * @param array<mixed> $platforms
+     *
+     * @return array<mixed>
+     */
     private function setPlatform(array $platforms): array
     {
         $choices = [];

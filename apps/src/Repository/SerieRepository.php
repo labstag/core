@@ -148,6 +148,9 @@ class SerieRepository extends RepositoryAbstract
         return $queryBuilder->getQuery()->getSingleColumnResult();
     }
 
+    /**
+     * @return array<int, mixed>
+     */
     public function getAllJsonFields(): array
     {
         $queryBuilder = $this->createQueryBuilder('m');
@@ -158,6 +161,9 @@ class SerieRepository extends RepositoryAbstract
         return array_column($rows, 'json');
     }
 
+    /**
+     * @return array<int, mixed>
+     */
     public function getAllJsonTmdb(): array
     {
         $queryBuilder = $this->createQueryBuilder('s');
@@ -168,6 +174,9 @@ class SerieRepository extends RepositoryAbstract
         return array_column($rows, 'tmdb');
     }
 
+    /**
+     * @return array<int, mixed>
+     */
     public function getAllTmdb(): array
     {
         $queryBuilder = $this->createQueryBuilder('s');
@@ -178,6 +187,9 @@ class SerieRepository extends RepositoryAbstract
         return array_column($result, 'tmdb');
     }
 
+    /**
+     * @return list<Serie>
+     */
     public function getByCasting(string $personId): array
     {
         $queryBuilder = $this->createQueryBuilder('s');
@@ -190,6 +202,9 @@ class SerieRepository extends RepositoryAbstract
         return $query->getResult();
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getCountries(): array
     {
         $queryBuilder = $this->createQueryBuilder('s');

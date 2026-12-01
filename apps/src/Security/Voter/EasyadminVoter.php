@@ -16,6 +16,9 @@ use Symfony\Component\Security\Core\Authorization\Voter\Vote;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 use Symfony\Component\Security\Core\User\UserInterface;
 
+/**
+ * @extends Voter<string, mixed>
+ */
 final class EasyadminVoter extends Voter
 {
     public function __construct(
@@ -119,7 +122,7 @@ final class EasyadminVoter extends Voter
         return null;
     }
 
-    private function getPermission($entityClass, $shortname, UserInterface $user): bool
+    private function getPermission(string $entityClass, string $shortname, UserInterface $user): bool
     {
         $codes = [
             $shortname,
@@ -144,7 +147,7 @@ final class EasyadminVoter extends Voter
             return true;
         }
 
-        if ($user instanceof User) {
+        if (!$user instanceof User) {
             return false;
         }
 

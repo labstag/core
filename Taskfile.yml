@@ -149,7 +149,7 @@ tasks:
       vars:
         TOOLS_DIR: ./../apps
 
-  labstag:bash:
+  bash:www:
     desc: "Open a bash shell in the www container"
     preconditions:
     - sh: docker service ls | grep -q {{.STACK_NAME}}_www
@@ -158,6 +158,16 @@ tasks:
     - task: docker:stack:shell
       vars:
         SERVICE_NAME: "www"
+
+  bash:messenger:
+    desc: "Open a bash shell in the messenger container"
+    preconditions:
+    - sh: docker service ls | grep -q {{.STACK_NAME}}_messenger
+      msg: "Docker service {{.STACK_NAME}}_messenger is not started. Run 'task labstag:deploy' first"
+    cmds:
+    - task: docker:stack:shell
+      vars:
+        SERVICE_NAME: "messenger"
 
   labstag:cmd-exec:
     desc: "Execute a command in the Docker container"

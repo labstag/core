@@ -45,6 +45,12 @@ class DashboardMenuService
     {
     }
 
+    /**
+     * @param array<string, mixed> $categories
+     * @param array<string, mixed> $tags
+     *
+     * @return iterable<int, mixed>
+     */
     public function buildContentMenus(array $categories, array $tags): iterable
     {
         // Definition: identifier, label, icon, controller, categories?, tags?, extra children
@@ -175,6 +181,9 @@ class DashboardMenuService
         }
     }
 
+    /**
+     * @return iterable<int, mixed>
+     */
     public function buildSimpleCrudMenus(): iterable
     {
         $items = [
@@ -276,6 +285,9 @@ class DashboardMenuService
         );
     }
 
+    /**
+     * @return iterable<int, mixed>
+     */
     public function buildUtilityMenus(): iterable
     {
         yield MenuItem::linkToUrl(

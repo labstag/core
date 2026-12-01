@@ -16,6 +16,7 @@ use Labstag\Field\WysiwygField;
 use Labstag\Form\Admin\GameImportType;
 use Labstag\Form\Admin\GameOtherPlatformType;
 use Labstag\Form\Admin\GameType;
+use Labstag\Repository\PlatformRepository;
 use Override;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -23,67 +24,11 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class GameCrudController extends CrudControllerAbstract
 {
-    #[AdminRoute(path: '/add-another-platform')]
-    public function addAnotherPlatform(Request $request): JsonResponse
-    {
-        $entityId           = $request->query->get('entityId');
-        $repositoryAbstract = $this->getRepository();
-        $game               = $repositoryAbstract->find($entityId);
-        if (!$game instanceof Game) {
-            $message = new TranslatableMessage('Game not found');
-
-            return new JsonResponse(
-                [
-                    'status'  => 'error',
-                    'message' => $this->translator->trans($message->getMessage(), $message->getParameters()),
-                ]
-            );
-        }
-
-        $post = $request->request->all();
-        if (!isset($post['game_other_platform'])) {
-            $message = new TranslatableMessage('No data found');
-
-            return new JsonResponse(
-                [
-                    'status'  => 'error',
-                    'message' => $this->translator->trans($message->getMessage(), $message->getParameters()),
-                ]
-            );
-        }
-
-        if (!isset($post['game_other_platform']['platforms'])) {
-            $message = new TranslatableMessage('No platform selected');
-
-            return new JsonResponse(
-                [
-                    'status'  => 'error',
-                    'message' => $this->translator->trans($message->getMessage(), $message->getParameters()),
-                ]
-            );
-        }
-
-        $platforms          = $post['game_other_platform']['platforms'];
-        foreach ($platforms as $platform) {
-            $platformEntity = $this->getRepository(Platform::class)->find($platform);
-            if ($platformEntity instanceof Platform) {
-                $game->addPlatform($platformEntity);
-            }
-        }
-
-        $repositoryAbstract->save($game);
-        $message = new TranslatableMessage('Platforms added successfully');
-
-        return new JsonResponse(
-            [
-                'status'  => 'success',
-                'message' => $this->translator->trans($message->getMessage(), $message->getParameters()),
-            ]
-        );
-    }
-
     #[AdminRoute(path: '/add-by-api')]
 
     public function addByApi(Request $request): JsonResponse
@@ -98,14 +43,62 @@ class GameCrudController extends CrudControllerAbstract
 
     public function addToAnotherPlatform(Request $request): Response
     {
-        $entityId               = $request->query->get('entityId');
-        $game                   = $this->getRepository(Game::class)->find($entityId);
-        $platforms              = $this->getRepository(Platform::class)->notInGame($game);
-        $form                   = $this->createForm(
+        $gameId = $request->query->get('game', $request->query->get('entityId'));
+        $game   = $this->getRepository(Game::class)->find($gameId);
+        if (!$game instanceof Game) {
+            if ($request->isMethod('POST')) {
+                $message = new TranslatableMessage('Game not found');
+
+                return new JsonResponse(
+                    [
+                        'status'  => 'error',
+                        'message' => $this->translator->trans($message->getMessage(), $message->getParameters()),
+                    ]
+                );
+            }
+
+            throw $this->createNotFoundException();
+        }
+
+        if ($request->isMethod('POST')) {
+            $post = $request->request->all();
+            if (!isset($post['game_other_platform']['platforms'])) {
+                $message = new TranslatableMessage('No platform selected');
+
+                return new JsonResponse(
+                    [
+                        'status'  => 'error',
+                        'message' => $this->translator->trans($message->getMessage(), $message->getParameters()),
+                    ]
+                );
+            }
+
+            $platforms = $post['game_other_platform']['platforms'];
+            foreach ($platforms as $platform) {
+                $platformEntity = $this->getRepository(Platform::class)->find($platform);
+                if ($platformEntity instanceof Platform) {
+                    $game->addPlatform($platformEntity);
+                }
+            }
+
+            $this->getRepository(Game::class)->save($game);
+            $message = new TranslatableMessage('Platforms added successfully');
+
+            return new JsonResponse(
+                [
+                    'status'  => 'success',
+                    'message' => $this->translator->trans($message->getMessage(), $message->getParameters()),
+                ]
+            );
+        }
+
+        $platformRepository = $this->getRepository(Platform::class);
+        assert($platformRepository instanceof PlatformRepository);
+        $platforms         = $platformRepository->notInGame($game);
+        $form              = $this->createForm(
             type: GameOtherPlatformType::class,
             options: ['platforms' => $platforms]
         );
-        $form->handleRequest($request);
 
         return $this->render(
             'admin/game/other_platforms.html.twig',
@@ -132,7 +125,7 @@ class GameCrudController extends CrudControllerAbstract
             'type'      => $all['game']['type'] ?? '',
             'number'    => $all['game']['number'] ?? '',
         ];
-        if (isset($data['platform']) && !empty($data['platform'])) {
+        if (!empty($data['platform'])) {
             $repository       = $this->getRepository(Platform::class);
             $platform         = $repository->find($data['platform']);
             $data['platform'] = '';

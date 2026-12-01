@@ -16,6 +16,9 @@ class DetailService
     {
     }
 
+    /**
+     * @param array<mixed> $details
+     */
     public function setCertification(Serie $serie, array $details): void
     {
         if (!isset($details['release_dates']['results']) || 0 === count($details['release_dates']['results'])) {
@@ -39,6 +42,9 @@ class DetailService
         }
     }
 
+    /**
+     * @param array<mixed> $details
+     */
     public function setCitation(Serie $serie, array $details): bool
     {
         $tagline = (string) $details['tmdb']['tagline'];
@@ -49,6 +55,9 @@ class DetailService
         return true;
     }
 
+    /**
+     * @param array<mixed> $details
+     */
     public function setDescription(Serie $serie, array $details): bool
     {
         $overview = (string) $details['tmdb']['overview'];
@@ -59,6 +68,9 @@ class DetailService
         return true;
     }
 
+    /**
+     * @param array<mixed> $details
+     */
     public function setLastreleaseDate(Serie $serie, array $details): bool
     {
         $lastReleaseDate = (is_null($details['tmdb']['last_air_date']) || empty($details['tmdb']['last_air_date'])) ? null : new DateTime($details['tmdb']['last_air_date']);
@@ -67,6 +79,9 @@ class DetailService
         return true;
     }
 
+    /**
+     * @param array<mixed> $details
+     */
     public function setReleaseDate(Serie $serie, array $details): bool
     {
         $releaseDate = (is_null($details['tmdb']['first_air_date']) || empty($details['tmdb']['first_air_date'])) ? null : new DateTime($details['tmdb']['first_air_date']);
@@ -75,6 +90,9 @@ class DetailService
         return true;
     }
 
+    /**
+     * @param array<mixed> $details
+     */
     public function updateOther(Serie $serie, array $details): bool
     {
         if (!isset($details['other']) || is_null($details['other'])) {
@@ -100,6 +118,9 @@ class DetailService
         return true;
     }
 
+    /**
+     * @param array<mixed> $details
+     */
     public function updateSerie(Serie $serie, array $details): bool
     {
         if (!isset($details['tmdb'])) {
@@ -124,6 +145,9 @@ class DetailService
         return true;
     }
 
+    /**
+     * @param array<mixed> $details
+     */
     public function updateTrailer(Serie $serie, array $details): bool
     {
         $find  = false;

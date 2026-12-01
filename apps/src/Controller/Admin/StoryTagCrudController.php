@@ -8,6 +8,9 @@ use Labstag\Entity\StoryTag;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends TagCrudControllerAbstract<object>
+ */
 class StoryTagCrudController extends TagCrudControllerAbstract
 {
     #[Override]

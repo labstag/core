@@ -10,6 +10,8 @@ use Labstag\Entity\Episode;
 use Labstag\Entity\EpisodeListParagraph as EntityEpisodeListParagraph;
 use Labstag\Entity\Paragraph;
 use Labstag\Entity\Season;
+use Labstag\Repository\EpisodeRepository;
+use Labstag\Repository\SeasonRepository;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
@@ -28,11 +30,9 @@ class EpisodeListParagraph extends ParagraphAbstract implements ParagraphInterfa
             return;
         }
 
-        $request = $this->requestStack->getCurrentRequest();
-        $this->setQuery($request->query->all());
-
-        $entityRepository                = $this->getRepository(Episode::class);
-        $pagination                      = $this->getPaginator(
+        /** @var EpisodeRepository $entityRepository */
+        $entityRepository = $this->getRepository(Episode::class);
+        $pagination       = $this->getPaginator(
             $entityRepository->getQueryPaginator($data['entity']),
             30
         );
@@ -48,6 +48,7 @@ class EpisodeListParagraph extends ParagraphAbstract implements ParagraphInterfa
 
         $serie      = $data['entity']->getRefSerie();
         $number     = $data['entity']->getNumber();
+        /** @var SeasonRepository $repository */
         $repository = $this->getRepository(Season::class);
 
         $prev = $repository->getOneBySerieAndPosition($serie, $number - 1);
@@ -104,16 +105,4 @@ class EpisodeListParagraph extends ParagraphAbstract implements ParagraphInterfa
         return $object instanceof Block;
     }
 
-    /**
-     * @param array<string, mixed> $query
-     * @return array<string, mixed>
-     */
-    private function setQuery(array $query): array
-    {
-        $query['order'] ??= 'number';
-
-        $query['orderby'] ??= 'ASC';
-
-        return $query;
-    }
 }

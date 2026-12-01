@@ -51,7 +51,7 @@ class FileDeleteService
 
         $paths = file($this->listFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
         foreach ($paths as $path) {
-            if (is_string($path) && '' !== $path && file_exists($path)) {
+            if ('' !== $path && file_exists($path)) {
                 @unlink($path);
             }
         }

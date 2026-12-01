@@ -8,6 +8,9 @@ use Labstag\Entity\StoryCategory;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CategoryCrudControllerAbstract<object>
+ */
 class StoryCategoryCrudController extends CategoryCrudControllerAbstract
 {
     #[Override]

@@ -13,6 +13,9 @@ use Symfony\Component\Routing\RouterInterface;
 
 class PostData extends PageData implements DataInterface
 {
+    /**
+     * @return array<string, mixed>
+     */
     #[Override]
     public function generateSlug(object $entity): array
     {
@@ -66,12 +69,15 @@ class PostData extends PageData implements DataInterface
 
         $params = $this->slugService->forEntity($entity);
         $blogPosting->mainEntityOfPage(
-            Schema::webPage()->id($this->router->generate('front', $params, RouterInterface::ABSOLUTE_URL))
+            Schema::webPage()->url($this->router->generate('front', $params, RouterInterface::ABSOLUTE_URL))
         );
 
         return $blogPosting;
     }
 
+    /**
+     * @return array<int, string>
+     */
     #[Override]
     public function getShortCodes(): array
     {

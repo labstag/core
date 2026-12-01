@@ -9,6 +9,9 @@ use Labstag\Entity\Memo;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class MemoCrudController extends CrudControllerAbstract
 {
     #[Override]

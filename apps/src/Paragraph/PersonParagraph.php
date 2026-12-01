@@ -7,6 +7,7 @@ use Generator;
 use Labstag\Entity\Paragraph;
 use Labstag\Entity\Person;
 use Labstag\Entity\PersonParagraph as EntityPersonParagraph;
+use Labstag\Repository\PersonRepository;
 use Override;
 use Symfony\Component\Translation\TranslatableMessage;
 
@@ -21,10 +22,12 @@ class PersonParagraph extends ParagraphAbstract implements ParagraphInterface
         unset($disable);
 
         $request          = $this->requestStack->getCurrentRequest();
+        /** @var PersonRepository $entityRepository */
         $entityRepository = $this->getRepository(Person::class);
         $query            = $this->setQuery($request->query->all());
 
-        $pagination = $this->getPaginator($entityRepository->getQueryPaginator($query), $paragraph->getNbr());
+        $nbr        = $paragraph instanceof EntityPersonParagraph ? $paragraph->getNbr() : null;
+        $pagination = $this->getPaginator($entityRepository->getQueryPaginator($query), $nbr);
 
         $templates = $this->templates($paragraph, 'header');
         $this->setHeader(

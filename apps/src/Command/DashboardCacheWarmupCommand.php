@@ -3,7 +3,6 @@
 namespace Labstag\Command;
 
 use Doctrine\ORM\EntityManagerInterface;
-use Labstag\Service\TrashStatsService;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -14,10 +13,12 @@ use Symfony\Contracts\Cache\CacheInterface;
 #[AsCommand(name: 'dashboard:cache:warmup', description: 'Pre-warm the admin dashboard cache')]
 class DashboardCacheWarmupCommand extends Command
 {
+    /**
+     * @param iterable<int, mixed> $crudControllers
+     */
     public function __construct(
         private CacheInterface $cache,
         private EntityManagerInterface $entityManager,
-        private TrashStatsService $trashStatsService,
         #[AutowireIterator('labstag.admincontroller')]
         private iterable $crudControllers,
     )
@@ -47,6 +48,7 @@ class DashboardCacheWarmupCommand extends Command
                 continue;
             }
 
+            /** @var class-string $entityFqcn */
             $stats[] = [
                 'label' => $label,
                 'count' => $this->entityManager->getRepository($entityFqcn)->count([]),

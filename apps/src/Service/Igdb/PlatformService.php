@@ -21,6 +21,9 @@ class PlatformService extends AbstractIgdb
         return $platform;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function getPlatform(array $data): Platform
     {
         $entityRepository = $this->entityManager->getRepository(Platform::class);
@@ -47,6 +50,10 @@ class PlatformService extends AbstractIgdb
         return $platform;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
+     */
     public function getPlatformApi(array $data, int $limit, int $offset): array
     {
         $platforms          = [];
@@ -89,6 +96,9 @@ class PlatformService extends AbstractIgdb
         return in_array(true, $statuses, true);
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     private function getApiPlatformFamilyId(string $id): ?array
     {
         $where = ['id = ' . $id];
@@ -102,6 +112,9 @@ class PlatformService extends AbstractIgdb
         return $results[0];
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     private function getApiPlatformId(string $id): ?array
     {
         $where  = ['id = ' . $id];
@@ -120,6 +133,9 @@ class PlatformService extends AbstractIgdb
         return $results[0];
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function updateImage(Platform $platform, array $data): bool
     {
         if (!isset($data['platform_logo']['image_id']) || empty($data['platform_logo']['image_id'])) {

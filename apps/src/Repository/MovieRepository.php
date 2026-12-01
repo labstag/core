@@ -124,6 +124,9 @@ class MovieRepository extends RepositoryAbstract
         return $query->getResult();
     }
 
+    /**
+     * @return array<Movie>
+     */
     public function getAllActivateBySaga(Saga $saga): array
     {
         $queryBuilder = $this->createQueryBuilder('m');
@@ -150,6 +153,9 @@ class MovieRepository extends RepositoryAbstract
         return $queryBuilder->getQuery()->getSingleColumnResult();
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getAllJsonFields(): array
     {
         $queryBuilder = $this->createQueryBuilder('m');
@@ -160,6 +166,9 @@ class MovieRepository extends RepositoryAbstract
         return array_column($rows, 'json');
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getAllJsonTmdb(): array
     {
         $queryBuilder = $this->createQueryBuilder('m');
@@ -170,6 +179,9 @@ class MovieRepository extends RepositoryAbstract
         return array_column($rows, 'tmdb');
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getAllTmdb(): array
     {
         $queryBuilder = $this->createQueryBuilder('m');
@@ -180,6 +192,9 @@ class MovieRepository extends RepositoryAbstract
         return array_column($result, 'tmdb');
     }
 
+    /**
+     * @return array<Movie>
+     */
     public function getByCasting(string $personId): array
     {
         $queryBuilder = $this->createQueryBuilder('m');
@@ -192,6 +207,9 @@ class MovieRepository extends RepositoryAbstract
         return $query->getResult();
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getCertifications(): array
     {
         $queryBuilder = $this->createQueryBuilder('m');
@@ -214,6 +232,9 @@ class MovieRepository extends RepositoryAbstract
         return $certifications;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getCountries(): array
     {
         $queryBuilder = $this->createQueryBuilder('m');

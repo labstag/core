@@ -6,6 +6,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
+use Labstag\Data\DataInterface;
 use ReflectionClass;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -16,8 +17,14 @@ class ActionsFactory
 
     protected ?Actions $actions = null;
 
+    /**
+     * @var array<string, mixed>
+     */
     protected array $actionsAdd     = [];
 
+    /**
+     * @var array<string, mixed>
+     */
     protected array $actionsDefault = [];
 
     protected ?string $controller = null;
@@ -30,6 +37,9 @@ class ActionsFactory
 
     protected bool $showDetail = true;
 
+    /**
+     * @param iterable<DataInterface> $datas
+     */
     public function __construct(
         #[AutowireIterator('labstag.datas')]
         private readonly iterable $datas,

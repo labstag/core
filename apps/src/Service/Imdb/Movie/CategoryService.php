@@ -27,6 +27,7 @@ class CategoryService
         foreach ($details['tmdb']['genres'] as $genre) {
             $title    = trim((string) $genre['name']);
             $category = $this->baseCategoryService->getType($title, MovieCategory::class);
+            assert($category instanceof MovieCategory);
 
             $movie->addCategory($category);
         }

@@ -25,9 +25,9 @@ class FormService
     {
         $data = [];
         foreach ($this->forms as $form) {
-            $code        = $form->getCode();
-            $name        = $form->getName();
-            $data[$name] = $code;
+            $code                      = $form->getCode();
+            $name                      = $form->getName();
+            $data[$name->getMessage()] = $code;
         }
 
         ksort($data);
@@ -51,11 +51,15 @@ class FormService
         return $form;
     }
 
+    /**
+     * @param FormInterface<mixed> $form
+     * @return array<string, mixed>
+     */
     public function setParamsTwig(
         FormInterface $form,
         string|bool $formCode,
-        $paragraph,
-        $data,
+        mixed $paragraph,
+        mixed $data,
         bool $disable = false,
         bool $save = true,
     ): array

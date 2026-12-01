@@ -87,6 +87,10 @@ class IgdbApi
         return $this->makeRequest('games', $body);
     }
 
+    /**
+     * @param array<int, string> $fields
+     * @param array<int, string> $where
+     */
     public function setBody(
         string $search = '',
         array $fields = [],
@@ -131,7 +135,7 @@ class IgdbApi
                 $item->expiresAfter(86400);
                 // 24 hours cache
 
-                return $result ?? null;
+                return $result;
             },
             86400
         );

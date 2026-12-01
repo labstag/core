@@ -20,6 +20,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Translation\TranslatableMessage;
 
+/**
+ * @extends CrudControllerAbstract<object>
+ */
 class StoryCrudController extends CrudControllerAbstract
 {
     public function chaptersField(): AssociationField
@@ -146,7 +149,7 @@ class StoryCrudController extends CrudControllerAbstract
         $story      = $this->getRepository(Story::class)->find($entityId);
         $generator  = $this->adminUrlGenerator;
         if ($request->isMethod('POST')) {
-            $chapters   = $request->get('chapter');
+            $chapters   = (array) $request->request->get('chapter');
             foreach ($chapters as $id => $position) {
                 $chapter = $this->getRepository(Chapter::class)->find($id);
                 if (!$chapter instanceof Chapter) {

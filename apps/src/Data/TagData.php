@@ -12,6 +12,9 @@ use Symfony\Component\Translation\TranslatableMessage;
 
 class TagData extends DataAbstract implements DataInterface
 {
+    /**
+     * @return array<string, mixed>
+     */
     #[Override]
     public function generateSlug(object $entity): array
     {
@@ -118,7 +121,10 @@ class TagData extends DataAbstract implements DataInterface
         }
 
         $slugSecond = str_replace('tag-', '', $slugSecond);
-        $tag        = $this->entityManager->getRepository($typeclass)->findOneBy(
+        /** @var \Doctrine\ORM\EntityRepository<object> $repository */
+        /** @phpstan-ignore-next-line */
+        $repository = $this->entityManager->getRepository($typeclass);
+        $tag        = $repository->findOneBy(
             ['slug' => $slugSecond]
         );
         if (!$tag instanceof Tag) {
@@ -155,7 +161,11 @@ class TagData extends DataAbstract implements DataInterface
 
         $slugSecond = str_replace('tag-', '', $slugSecond);
 
-        return $this->entityManager->getRepository($typeclass)->findOneBy(
+        /** @var \Doctrine\ORM\EntityRepository<object> $repository */
+        /** @phpstan-ignore-next-line */
+        $repository = $this->entityManager->getRepository($typeclass);
+
+        return $repository->findOneBy(
             ['slug' => $slugSecond]
         );
     }

@@ -20,11 +20,18 @@ class LostPasswordForm extends FrontFormAbstract
         return LostPasswordType::class;
     }
 
-    public function getName(): string
+    public function getName(): TranslatableMessage
     {
         return new TranslatableMessage('Form lost password');
     }
 
+    /**
+     * @param FormInterface<mixed> $form
+     * @param mixed $paragraph
+     * @param mixed $data
+     *
+     * @return array<string, mixed>
+     */
     #[Override]
     public function setParamsTwig(
         FormInterface $form,

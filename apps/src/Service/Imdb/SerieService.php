@@ -2,6 +2,7 @@
 
 namespace Labstag\Service\Imdb;
 
+use Labstag\Entity\Season;
 use Labstag\Entity\Serie;
 use Labstag\Message\SeasonMessage;
 use Labstag\Repository\SerieRepository;
@@ -55,6 +56,11 @@ class SerieService
         return $country;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     *
+     * @return array<string, mixed>
+     */
     public function getSerieApi(array $data, int $page = 1): array
     {
         return $this->apiService->getSerieApi($data, $page);
@@ -109,10 +115,10 @@ class SerieService
             return false;
         }
 
+        $this->detailService->setCertification($serie, $details);
         $statuses = [
             $this->detailService->updateSerie($serie, $details),
             $this->detailService->updateOther($serie, $details),
-            $this->detailService->setCertification($serie, $details),
             $this->detailService->setCitation($serie, $details),
             $this->detailService->setDescription($serie, $details),
             $this->detailService->setReleaseDate($serie, $details),
@@ -129,6 +135,9 @@ class SerieService
         return in_array(true, $statuses, true);
     }
 
+    /**
+     * @param array<string, mixed> $details
+     */
     private function updateCredits(Serie $serie, array $details): bool
     {
         $casting = $this->personService->getCasting($details);
@@ -146,7 +155,17 @@ class SerieService
         $seasonData = (isset($details['tmdb']['seasons']) && is_array($details['tmdb']['seasons'])) ? $details['tmdb']['seasons'] : [];
         $seasons    = $this->seasonService->getSeasons($seasonData, $serie);
         foreach ($seasons as $season) {
-            $this->messageDispatcherService->dispatch(new SeasonMessage($season->getId()));
+            if (!$season instanceof Season) {
+                continue;
+            }
+
+            if (is_null($season->getId())) {
+                $this->seasonService->save($season);
+            }
+
+            if (!is_null($season->getId())) {
+                $this->messageDispatcherService->dispatch(new SeasonMessage($season->getId()));
+            }
         }
 
         return true;

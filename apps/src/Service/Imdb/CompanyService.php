@@ -22,6 +22,9 @@ class CompanyService
     {
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     public function getCompany(array $data): Company
     {
         $company = $this->companyRepository->findOneBy(
@@ -58,6 +61,9 @@ class CompanyService
         return in_array(true, $statuses, true);
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     private function updateCompany(Company $company, array $data): bool
     {
         $company->setTitle($data['tmdb']['name']);
@@ -66,6 +72,9 @@ class CompanyService
         return true;
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     private function updateImageCompany(Company $company, array $data): bool
     {
         $poster = $this->theMovieDbApi->images()->getLogoUrl($data['tmdb']['logo_path'] ?? '');

@@ -12,6 +12,9 @@ use Twig\Extension\RuntimeExtensionInterface;
 class CastingExtensionRuntime implements RuntimeExtensionInterface
 {
 
+    /**
+     * @var array<mixed>
+     */
     protected array $persons = [];
 
     public function __construct(
@@ -21,11 +24,18 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
         // Inject dependencies if needed
     }
 
+    /** @param mixed $data */
+    /**
+     * @return array<mixed>
+     */
     public function acting($data): array
     {
         return $this->getByType('Acting', $data);
     }
 
+    /**
+     * @param mixed $data
+     */
     public function cast($data): mixed
     {
         if (method_exists($data, 'getCasting')) {
@@ -38,6 +48,9 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
         return [];
     }
 
+    /**
+     * @param mixed $data
+     */
     public function crew($data): mixed
     {
         if (method_exists($data, 'getCasting')) {
@@ -50,6 +63,10 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
         return [];
     }
 
+    /** @param mixed $data */
+    /**
+     * @return array<mixed>
+     */
     public function episodes($data): array
     {
         $repository  = $this->entityManager->getRepository(Episode::class);
@@ -60,6 +77,10 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
         return $tab;
     }
 
+    /** @param mixed $data */
+    /**
+     * @return array<mixed>
+     */
     public function movies($data): array
     {
         $repository  = $this->entityManager->getRepository(Movie::class);
@@ -70,6 +91,10 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
         return $tab;
     }
 
+    /** @param mixed $data */
+    /**
+     * @return array<mixed>
+     */
     public function series($data): array
     {
         $repository  = $this->entityManager->getRepository(Serie::class);
@@ -80,6 +105,10 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
         return $tab;
     }
 
+    /** @param mixed $data */
+    /**
+     * @return array<mixed>
+     */
     private function getByType(string $type, $data): array
     {
         $casting = [];
@@ -107,6 +136,10 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
         return $person;
     }
 
+    /** @param array<mixed> $entities */
+    /**
+     * @return array<mixed>
+     */
     private function getPersonByEntity(array $entities, string $type, string $personId): array
     {
         $tab = [];
@@ -130,6 +163,10 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
         return $tab;
     }
 
+    /** @param array<mixed> $tab */
+    /**
+     * @return array<mixed>
+     */
     private function getPersons(array $tab): array
     {
         $persons = [];

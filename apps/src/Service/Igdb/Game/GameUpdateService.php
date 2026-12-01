@@ -23,6 +23,9 @@ class GameUpdateService
     {
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     public function getFranchise(array $data): Franchise
     {
         $entityRepository = $this->entityManager->getRepository(Franchise::class);
@@ -44,6 +47,9 @@ class GameUpdateService
         return $franchise;
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     public function updateArtworks(Game $game, array $data): bool
     {
         if (!isset($data['artworks']) || !is_array($data['artworks'])) {
@@ -66,6 +72,9 @@ class GameUpdateService
         return true;
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     public function updateFranchises(Game $game, array $data): bool
     {
         if (!isset($data['franchises']) || !is_array($data['franchises'])) {
@@ -78,16 +87,15 @@ class GameUpdateService
 
         foreach ($data['franchises'] as $franchiseData) {
             $franchise = $this->getFranchise($franchiseData);
-            if (is_null($franchise)) {
-                continue;
-            }
-
             $game->addFranchise($franchise);
         }
 
         return true;
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     public function updateGame(Game $game, array $data): bool
     {
         $summary = $data['summary'] ?? '';
@@ -107,6 +115,9 @@ class GameUpdateService
         return true;
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     public function updateGenres(Game $game, array $data): bool
     {
         if (!isset($data['genres']) || !is_array($data['genres'])) {
@@ -119,6 +130,7 @@ class GameUpdateService
 
         foreach ($data['genres'] as $result) {
             $category = $this->categoryService->getType($result['name'], GameCategory::class);
+            assert($category instanceof GameCategory);
 
             $game->addCategory($category);
         }
@@ -126,6 +138,9 @@ class GameUpdateService
         return true;
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     public function updateImage(Game $game, array $data): bool
     {
         if (!isset($data['cover']['image_id']) || empty($data['cover']['image_id'])) {
@@ -138,6 +153,9 @@ class GameUpdateService
         return true;
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     public function updateScreenshots(Game $game, array $data): bool
     {
         if (!isset($data['screenshots']) || !is_array($data['screenshots'])) {
@@ -160,6 +178,9 @@ class GameUpdateService
         return true;
     }
 
+    /**
+     * @param array<mixed> $data
+     */
     public function updateVideos(Game $game, array $data): bool
     {
         if (!isset($data['videos']) || !is_array($data['videos'])) {

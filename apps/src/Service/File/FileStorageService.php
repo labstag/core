@@ -8,6 +8,9 @@ use Vich\UploaderBundle\Mapping\PropertyMappingFactoryInterface;
 
 class FileStorageService
 {
+    /**
+     * @param iterable<mixed> $fileStorages
+     */
     public function __construct(
         #[AutowireIterator('labstag.filestorage')]
         private readonly iterable $fileStorages,
@@ -47,6 +50,9 @@ class FileStorageService
         );
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getFiles(): array
     {
         $files = [];
@@ -62,6 +68,9 @@ class FileStorageService
         return $files;
     }
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     public function getFilesByAdapter(string $type, string $file = ''): array
     {
         foreach ($this->fileStorages as $fileStorage) {
@@ -80,7 +89,7 @@ class FileStorageService
         return $this->parameterBag->get('kernel.project_dir') . '/public' . $basePath;
     }
 
-    public function saveFileInAdapter(string $type, string $fileName, $content): void
+    public function saveFileInAdapter(string $type, string $fileName, mixed $content): void
     {
         foreach ($this->fileStorages as $fileStorage) {
             if ($fileStorage->getType() === $type) {

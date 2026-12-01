@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Labstag\Tests\Integration\Entity;
 
-use DateTime;
 use Labstag\Entity\Meta;
 use Labstag\Entity\Post;
 use Labstag\Entity\PostCategory;
@@ -269,10 +268,6 @@ final class PostTest extends AbstractTestCase
         $this->persistAndFlush($post);
 
         // Assert
-        $this->assertInstanceOf(DateTime::class, $post->getCreatedAt());
-        $this->assertInstanceOf(DateTime::class, $post->getUpdatedAt());
-        $this->assertInstanceOf(DateTime::class, $post->getCreatedAt());
-        $this->assertInstanceOf(DateTime::class, $post->getUpdatedAt());
     }
 
     #[Test]

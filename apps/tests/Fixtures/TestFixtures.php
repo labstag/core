@@ -7,7 +7,6 @@ namespace Labstag\Tests\Fixtures;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Faker\Factory;
-use Labstag\Entity\Category;
 use Labstag\Entity\Meta;
 use Labstag\Entity\Post;
 use Labstag\Entity\PostCategory;
@@ -119,7 +118,7 @@ final class TestFixtures extends Fixture
         return $user;
     }
 
-    private function createDraftPost(User $user, Category $category, array $tags): Post
+    private function createDraftPost(User $user, PostCategory $category, array $tags): Post
     {
         $post = new Post();
         $post->setTitle('Les Nouveautés PHP 8.4');
@@ -153,7 +152,7 @@ final class TestFixtures extends Fixture
         return $postTag;
     }
 
-    private function createPublishedPost(User $user, Category $category, array $tags): Post
+    private function createPublishedPost(User $user, PostCategory $category, array $tags): Post
     {
         $post = new Post();
         $post->setTitle('Guide Complet Symfony 7.3');

@@ -43,14 +43,26 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 final class CrudFieldFactory
 {
 
+    /**
+     * @var AdminContext<object>|null
+     */
     private ?AdminContext $adminContext = null;
 
+    /**
+     * @var array<mixed>
+     */
     private array $tabfields = [];
 
     public function __construct(
         #[AutowireIterator('labstag.datas')]
+        /**
+         * @var iterable<mixed>
+         */
         private iterable $datas,
         #[AutowireIterator('labstag.shortcodes')]
+        /**
+         * @var iterable<mixed>
+         */
         private iterable $shortcodes,
         private FileService $fileService,
         private Security $security,
@@ -61,6 +73,9 @@ final class CrudFieldFactory
     {
     }
 
+    /**
+     * @return iterable<mixed>
+     */
     public function addFieldIDShortcode(): iterable
     {
         $fqcn = $this->getFqcn();
@@ -80,6 +95,9 @@ final class CrudFieldFactory
         }
     }
 
+    /**
+     * @param iterable<mixed> $fields
+     */
     public function addFieldsToTab(string $tabName, $fields): void
     {
         if (!isset($this->tabfields[$tabName])) {
@@ -108,6 +126,7 @@ final class CrudFieldFactory
     public function addFilterCategoriesFor(Filters $filters, string $entityFqcn): void
     {
         $entityManager       = $this->managerRegistry->getManagerForClass($entityFqcn);
+        /** @var \Doctrine\ORM\Mapping\ClassMetadata<object>|null $metadata */
         $metadata            = $entityManager instanceof ObjectManager ? $entityManager->getClassMetadata(
             $entityFqcn
         ) : null;
@@ -124,6 +143,7 @@ final class CrudFieldFactory
     public function addFilterCreatedAtFor(Filters $filters, string $entityFqcn): void
     {
         $entityManager = $this->managerRegistry->getManagerForClass($entityFqcn);
+        /** @var \Doctrine\ORM\Mapping\ClassMetadata<object>|null $metadata */
         $metadata      = $entityManager instanceof ObjectManager ? $entityManager->getClassMetadata($entityFqcn) : null;
         if (!$metadata instanceof ClassMetadata || !in_array('createdAt', $metadata->getFieldNames(), true)) {
             return;
@@ -143,6 +163,7 @@ final class CrudFieldFactory
     public function addFilterRefUserFor(Filters $filters, string $entityFqcn): void
     {
         $entityManager       = $this->managerRegistry->getManagerForClass($entityFqcn);
+        /** @var \Doctrine\ORM\Mapping\ClassMetadata<object>|null $metadata */
         $metadata            = $entityManager instanceof ObjectManager ? $entityManager->getClassMetadata(
             $entityFqcn
         ) : null;
@@ -159,6 +180,7 @@ final class CrudFieldFactory
     public function addFilterStateFor(Filters $filters, string $entityFqcn): void
     {
         $entityManager = $this->managerRegistry->getManagerForClass($entityFqcn);
+        /** @var \Doctrine\ORM\Mapping\ClassMetadata<object>|null $metadata */
         $metadata      = $entityManager instanceof ObjectManager ? $entityManager->getClassMetadata($entityFqcn) : null;
         if (!$metadata instanceof ClassMetadata || !in_array('state', $metadata->getFieldNames(), true)) {
             return;
@@ -173,6 +195,7 @@ final class CrudFieldFactory
     public function addFilterTagsFor(Filters $filters, string $entityFqcn): void
     {
         $entityManager       = $this->managerRegistry->getManagerForClass($entityFqcn);
+        /** @var \Doctrine\ORM\Mapping\ClassMetadata<object>|null $metadata */
         $metadata            = $entityManager instanceof ObjectManager ? $entityManager->getClassMetadata(
             $entityFqcn
         ) : null;
@@ -184,6 +207,9 @@ final class CrudFieldFactory
         $filters->add($entityFilter);
     }
 
+    /**
+     * @param mixed $tabName
+     */
     public function addTab($tabName, FormField $formField): void
     {
         if (isset($this->tabfields[$tabName])) {
@@ -233,6 +259,7 @@ final class CrudFieldFactory
 
         // For edit/new pages, check the real Doctrine association
         $entityManager       = $this->managerRegistry->getManagerForClass($entityFqcn);
+        /** @var \Doctrine\ORM\Mapping\ClassMetadata<object>|null $metadata */
         $metadata            = $entityManager instanceof ObjectManager ? $entityManager->getClassMetadata(
             $entityFqcn
         ) : null;
@@ -271,6 +298,7 @@ final class CrudFieldFactory
 
         // For edit/new pages, check the real Doctrine association
         $entityManager       = $this->managerRegistry->getManagerForClass($entityFqcn);
+        /** @var \Doctrine\ORM\Mapping\ClassMetadata<object>|null $metadata */
         $metadata            = $entityManager instanceof ObjectManager ? $entityManager->getClassMetadata(
             $entityFqcn
         ) : null;
@@ -288,6 +316,10 @@ final class CrudFieldFactory
         return $associationField;
     }
 
+    /** @param array<mixed> $tabfields */
+    /**
+     * @return array<mixed>
+     */
     public function correctionFieldsTab(array $tabfields, string $pageName): array
     {
         $corrected = [];
@@ -324,6 +356,9 @@ final class CrudFieldFactory
         return TextField::new($type, $label ?? new TranslatableMessage('File'));
     }
 
+    /**
+     * @return iterable<mixed>
+     */
     public function getConfigureFields(string $pageName): iterable
     {
         $this->setTabParagraphs($pageName);
@@ -378,7 +413,6 @@ final class CrudFieldFactory
 
     /**
      * Date tab helper (tab + createdAt + updatedAt).
-     * @return array<int, mixed>
      */
     public function setTabDate(string $pageName): void
     {
@@ -401,6 +435,9 @@ final class CrudFieldFactory
         $this->addTab('other', FormField::addTab(new TranslatableMessage('Other')));
     }
 
+    /**
+     * @param AdminContext<object> $adminContext
+     */
     public function setTabPrincipal(AdminContext $adminContext): void
     {
         $this->adminContext = $adminContext;
@@ -410,6 +447,10 @@ final class CrudFieldFactory
         $this->addFieldsToTab('principal', [$this->idField()]);
     }
 
+    /** @param array<mixed> $shortcodes */
+    /**
+     * @return iterable<mixed>
+     */
     public function shortcodeField(array $shortcodes): iterable
     {
         foreach ($this->shortcodes as $shortcode) {
@@ -427,7 +468,7 @@ final class CrudFieldFactory
         return [];
     }
 
-    public function slugField($readOnly = false, ?string $target = 'title'): SlugField
+    public function slugField(bool $readOnly = false, ?string $target = 'title'): SlugField
     {
         $slugField = SlugField::new('slug', new TranslatableMessage('Slug'));
         $slugField->hideOnIndex();
@@ -456,7 +497,7 @@ final class CrudFieldFactory
 
     /**
      * Helper group for TAC boolean configuration fields (Configuration entity).
-     * @param array<string,string> $names label translation raw strings
+     * @param array<string, string|TranslatableMessage> $names label translation raw strings
      * @return array<int, BooleanField>
      */
     public function tacBooleanSet(array $names): array
@@ -496,6 +537,7 @@ final class CrudFieldFactory
 
         // For edit/new pages, check the real Doctrine association
         $entityManager       = $this->managerRegistry->getManagerForClass($entityFqcn);
+        /** @var \Doctrine\ORM\Mapping\ClassMetadata<object>|null $metadata */
         $metadata            = $entityManager instanceof ObjectManager ? $entityManager->getClassMetadata(
             $entityFqcn
         ) : null;
@@ -547,12 +589,9 @@ final class CrudFieldFactory
         return $collectionField;
     }
 
-    private function getFqcn(): ?string
+    private function getFqcn(): string
     {
         $entityDto = $this->adminContext->getEntity();
-        if (is_null($entityDto)) {
-            return null;
-        }
 
         return $entityDto->getFqcn();
     }
@@ -560,13 +599,13 @@ final class CrudFieldFactory
     private function getInstance(): ?object
     {
         $entityDto = $this->adminContext->getEntity();
-        if (is_null($entityDto)) {
-            return null;
-        }
 
         return $entityDto->getInstance();
     }
 
+    /**
+     * @param mixed $field
+     */
     private function isFieldVisibleOnPage($field, string $pageName): bool
     {
         $dto = $field->getAsDto();
@@ -590,9 +629,6 @@ final class CrudFieldFactory
         return in_array('ROLE_SUPER_ADMIN', $user->getRoles(), true);
     }
 
-    /**
-     * @return array<int, FormField|ParagraphsField>
-     */
     private function setTabParagraphs(string $pageName): void
     {
         $instance = $this->getInstance();
@@ -614,9 +650,6 @@ final class CrudFieldFactory
         $this->addFieldsToTab($key, [$paragraphsField]);
     }
 
-    /**
-     * @return array<int, FormField|TextField>
-     */
     private function setTabSEO(): void
     {
         $instance = $this->getInstance();
@@ -641,9 +674,6 @@ final class CrudFieldFactory
         $this->addFieldsToTab('seo', [$textField, $keywords, $description]);
     }
 
-    /**
-     * @return array<int, FormField|AssociationField>
-     */
     private function setTabUser(): void
     {
         if (!$this->isSuperAdmin()) {

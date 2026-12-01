@@ -27,6 +27,9 @@ class EpisodeService
         $this->episodeRepository->delete($episode);
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function getEpisode(Season $season, array $data): Episode
     {
         $filters = $this->entityManager->getFilters();
@@ -78,6 +81,11 @@ class EpisodeService
         return $selectEpisode;
     }
 
+    /**
+     * @param array<int, array<string, mixed>> $episodeData
+     *
+     * @return array<int, Episode>
+     */
     public function getEpisodes(array $episodeData, Season $season): array
     {
         $old = $this->episodeRepository->findBy(
@@ -126,6 +134,9 @@ class EpisodeService
         return in_array(true, $statuses, true);
     }
 
+    /**
+     * @param array<string, mixed> $details
+     */
     private function updateCredits(Episode $episode, array $details): bool
     {
         $casting = $this->personService->getCasting($details);
@@ -135,6 +146,9 @@ class EpisodeService
         return true;
     }
 
+    /**
+     * @param array<string, mixed> $details
+     */
     private function updateEpisode(Episode $episode, array $details): bool
     {
         $episode->setOverview($details['tmdb']['overview']);

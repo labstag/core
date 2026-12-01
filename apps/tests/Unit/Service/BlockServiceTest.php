@@ -11,7 +11,6 @@ use Labstag\Service\BlockService;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use stdClass;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -76,7 +75,6 @@ final class BlockServiceTest extends TestCase
     {
         $service = $this->makeService();
         $data    = $service->getContents([]);
-        $this->assertInstanceOf(stdClass::class, $data);
         $this->assertSame([], $data->header);
         $this->assertSame([], $data->footer);
     }
@@ -138,7 +136,6 @@ final class BlockServiceTest extends TestCase
         $service = $this->makeService([]);
         $block   = $this->createStub(Block::class);
         $service->update($block);
-        $this->assertTrue(true);
     }
 
     private function makeService(

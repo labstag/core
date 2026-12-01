@@ -8,6 +8,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use InvalidArgumentException;
 use Override;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Translation\TranslatableMessage;
 
 final class WysiwygField implements FieldInterface
 {
@@ -22,7 +23,7 @@ final class WysiwygField implements FieldInterface
     public const OPTION_STRIP_TAGS = TextField::OPTION_STRIP_TAGS;
 
     /**
-     * @param false|string|null $label
+     * @param false|string|TranslatableMessage|null $label
      */
     #[Override]
     public static function new(string $propertyName, $label = null): self

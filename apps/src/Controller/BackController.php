@@ -95,7 +95,7 @@ class BackController extends AbstractController
         match ($routeName) {
             'admin_restore' => $this->adminRestore($entity, $uuid),
             'admin_empty'   => $this->adminEmpty($entity),
-            default         => throw new Exception(new TranslatableMessage('Route not found')),
+            default         => throw new Exception('Route not found'),
         };
 
         return $this->redirect($referer);
@@ -127,8 +127,9 @@ class BackController extends AbstractController
 
             $permissions = $group->getPermissions();
             match ($permissions->contains($permission)) {
-                true  => $group->removePermission($permission),
-                false => $group->addPermission($permission),
+                true    => $group->removePermission($permission),
+                false   => $group->addPermission($permission),
+                default => null,
             };
 
             $this->getRepository(Group::class)->save($group);
@@ -207,11 +208,11 @@ class BackController extends AbstractController
         $repositoryAbstract              = $this->getRepository($entity);
         $data                            = $repositoryAbstract->find($uuid);
         if (is_null($data)) {
-            throw new Exception(new TranslatableMessage('Data not found'));
+            throw new Exception('Data not found');
         }
 
         if (!method_exists($data, 'isDeleted')) {
-            throw new Exception(new TranslatableMessage('Method not found'));
+            throw new Exception('Method not found');
         }
 
         if ($data->isDeleted()) {
@@ -231,11 +232,7 @@ class BackController extends AbstractController
      */
     protected function getRepository(string $entity): object
     {
-        $entityRepository = $this->entityManager->getRepository($entity);
-        if (is_null($entityRepository)) {
-            throw new Exception('Repository not found');
-        }
-
-        return $entityRepository;
+        /** @phpstan-ignore-next-line argument.templateType */
+        return $this->entityManager->getRepository($entity);
     }
 }

@@ -11,6 +11,9 @@ class TrainingCoursesParagraph extends Paragraph
     #[ORM\Column(length: 255, nullable: true)]
     protected ?string $title = null;
 
+    /**
+     * @var array<mixed>|null
+     */
     #[ORM\Column(nullable: true)]
     private ?array $trainings = null;
 
@@ -19,6 +22,9 @@ class TrainingCoursesParagraph extends Paragraph
         return $this->title;
     }
 
+    /**
+     * @return array<mixed>|null
+     */
     public function getTrainings(): ?array
     {
         return $this->trainings;
@@ -31,6 +37,9 @@ class TrainingCoursesParagraph extends Paragraph
         return $this;
     }
 
+    /**
+     * @param array<mixed>|null $trainings
+     */
     public function setTrainings(?array $trainings): static
     {
         $this->trainings = $trainings;

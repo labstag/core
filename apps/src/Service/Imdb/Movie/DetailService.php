@@ -16,6 +16,9 @@ class DetailService
     {
     }
 
+    /**
+     * @param array<string, mixed> $details
+     */
     public function setCertification(Movie $movie, array $details): void
     {
         if (!isset($details['release_dates']['results']) || 0 === count($details['release_dates']['results'])) {
@@ -39,6 +42,9 @@ class DetailService
         }
     }
 
+    /**
+     * @param array<string, mixed> $details
+     */
     public function updateMovie(Movie $movie, array $details): bool // phpcs:ignore Generic.Metrics.CyclomaticComplexity
     {
         if (!isset($details['tmdb'])) {
@@ -80,6 +86,9 @@ class DetailService
         return true;
     }
 
+    /**
+     * @param array<string, mixed> $details
+     */
     public function updateOther(Movie $movie, array $details): bool
     {
         if (!isset($details['other']) || is_null($details['other'])) {
@@ -105,6 +114,9 @@ class DetailService
         return true;
     }
 
+    /**
+     * @param array<string, mixed> $details
+     */
     public function updateTrailer(Movie $movie, array $details): bool
     {
         $find  = false;
