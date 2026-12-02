@@ -1,0 +1,5 @@
+{% types {
+    field: '\\EasyCorp\\Bundle\\EasyAdminBundle\\Dto\\FieldDto',
+    entity: '\\EasyCorp\\Bundle\\EasyAdminBundle\\Dto\\EntityDto',
+} %}
+<time datetime="{{ field.value|date('c') }}" title="{{ field.value ? field.value|format_datetime('full', 'long') : '' }}">{{ field.formattedValue }}</time>

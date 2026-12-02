@@ -29,14 +29,14 @@
 				<td class="batch-actions-selector">
 					<i class="fas fa-arrows-alt"></i>
 				</td>
-				<td data-label="Type" class=" text-left field-text" dir="ltr">
+				<td data-label="{{ 'Type'|trans }}" class=" text-left field-text" dir="ltr">
 					<span title="{{ paragraph_name(row)|e('html_attr') }}">{{ paragraph_name(row) }}</span>
 				</td>
-				<td data-label="Date de création" class=" text-left field-datetime" dir="ltr">
-					<time datetime="{{ row.createdAt|date('c') }}" title="{{ row.createdAt|date('r') }}">{{ row.createdAt|format_datetime('medium', 'medium') }}</time>
+				<td data-label="{{ 'Creation Date'|trans }}" class=" text-left field-datetime" dir="ltr">
+					<time datetime="{{ row.createdAt|date('c') }}" title="{{ row.createdAt|format_datetime('full', 'long') }}">{{ row.createdAt|format_datetime('medium', 'medium') }}</time>
 				</td>
-				<td data-label="Dernière modification" class=" text-left field-datetime" dir="ltr">
-					<time datetime="{{ row.updatedAt|date('c') }}" title="{{ row.updatedAt|date('r') }}">{{ row.updatedAt|format_datetime('medium', 'medium') }}</time>
+				<td data-label="{{ 'Last Modified'|trans }}" class=" text-left field-datetime" dir="ltr">
+					<time datetime="{{ row.updatedAt|date('c') }}" title="{{ row.updatedAt|format_datetime('full', 'long') }}">{{ row.updatedAt|format_datetime('medium', 'medium') }}</time>
 				</td>
 				<td class="text-center field-id" dir="ltr">
 					<a class="paragraph-edit" href="{{ path('admin_paragraph_modal', {'id': row.id}) }}" data-target="#paragraph-iframe" data-action="show-modal" id="paragrapEdit{{ row.id }}">

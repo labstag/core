@@ -159,6 +159,7 @@ abstract class CrudControllerAbstract extends AbstractCrudController
         $crud->addFormTheme('admin/form.html.twig');
         $crud->renderContentMaximized();
         $crud->renderSidebarMinimized();
+        $crud->setDefaultRowAction([Action::DETAIL, Action::EDIT]);
 
         $request = $this->requestStack->getCurrentRequest();
         $limit   = $request->query->get('limit', 20);
