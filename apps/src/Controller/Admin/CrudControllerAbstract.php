@@ -166,6 +166,19 @@ abstract class CrudControllerAbstract extends AbstractCrudController
 
         $crud->setPaginatorPageSize($limit);
 
+        $title = static function (object $entity): string {
+            if (method_exists($entity, 'getTitle')) {
+                $value = $entity->getTitle();
+                if (is_string($value) && '' !== $value) {
+                    return $value;
+                }
+            }
+
+            return method_exists($entity, '__toString') ? (string) $entity : '';
+        };
+        $crud->setPageTitle(Crud::PAGE_DETAIL, $title);
+        $crud->setPageTitle(Crud::PAGE_EDIT, $title);
+
         return $crud;
     }
 

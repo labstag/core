@@ -844,6 +844,8 @@ tasks:
         sh: 'echo "${VERSION:-$(jq -r .version package.json)}"'
     cmds:
     - rm -rf apps/vendor
+    - rm -rf apps/*.phar
+    - npm run encore:build
     - task: composer:install:prod
     - docker build -f Dockerfile -t koromerzhin/labstag:{{.VERSION}} .
     - |
