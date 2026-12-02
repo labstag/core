@@ -34,7 +34,7 @@ final class SlugServiceTest extends TestCase
     #[Group('unit')]
     public function forEntityUsesMatchingData(): void
     {
-        $data = $this->createMock(DataInterface::class);
+        $data = $this->createStub(DataInterface::class);
         $data->method('supportsData')->willReturn(true);
         $data->method('generateSlug')->willReturn(
             ['slug' => 'foo']

@@ -13,15 +13,14 @@ use Labstag\Service\ConfigurationService;
 use Labstag\Service\NotificationService;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 final class NotificationServiceTest extends TestCase
 {
 
-    private ConfigurationService&MockObject $config;
+    private ConfigurationService $config;
 
-    private EntityManagerInterface&MockObject $em;
+    private EntityManagerInterface $em;
 
     private NotificationService $service;
 
@@ -29,18 +28,18 @@ final class NotificationServiceTest extends TestCase
     #[Group('unit')]
     public function setNotificationSaves(): void
     {
-        $configuration = $this->createMock(Configuration::class);
+        $configuration = $this->createStub(Configuration::class);
         $user          = $this->createStub(User::class);
         $configuration->method('getDefaultUser')->willReturn($user);
         $this->config->method('getConfiguration')->willReturn($configuration);
 
-        $userRepo = $this->createMock(EntityRepository::class);
+        $userRepo = $this->createStub(EntityRepository::class);
         $userRepo->method('find')->willReturn(null);
         $notifRepo = $this->createMock(NotificationRepository::class);
         $notifRepo->expects($this->once())->method('save');
 
         $this->em->method('getRepository')->willReturnCallback(
-            function (string $class) use ($notifRepo, $userRepo): MockObject {
+            function (string $class) use ($notifRepo, $userRepo): object {
                 if (User::class === $class) {
                     return $userRepo;
                 }
@@ -54,8 +53,8 @@ final class NotificationServiceTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->em      = $this->createMock(EntityManagerInterface::class);
-        $this->config  = $this->createMock(ConfigurationService::class);
+        $this->em      = $this->createStub(EntityManagerInterface::class);
+        $this->config  = $this->createStub(ConfigurationService::class);
         $this->service = new NotificationService($this->em, $this->config);
     }
 }

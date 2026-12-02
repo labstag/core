@@ -11,15 +11,14 @@ use Labstag\Repository\CategoryRepository;
 use Labstag\Service\CategoryService;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 final class CategoryServiceTest extends TestCase
 {
 
-    private EntityManagerInterface&MockObject $em;
+    private EntityManagerInterface $em;
 
-    private CategoryRepository&MockObject $repository;
+    private CategoryRepository $repository;
 
     private CategoryService $service;
 
@@ -35,9 +34,9 @@ final class CategoryServiceTest extends TestCase
     #[Group('unit')]
     public function getTypeReturnsExisting(): void
     {
-        $cat = $this->createMock(Category::class);
+        $cat = $this->createStub(Category::class);
         $cat->method('getTitle')->willReturn('Foo');
-        $repo = $this->createMock(EntityRepository::class);
+        $repo = $this->createStub(EntityRepository::class);
         $repo->method('findAll')->willReturn([$cat]);
         $this->em->method('getRepository')->willReturn($repo);
         $this->assertSame($cat, $this->service->getType('Foo', Category::class));
@@ -45,8 +44,8 @@ final class CategoryServiceTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->repository = $this->createMock(CategoryRepository::class);
-        $this->em         = $this->createMock(EntityManagerInterface::class);
+        $this->repository = $this->createStub(CategoryRepository::class);
+        $this->em         = $this->createStub(EntityManagerInterface::class);
         $this->service    = new CategoryService($this->em, $this->repository);
     }
 }

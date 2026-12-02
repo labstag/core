@@ -30,10 +30,10 @@ final class FrontServiceTest extends TestCase
     public function getPageErrorReturnsPageWhenFound(): void
     {
         $page = new Page();
-        $repo = $this->createMock(EntityRepository::class);
+        $repo = $this->createStub(EntityRepository::class);
         $repo->method('findOneBy')->willReturn($page);
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('getRepository')->willReturn($repo);
 
         $service = new FrontService(

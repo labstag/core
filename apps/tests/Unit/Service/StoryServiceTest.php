@@ -18,7 +18,7 @@ final class StoryServiceTest extends TestCase
     #[Group('unit')]
     public function generateFlashBagUsesTranslator(): void
     {
-        $translator = $this->createMock(TranslatorInterface::class);
+        $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturn('msg');
         $service = $this->makeService($translator);
         $this->assertSame('msg', $service->generateFlashBag());
@@ -37,7 +37,7 @@ final class StoryServiceTest extends TestCase
         return new StoryService(
             $this->createStub(CacheService::class),
             $this->createStub(FileService::class),
-            $translator ?? $this->createMock(TranslatorInterface::class),
+            $translator ?? $this->createStub(TranslatorInterface::class),
         );
     }
 }

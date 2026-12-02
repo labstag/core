@@ -67,7 +67,13 @@ class SagaService
     {
         $details  = $this->theMovieDbApi->getDetailsSaga($saga);
         if (!isset($details['tmdb']) || is_null($details['tmdb'])) {
+            foreach ($saga->getMovies() as $movie) {
+                $movie->setSaga(null);
+                $this->sagaRepository->save($movie);
+            }
+
             $this->sagaRepository->delete($saga);
+
             $this->logger->error('Saga not found TMDB id ' . $saga->getTmdb());
 
             return false;

@@ -26,7 +26,9 @@ final class CompanyMessageHandler
             return;
         }
 
-        $this->companyService->update($company);
+        if (!$this->companyService->update($company)) {
+            return;
+        }
 
         $this->companyRepository->save($company);
     }

@@ -38,11 +38,11 @@ final class SiteServiceTest extends TestCase
     #[Group('unit')]
     public function isEnableReturnsTrueWhenUserAuthenticated(): void
     {
-        $token = $this->createMock(TokenInterface::class);
+        $token = $this->createStub(TokenInterface::class);
         $user  = $this->createStub(UserInterface::class);
         $token->method('getUser')->willReturn($user);
 
-        $tokenStorage = $this->createMock(TokenStorageInterface::class);
+        $tokenStorage = $this->createStub(TokenStorageInterface::class);
         $tokenStorage->method('getToken')->willReturn($token);
 
         $service = $this->makeService(tokenStorage: $tokenStorage);
@@ -72,9 +72,9 @@ final class SiteServiceTest extends TestCase
     {
         return new SiteService(
             $datas,
-            $fileService ?? $this->createMock(FileService::class),
-            $config ?? $this->createMock(ConfigurationService::class),
-            $tokenStorage ?? $this->createMock(TokenStorageInterface::class),
+            $fileService ?? $this->createStub(FileService::class),
+            $config ?? $this->createStub(ConfigurationService::class),
+            $tokenStorage ?? $this->createStub(TokenStorageInterface::class),
         );
     }
 }

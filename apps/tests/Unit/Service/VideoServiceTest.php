@@ -7,14 +7,11 @@ namespace Labstag\Tests\Unit\Service;
 use Labstag\Service\VideoService;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
 final class VideoServiceTest extends TestCase
 {
-
-    private LoggerInterface&MockObject $logger;
 
     private VideoService $service;
 
@@ -38,8 +35,10 @@ final class VideoServiceTest extends TestCase
                 ],
             ],
         ];
-        $this->logger->expects($this->exactly(2))->method('warning');
-        $this->assertNull($this->service->getTrailer($details));
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger->expects($this->exactly(2))->method('warning');
+        $service = new VideoService($logger);
+        $this->assertNull($service->getTrailer($details));
     }
 
     #[Test]
@@ -60,7 +59,7 @@ final class VideoServiceTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->logger  = $this->createMock(LoggerInterface::class);
-        $this->service = new VideoService($this->logger);
+        $logger        = $this->createStub(LoggerInterface::class);
+        $this->service = new VideoService($logger);
     }
 }

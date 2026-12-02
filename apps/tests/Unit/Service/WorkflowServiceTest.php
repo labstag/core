@@ -19,7 +19,7 @@ final class WorkflowServiceTest extends TestCase
     #[Group('unit')]
     public function changeDoesNothingWhenNoWorkflow(): void
     {
-        $registry = $this->createMock(Registry::class);
+        $registry = $this->createStub(Registry::class);
         $registry->method('has')->willReturn(false);
         $em      = $this->createMock(EntityManagerInterface::class);
         $service = new WorkflowService(
@@ -35,7 +35,7 @@ final class WorkflowServiceTest extends TestCase
     #[Group('unit')]
     public function getPlacesReturnsEmptyWhenNoWorkflow(): void
     {
-        $registry = $this->createMock(Registry::class);
+        $registry = $this->createStub(Registry::class);
         $registry->method('has')->willReturn(false);
         $service = $this->makeService($registry);
         $this->assertSame([], $service->getPlaces(new stdClass()));
@@ -45,7 +45,7 @@ final class WorkflowServiceTest extends TestCase
     #[Group('unit')]
     public function getReturnsNullWhenRegistryHasNot(): void
     {
-        $registry = $this->createMock(Registry::class);
+        $registry = $this->createStub(Registry::class);
         $registry->method('has')->willReturn(false);
         $service = $this->makeService($registry);
         $this->assertNull($service->get(new stdClass()));
@@ -55,7 +55,7 @@ final class WorkflowServiceTest extends TestCase
     #[Group('unit')]
     public function hasReturnsFalseWhenRegistryHasNot(): void
     {
-        $registry = $this->createMock(Registry::class);
+        $registry = $this->createStub(Registry::class);
         $registry->method('has')->willReturn(false);
         $service = $this->makeService($registry);
         $this->assertFalse($service->has(new stdClass()));
@@ -64,7 +64,7 @@ final class WorkflowServiceTest extends TestCase
     private function makeService(?Registry $registry = null): WorkflowService
     {
         return new WorkflowService(
-            $registry ?? $this->createMock(Registry::class),
+            $registry ?? $this->createStub(Registry::class),
             new RequestStack(),
             $this->createStub(EntityManagerInterface::class),
         );

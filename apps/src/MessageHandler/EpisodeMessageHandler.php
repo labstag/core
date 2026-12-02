@@ -10,6 +10,7 @@ use Labstag\Repository\EpisodeRepository;
 use Labstag\Service\Imdb\EpisodeService;
 use Labstag\Service\MessageDispatcherService;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
+use Symfony\Component\Messenger\Stamp\DeduplicateStamp;
 
 #[AsMessageHandler]
 final class EpisodeMessageHandler
@@ -35,7 +36,11 @@ final class EpisodeMessageHandler
 
         $season = $episode->getRefseason();
         if ($season instanceof Season) {
-            $this->messageDispatcherService->dispatch(new SeasonBackdropMessage((string) $season->getId()));
+            $seasonId = (string) $season->getId();
+            $this->messageDispatcherService->dispatch(
+                new SeasonBackdropMessage($seasonId),
+                [new DeduplicateStamp('season-backdrop-' . $seasonId)]
+            );
         }
     }
 }

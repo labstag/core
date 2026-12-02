@@ -36,7 +36,7 @@ final class MetaServiceTest extends TestCase
     #[Group('unit')]
     public function getImageForMetatagsReturnsNullWhenAssetEmpty(): void
     {
-        $site = $this->createMock(SiteService::class);
+        $site = $this->createStub(SiteService::class);
         $site->method('asset')->willReturn('');
 
         $service = new MetaService(

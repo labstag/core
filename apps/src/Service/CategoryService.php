@@ -2,8 +2,8 @@
 
 namespace Labstag\Service;
 
-use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\EntityRepository;
 use Labstag\Entity\Category;
 use Labstag\Entity\MovieCategory;
 use Labstag\Repository\CategoryRepository;

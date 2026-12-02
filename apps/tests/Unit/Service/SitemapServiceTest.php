@@ -21,21 +21,21 @@ final class SitemapServiceTest extends TestCase
     #[Group('unit')]
     public function getDataReturnsArray(): void
     {
-        $config        = $this->createMock(ConfigurationService::class);
-        $configuration = $this->createMock(Configuration::class);
+        $config        = $this->createStub(ConfigurationService::class);
+        $configuration = $this->createStub(Configuration::class);
         $configuration->method('isSitemapPosts')->willReturn(false);
         $configuration->method('isSitemapStory')->willReturn(false);
         $config->method('getConfiguration')->willReturn($configuration);
 
-        $slug = $this->createMock(SlugService::class);
+        $slug = $this->createStub(SlugService::class);
         $slug->method('getPageByType')->willReturn(null);
 
         $urlGen = $this->createStub(UrlGeneratorInterface::class);
 
-        $repo = $this->createMock(PostRepository::class);
+        $repo = $this->createStub(PostRepository::class);
         $repo->method('getAllActivate')->willReturn([]);
 
-        $em = $this->createMock(EntityManagerInterface::class);
+        $em = $this->createStub(EntityManagerInterface::class);
         $em->method('getRepository')->willReturn($repo);
 
         $service = new SitemapService($config, $slug, $urlGen, $em);

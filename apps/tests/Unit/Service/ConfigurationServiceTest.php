@@ -9,13 +9,12 @@ use Labstag\Repository\ConfigurationRepository;
 use Labstag\Service\ConfigurationService;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 final class ConfigurationServiceTest extends TestCase
 {
 
-    private ConfigurationRepository&MockObject $repository;
+    private ConfigurationRepository $repository;
 
     private ConfigurationService $service;
 
@@ -40,7 +39,7 @@ final class ConfigurationServiceTest extends TestCase
     #[Group('unit')]
     public function getLocaleTmdbFallback(): void
     {
-        $config = $this->createMock(Configuration::class);
+        $config = $this->createStub(Configuration::class);
         $config->method('getLanguageTmdb')->willReturn(null);
         $this->repository->method('findAll')->willReturn([$config]);
         $this->assertSame('fr-FR', $this->service->getLocaleTmdb());
@@ -50,7 +49,7 @@ final class ConfigurationServiceTest extends TestCase
     #[Group('unit')]
     public function getTacConfigEmptyWhenNoServices(): void
     {
-        $config = $this->createMock(Configuration::class);
+        $config = $this->createStub(Configuration::class);
         $config->method('getTacServices')->willReturn('');
         $this->repository->method('findAll')->willReturn([$config]);
         $this->assertSame('', $this->service->getTacConfig());
@@ -60,14 +59,16 @@ final class ConfigurationServiceTest extends TestCase
     #[Group('unit')]
     public function saveDelegates(): void
     {
-        $config = $this->createStub(Configuration::class);
-        $this->repository->expects($this->once())->method('save')->with($config);
-        $this->service->save($config);
+        $config     = $this->createStub(Configuration::class);
+        $repository = $this->createMock(ConfigurationRepository::class);
+        $repository->expects($this->once())->method('save')->with($config);
+        $service = new ConfigurationService($repository);
+        $service->save($config);
     }
 
     protected function setUp(): void
     {
-        $this->repository = $this->createMock(ConfigurationRepository::class);
+        $this->repository = $this->createStub(ConfigurationRepository::class);
         $this->service    = new ConfigurationService($this->repository);
     }
 }

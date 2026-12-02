@@ -26,7 +26,10 @@ final class SagaMessageHandler
             return;
         }
 
-        $this->sagaService->update($saga);
+        if (!$this->sagaService->update($saga)) {
+            return;
+        }
+
         $this->sagaRepository->save($saga);
     }
 }

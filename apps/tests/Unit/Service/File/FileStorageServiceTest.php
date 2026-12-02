@@ -48,7 +48,7 @@ final class FileStorageServiceTest extends TestCase
     #[Group('unit')]
     public function getFullBasePathUsesParameterBag(): void
     {
-        $parameterBag = $this->createMock(ParameterBagInterface::class);
+        $parameterBag = $this->createStub(ParameterBagInterface::class);
         $parameterBag->method('get')->willReturn('/project');
         $pmf     = $this->createStub(PropertyMappingFactoryInterface::class);
         $service = new FileStorageService([], $parameterBag, $pmf);

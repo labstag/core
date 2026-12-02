@@ -47,7 +47,7 @@ final class BlockServiceTest extends TestCase
     #[Group('unit')]
     public function getBlockReturnsNullWhenNotFound(): void
     {
-        $repo = $this->createMock(BlockRepository::class);
+        $repo = $this->createStub(BlockRepository::class);
         $repo->method('find')->willReturn(null);
         $service = $this->makeService([], blockRepository: $repo);
         $this->assertNull($service->getBlock('1'));
@@ -122,7 +122,7 @@ final class BlockServiceTest extends TestCase
     #[Group('unit')]
     public function getUrlAdminReturnsNullWhenNotGranted(): void
     {
-        $security = $this->createMock(Security::class);
+        $security = $this->createStub(Security::class);
         $security->method('isGranted')->willReturn(false);
         $service = $this->makeService(security: $security);
         $block   = $this->createStub(Block::class);
@@ -133,6 +133,7 @@ final class BlockServiceTest extends TestCase
     #[Group('unit')]
     public function updateDoesNothingWhenNoBlocks(): void
     {
+        $this->expectNotToPerformAssertions();
         $service = $this->makeService([]);
         $block   = $this->createStub(Block::class);
         $service->update($block);
@@ -149,11 +150,11 @@ final class BlockServiceTest extends TestCase
     {
         return new BlockService(
             $blocks,
-            $adminUrlGenerator ?? $this->createMock(AdminUrlGeneratorInterface::class),
-            $security ?? $this->createMock(Security::class),
-            $auth ?? $this->createMock(AuthorizationCheckerInterface::class),
-            $blockRepository ?? $this->createMock(BlockRepository::class),
-            $translator ?? $this->createMock(TranslatorInterface::class),
+            $adminUrlGenerator ?? $this->createStub(AdminUrlGeneratorInterface::class),
+            $security ?? $this->createStub(Security::class),
+            $auth ?? $this->createStub(AuthorizationCheckerInterface::class),
+            $blockRepository ?? $this->createStub(BlockRepository::class),
+            $translator ?? $this->createStub(TranslatorInterface::class),
         );
     }
 }

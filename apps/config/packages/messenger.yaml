@@ -18,6 +18,10 @@ framework:
             # failed: 'doctrine://default?queue_name=failed'
             # sync: 'sync://'
 
+        buses:
+            messenger.bus.default:
+                default_middleware: true
+
         routing:
             # Route your messages to the transports
             # 'Labstag\Message\YourMessage': async

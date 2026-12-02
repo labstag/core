@@ -2,8 +2,8 @@
 
 namespace Labstag\Service\File;
 
-use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\EntityRepository;
 use ReflectionClass;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Vich\UploaderBundle\Mapping\Attribute\UploadableField;
