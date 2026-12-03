@@ -14,7 +14,7 @@ services:
       APP_SECRET: "CHANGEME"
       MAILER_DSN: "smtp://mailtest:1025"
       MESSENGER_TRANSPORT_DSN: "doctrine://default"
-      LOCK_DNS: semaphore
+      LOCK_DSN: "flock"
       DATABASE_URL: "mysqli://labstag:H8mvFuL8GldgEs6w@mariadb:3306/labstag_bdd?serverVersion=10.11.2-MariaDB"
       HOME: "/var/www"
     volumes:
@@ -32,14 +32,14 @@ services:
       APP_SECRET: "CHANGEME"
       MAILER_DSN: "smtp://mailtest:1025"
       MESSENGER_TRANSPORT_DSN: "doctrine://default"
-      LOCK_DNS: semaphore
+      LOCK_DSN: "flock"
       DATABASE_URL: "mysqli://labstag:H8mvFuL8GldgEs6w@mariadb:3306/labstag_bdd?serverVersion=10.11.2-MariaDB"
       HOME: "/var/www"
     volumes:
       - ${PWD}/apps/.env:/var/www/.env:ro
       - ${PWD}/apps/public:/var/www/public
       - ${PWD}/apps/private:/var/www/private
-      - ${PWD}/conf/php.ini-development://usr/local/etc/php/conf.d/php.ini
+      - ${PWD}/conf/php.ini-development:/usr/local/etc/php/conf.d/php.ini:ro
       - ${PWD}/conf/apache2/000-default.conf:/etc/apache2/sites-available/000-default.conf:ro
       - ${PWD}/conf/apache2/apache2.conf:/etc/apache2/apache2.conf:ro
     healthcheck:

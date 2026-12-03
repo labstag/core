@@ -14,7 +14,7 @@ services:
       APP_SECRET: "CHANGEME"
       MAILER_DSN: "smtp://mailtest:1025"
       MESSENGER_TRANSPORT_DSN: "doctrine://default"
-      LOCK_DNS: semaphore
+      LOCK_DSN: "flock"
       DATABASE_BDD: labstag_bdd
       DATABASE_USER: labstag
       DATABASE_PASSWORD: password
@@ -40,7 +40,7 @@ services:
       APP_SECRET: "CHANGEME"
       MAILER_DSN: "smtp://mailtest:1025"
       MESSENGER_TRANSPORT_DSN: "doctrine://default"
-      LOCK_DNS: semaphore
+      LOCK_DSN: "flock"
       DATABASE_BDD: labstag_bdd
       DATABASE_USER: labstag
       DATABASE_PASSWORD: password
@@ -48,7 +48,7 @@ services:
       HOME: "/var/www"
     volumes:
       - ${PWD}/apps:/var/www/:rw
-      - ${PWD}/conf/php.ini-development://usr/local/etc/php/conf.d/php.ini
+      - ${PWD}/conf/php.ini-development:/usr/local/etc/php/conf.d/php.ini:ro
       - ${PWD}/conf/apache2/000-default.conf:/etc/apache2/sites-available/000-default.conf:ro
       - ${PWD}/conf/apache2/apache2.conf:/etc/apache2/apache2.conf:ro
     networks:
