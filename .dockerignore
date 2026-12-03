@@ -7,7 +7,6 @@ apps/private/*.xml
 apps/public/uploads/*
 apps/*.phar
 apps/phpunit.xml.dist
-apps/vendor
 node_modules
 lampy
 taskfiles
