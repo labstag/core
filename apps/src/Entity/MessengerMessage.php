@@ -2,6 +2,7 @@
 
 namespace Labstag\Entity;
 
+use DateTimeZone;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -45,7 +46,7 @@ class MessengerMessage
 
     public function getAvailableAt(): DateTimeImmutable
     {
-        return $this->availableAt;
+        return $this->asUtc($this->availableAt);
     }
 
     public function getBody(): string
@@ -55,12 +56,12 @@ class MessengerMessage
 
     public function getCreatedAt(): DateTimeImmutable
     {
-        return $this->createdAt;
+        return $this->asUtc($this->createdAt);
     }
 
     public function getDeliveredAt(): ?DateTimeImmutable
     {
-        return $this->deliveredAt;
+        return $this->deliveredAt instanceof DateTimeImmutable ? $this->asUtc($this->deliveredAt) : null;
     }
 
     public function getHeaders(): string
@@ -89,5 +90,10 @@ class MessengerMessage
         }
 
         return 'pending';
+    }
+
+    private function asUtc(DateTimeImmutable $dateTime): DateTimeImmutable
+    {
+        return new DateTimeImmutable($dateTime->format('Y-m-d H:i:s.u'), new DateTimeZone('UTC'));
     }
 }
