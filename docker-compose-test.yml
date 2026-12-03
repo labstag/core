@@ -10,15 +10,28 @@ services:
     command: ["/usr/local/bin/start-messenger.sh"]
     user: "${UID:-1000}:${GID:-1000}"
     environment:
-      TZ: Europe/Paris
-      APP_SECRET: "CHANGEME"
-      MAILER_DSN: "smtp://mailtest:1025"
-      MESSENGER_TRANSPORT_DSN: "doctrine://default"
-      LOCK_DSN: "flock"
+      TZ: "${TZ}"
+      APP_ENV: prod
+      APP_SECRET: "${APP_SECRET}"
+      MAILER_DSN: "${MAILER_DSN}"
+      MESSENGER_TRANSPORT_DSN: "${MESSENGER_TRANSPORT_DSN}"
+      LOCK_DSN: "${LOCK_DSN}"
       DATABASE_URL: "mysqli://labstag:H8mvFuL8GldgEs6w@mariadb:3306/labstag_bdd?serverVersion=10.11.2-MariaDB"
       HOME: "/var/www"
+      CORS_ALLOW_ORIGIN: "${CORS_ALLOW_ORIGIN}"
+      TRUSTED_PROXIES: "${TRUSTED_PROXIES}"
+      OMDB_API_KEY: "${OMDB_API_KEY}"
+      RAWG_API_KEY: "${RAWG_API_KEY}"
+      TMDB_API_KEY: "${TMDB_API_KEY}"
+      DISCORD_DSN: "${DISCORD_DSN}"
+      BLUESKY_DSN: "${BLUESKY_DSN}"
+      MASTODON_DSN: "${MASTODON_DSN}"
+      IGDB_CLIENT: "${IGDB_CLIENT}"
+      IGDB_SECRET: "${IGDB_SECRET}"
+      TELEGRAM_DSN: "${TELEGRAM_DSN}"
+      TRANSLATION_API_URL: "${TRANSLATION_API_URL}"
+      TRANSLATION_API_KEY: "${TRANSLATION_API_KEY}"
     volumes:
-      - ${PWD}/apps/.env:/var/www/.env:ro
       - ${PWD}/apps/public:/var/www/public
       - ${PWD}/apps/private:/var/www/private
     networks:
@@ -28,15 +41,28 @@ services:
     image: koromerzhin/labstag:1.12.15
     user: "${UID:-1000}:${GID:-1000}"
     environment:
-      TZ: Europe/Paris
-      APP_SECRET: "CHANGEME"
-      MAILER_DSN: "smtp://mailtest:1025"
-      MESSENGER_TRANSPORT_DSN: "doctrine://default"
-      LOCK_DSN: "flock"
+      TZ: "${TZ}"
+      APP_ENV: prod
+      APP_SECRET: "${APP_SECRET}"
+      MAILER_DSN: "${MAILER_DSN}"
+      MESSENGER_TRANSPORT_DSN: "${MESSENGER_TRANSPORT_DSN}"
+      LOCK_DSN: "${LOCK_DSN}"
       DATABASE_URL: "mysqli://labstag:H8mvFuL8GldgEs6w@mariadb:3306/labstag_bdd?serverVersion=10.11.2-MariaDB"
       HOME: "/var/www"
+      CORS_ALLOW_ORIGIN: "${CORS_ALLOW_ORIGIN}"
+      TRUSTED_PROXIES: "${TRUSTED_PROXIES}"
+      OMDB_API_KEY: "${OMDB_API_KEY}"
+      RAWG_API_KEY: "${RAWG_API_KEY}"
+      TMDB_API_KEY: "${TMDB_API_KEY}"
+      DISCORD_DSN: "${DISCORD_DSN}"
+      BLUESKY_DSN: "${BLUESKY_DSN}"
+      MASTODON_DSN: "${MASTODON_DSN}"
+      IGDB_CLIENT: "${IGDB_CLIENT}"
+      IGDB_SECRET: "${IGDB_SECRET}"
+      TELEGRAM_DSN: "${TELEGRAM_DSN}"
+      TRANSLATION_API_URL: "${TRANSLATION_API_URL}"
+      TRANSLATION_API_KEY: "${TRANSLATION_API_KEY}"
     volumes:
-      - ${PWD}/apps/.env:/var/www/.env:ro
       - ${PWD}/apps/public:/var/www/public
       - ${PWD}/apps/private:/var/www/private
       - ${PWD}/conf/php.ini-development:/usr/local/etc/php/conf.d/php.ini:ro

@@ -10,16 +10,30 @@ services:
     command: ["/usr/local/bin/start-messenger.sh"]
     user: "${UID:-1000}:${GID:-1000}"
     environment:
-      TZ: Europe/Paris
-      APP_SECRET: "CHANGEME"
-      MAILER_DSN: "smtp://mailtest:1025"
-      MESSENGER_TRANSPORT_DSN: "doctrine://default"
-      LOCK_DSN: "flock"
+      TZ: "${TZ}"
+      APP_ENV: dev
+      APP_SECRET: "${APP_SECRET}"
+      MAILER_DSN: "${MAILER_DSN}"
+      MESSENGER_TRANSPORT_DSN: "${MESSENGER_TRANSPORT_DSN}"
+      LOCK_DSN: "${LOCK_DSN}"
       DATABASE_BDD: labstag_bdd
       DATABASE_USER: labstag
       DATABASE_PASSWORD: password
       DATABASE_URL: "mysqli://labstag:password@mariadb:3306/labstag_bdd?serverVersion=10.11.2-MariaDB"
       HOME: "/var/www"
+      CORS_ALLOW_ORIGIN: "${CORS_ALLOW_ORIGIN}"
+      TRUSTED_PROXIES: "${TRUSTED_PROXIES}"
+      OMDB_API_KEY: "${OMDB_API_KEY}"
+      RAWG_API_KEY: "${RAWG_API_KEY}"
+      TMDB_API_KEY: "${TMDB_API_KEY}"
+      DISCORD_DSN: "${DISCORD_DSN}"
+      BLUESKY_DSN: "${BLUESKY_DSN}"
+      MASTODON_DSN: "${MASTODON_DSN}"
+      IGDB_CLIENT: "${IGDB_CLIENT}"
+      IGDB_SECRET: "${IGDB_SECRET}"
+      TELEGRAM_DSN: "${TELEGRAM_DSN}"
+      TRANSLATION_API_URL: "${TRANSLATION_API_URL}"
+      TRANSLATION_API_KEY: "${TRANSLATION_API_KEY}"
     volumes:
       - ${PWD}/apps:/var/www/:rw
       - ${PWD}/docker/start-messenger.sh:/usr/local/bin/start-messenger.sh:ro
@@ -36,16 +50,30 @@ services:
     image: koromerzhin/php-apache:8.5.12-symfony
     user: "${UID:-1000}:${GID:-1000}"
     environment:
-      TZ: Europe/Paris
-      APP_SECRET: "CHANGEME"
-      MAILER_DSN: "smtp://mailtest:1025"
-      MESSENGER_TRANSPORT_DSN: "doctrine://default"
-      LOCK_DSN: "flock"
+      TZ: "${TZ}"
+      APP_ENV: dev
+      APP_SECRET: "${APP_SECRET}"
+      MAILER_DSN: "${MAILER_DSN}"
+      MESSENGER_TRANSPORT_DSN: "${MESSENGER_TRANSPORT_DSN}"
+      LOCK_DSN: "${LOCK_DSN}"
       DATABASE_BDD: labstag_bdd
       DATABASE_USER: labstag
       DATABASE_PASSWORD: password
       DATABASE_URL: "mysqli://labstag:password@mariadb:3306/labstag_bdd?serverVersion=10.11.2-MariaDB"
       HOME: "/var/www"
+      CORS_ALLOW_ORIGIN: "${CORS_ALLOW_ORIGIN}"
+      TRUSTED_PROXIES: "${TRUSTED_PROXIES}"
+      OMDB_API_KEY: "${OMDB_API_KEY}"
+      RAWG_API_KEY: "${RAWG_API_KEY}"
+      TMDB_API_KEY: "${TMDB_API_KEY}"
+      DISCORD_DSN: "${DISCORD_DSN}"
+      BLUESKY_DSN: "${BLUESKY_DSN}"
+      MASTODON_DSN: "${MASTODON_DSN}"
+      IGDB_CLIENT: "${IGDB_CLIENT}"
+      IGDB_SECRET: "${IGDB_SECRET}"
+      TELEGRAM_DSN: "${TELEGRAM_DSN}"
+      TRANSLATION_API_URL: "${TRANSLATION_API_URL}"
+      TRANSLATION_API_KEY: "${TRANSLATION_API_KEY}"
     volumes:
       - ${PWD}/apps:/var/www/:rw
       - ${PWD}/conf/php.ini-development:/usr/local/etc/php/conf.d/php.ini:ro

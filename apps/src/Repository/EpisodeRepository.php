@@ -84,11 +84,7 @@ class EpisodeRepository extends RepositoryAbstract
         $queryBuilder->setParameters($data);
         $queryBuilder->orderBy('e.number', SortDirection::Ascending);
 
-        $query        = $queryBuilder->getQuery();
-        $dql          = $query->getDQL();
-        $query->enableResultCache(3600, 'movies-query-paginator-' . md5((string) $dql));
-
-        return $query;
+        return $queryBuilder->getQuery();
     }
 
     public function remove(object $entity): void
