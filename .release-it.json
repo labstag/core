@@ -15,6 +15,6 @@
       "git pull"
     ],
     "after:bump": "npx auto-changelog -p",
-    "after:release": "task labstag:docker:image"
+    "after:release": "task docker:image"
   }
 }
