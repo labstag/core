@@ -3,7 +3,6 @@
 namespace Labstag\Repository;
 
 use DateTime;
-use DateTimeImmutable;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -45,20 +44,7 @@ class PersonRepository extends RepositoryAbstract
         $queryBuilder->andWhere('p.deathday IS NULL');
         $queryBuilder->andWhere('p.updatedAt IS NULL OR p.updatedAt < :threshold');
         $queryBuilder->setParameter('threshold', $threshold);
-
-        return $queryBuilder->getQuery()->getSingleColumnResult();
-    }
-
-    /**
-     * @return string[]
-     */
-    public function findToUpdate(DateTimeImmutable $threshold): array
-    {
-        $queryBuilder = $this->createQueryBuilder('p');
-        $queryBuilder->select('p.id');
-        $queryBuilder->where('p.deathday IS NULL');
-        $queryBuilder->andWhere('p.updatedAt IS NULL OR p.updatedAt < :threshold');
-        $queryBuilder->setParameter('threshold', $threshold);
+        $queryBuilder->setMaxResults(100);
 
         return $queryBuilder->getQuery()->getSingleColumnResult();
     }
