@@ -77,10 +77,6 @@ class GameRepository extends RepositoryAbstract
             $queryBuilder->setParameter('categorySlug', $categorySlug);
         }
 
-        $query        = $queryBuilder->getQuery();
-        $dql          = $query->getDQL();
-        $query->enableResultCache(3600, 'movies-query-paginator-' . md5((string) $dql));
-
-        return $query;
+        return $queryBuilder->getQuery();
     }
 }

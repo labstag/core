@@ -294,11 +294,8 @@ class MovieRepository extends RepositoryAbstract
     public function getQueryPaginator(array $query): Query
     {
         $queryBuilder = $this->getQueryBuilder($query);
-        $query        = $queryBuilder->getQuery();
-        $dql          = $query->getDQL();
-        $query->enableResultCache(3600, 'movies-query-paginator-' . md5((string) $dql));
 
-        return $query;
+        return $queryBuilder->getQuery();
     }
 
     /**

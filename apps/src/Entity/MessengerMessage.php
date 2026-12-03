@@ -2,8 +2,8 @@
 
 namespace Labstag\Entity;
 
-use DateTimeZone;
 use DateTimeImmutable;
+use DateTimeZone;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
