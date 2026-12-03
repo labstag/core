@@ -75,16 +75,16 @@ jobs:
       
       - name: Setup database and infrastructure
         run: |
-          task labstag:copysql
+          task copysql
           cd lampy && task lampy:exec
       
       - name: Deploy containers
         run: |
-          task labstag:set-env-ids
-          task labstag:getpull-image
-          task labstag:install-first
-          task labstag:deploy
-          task labstag:waiting
+          task set-env-ids
+          task getpull-image
+          task install-first
+          task deploy
+          task waiting
 
   launch:
     runs-on: ubuntu-24.04
@@ -144,21 +144,21 @@ jobs:
       
       - name: Setup database and infrastructure
         run: |
-          task labstag:copysql
+          task copysql
           cd lampy && task lampy:exec
       
       - name: Deploy containers
         run: |
-          task labstag:set-env-ids
-          task labstag:getpull-image
-          task labstag:install-first
-          task labstag:deploy
-          task labstag:waiting
+          task set-env-ids
+          task getpull-image
+          task install-first
+          task deploy
+          task waiting
       
       - name: Setup PHP tools and permissions
         run: |
-          task labstag:download-phar
-          task labstag:ls
+          task download-phar
+          task ls
           sudo chown -R $USER:$USER ./apps
           sudo chmod -R 755 ./apps
           task symfony:about
@@ -166,7 +166,7 @@ jobs:
         run: |
           sudo chown -R $USER:$USER ./apps/public
           sudo chmod -R 755 ./apps/public
-          task labstag:assets
+          task assets
       
       - name: Database setup
         run: |
