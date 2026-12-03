@@ -107,7 +107,7 @@ tasks:
       vars:
         COMPOSE_FILE: "{{.DOCKERCOMPOSEFILE}}"
         STACK_NAME: "{{.STACK_NAME}}"
-    - task: redis:flush
+    - task: cache-clear
 
   install-first:
     desc: "Initial installation of Composer and dependencies"
@@ -224,6 +224,7 @@ tasks:
     - task: symfony:console
       vars:
         CMD: "cache:clear"
+    - task: redis:flush
 
   composer:exec:
     desc: "Execute a Composer command"
