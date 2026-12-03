@@ -4,7 +4,7 @@ WORKDIR /var/www
 
 # Install PHP dependencies first for better layer caching
 COPY apps/composer.json apps/composer.lock apps/symfony.lock /var/www/
-RUN composer install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts --no-autoloader
+COPY apps/vendor/ /var/www/vendor/
 
 # Copy only the runtime-relevant parts of apps/
 COPY --chown=www-data:www-data apps/src/ /var/www/src/
@@ -16,8 +16,6 @@ COPY --chown=www-data:www-data apps/bin/ /var/www/bin/
 COPY --chown=www-data:www-data apps/migrations/ /var/www/migrations/
 COPY --chown=www-data:www-data apps/private/disable.txt /var/www/private/disable.txt
 COPY --chown=www-data:www-data apps/private/forbidden.txt /var/www/private/forbidden.txt
-
-RUN composer dump-autoload --optimize --classmap-authoritative --no-dev --no-scripts
 
 # Supervisor config
 COPY --chown=root:root docker/supervisor/ /etc/supervisor/
