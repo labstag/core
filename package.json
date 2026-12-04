@@ -54,7 +54,7 @@
     "release-it": "19.2.*",
     "sass": "1.108.*",
     "sass-loader": "16.0.*",
-    "stylelint": "16.26.*",
+    "stylelint": "18.1.*",
     "stylelint-config-standard": "36.0.*",
     "webfontloader": "1.6.*",
     "webpack": "5.97.*",
