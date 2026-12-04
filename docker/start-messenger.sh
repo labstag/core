@@ -18,5 +18,15 @@ until symfony console about >/dev/null 2>&1; do
   sleep "$SLEEP_SECONDS"
 done
 
+SUPERVISOR_CONF="/etc/supervisor/supervisord.conf"
+if [ "$(id -u)" -ne 0 ]; then
+  # En dev (compose force user UID:GID), supervisor ne peut pas setuid vers www-data.
+  RUNTIME_SUPERVISOR_DIR="$(mktemp -d /tmp/supervisor.XXXXXX)"
+  cp -r /etc/supervisor/. "$RUNTIME_SUPERVISOR_DIR/"
+  sed -i '/^user=/d' "$RUNTIME_SUPERVISOR_DIR"/conf.d/*.conf
+  sed -i "s#^files = /etc/supervisor/conf.d/\*.conf#files = ${RUNTIME_SUPERVISOR_DIR}/conf.d/*.conf#" "$RUNTIME_SUPERVISOR_DIR/supervisord.conf"
+  SUPERVISOR_CONF="$RUNTIME_SUPERVISOR_DIR/supervisord.conf"
+fi
+
 echo "▶️ Lancement Supervisor"
-exec /usr/bin/supervisord -n -c /etc/supervisor/supervisord.conf
+exec /usr/bin/supervisord -n -c "$SUPERVISOR_CONF"
