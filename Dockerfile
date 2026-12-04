@@ -18,7 +18,8 @@ COPY --chown=www-data:www-data apps/private/disable.txt /var/www/private/disable
 COPY --chown=www-data:www-data apps/private/forbidden.txt /var/www/private/forbidden.txt
 
 USER root
-RUN mkdir -p /var/www/.config /var/www/var/cache /var/www/var/log /var/www/public/uploads \
+RUN rm -rf /var/www/var/cache/* /var/www/var/log/* \
+    && mkdir -p /var/www/.config /var/www/var/cache /var/www/var/log /var/www/public/uploads \
     && chown -R www-data:www-data /var/www/.config /var/www/var /var/www/public/uploads /var/www/private \
     && chmod -R u+rwX,g+rwX,o+rX /var/www/.config /var/www/var /var/www/public/uploads /var/www/private
 
