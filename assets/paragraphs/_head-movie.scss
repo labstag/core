@@ -132,13 +132,13 @@
       ul {
         list-style: none;
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
         gap: 12px;
         padding: 0;
         margin: 0;
 
         @include mixins.respond-to(md) {
-          grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+          grid-template-columns: repeat(8, 1fr);
         }
       }
 

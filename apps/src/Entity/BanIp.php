@@ -17,6 +17,11 @@ class BanIp
     use SoftDeleteableEntity;
     use TimestampableTrait;
 
+    #[ORM\Column(
+        options: ['default' => false]
+    )]
+    protected bool $automatic = false;
+
     #[ORM\Column]
     protected ?bool $enable = null;
 
@@ -47,9 +52,21 @@ class BanIp
         return $this->reason;
     }
 
+    public function isAutomatic(): bool
+    {
+        return $this->automatic;
+    }
+
     public function isEnable(): ?bool
     {
         return $this->enable;
+    }
+
+    public function setAutomatic(bool $automatic): static
+    {
+        $this->automatic = $automatic;
+
+        return $this;
     }
 
     public function setEnable(bool $enable): static

@@ -2,6 +2,7 @@
 
 namespace Labstag\Service;
 
+use DateTime;
 use Labstag\Entity\BanIp;
 use Labstag\Entity\HttpErrorLogs;
 use Labstag\Entity\Redirection;
@@ -11,10 +12,15 @@ use Labstag\Repository\HttpErrorLogsRepository;
 use Labstag\Repository\RedirectionRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 class SecurityService
 {
+    private const BAN_THRESHOLD = 5;
+
+    private const BAN_WINDOW_HOURS = 24;
+
     public function __construct(
         private Security $security,
         private SiteService $siteService,
@@ -23,24 +29,33 @@ class SecurityService
         private BanIpRepository $banIpRepository,
         private RedirectionRepository $redirectionRepository,
         private HttpErrorLogsRepository $httpErrorLogsRepository,
+        private NotificationService $notificationService,
     )
     {
     }
 
-    public function addBan(string $internetProtocol): void
+    public function addBan(string $internetProtocol, string $reason = '', bool $automatic = false): bool
     {
+        if ('0.0.0.0' === $internetProtocol || $this->isWhitelistedIp($internetProtocol)) {
+            return false;
+        }
+
         $banIp = $this->banIpRepository->findOneBy(
             ['internetProtocol' => $internetProtocol]
         );
         if ($banIp instanceof BanIp) {
-            return;
+            return false;
         }
 
         $banIp = new BanIp();
         $banIp->setInternetProtocol($internetProtocol);
         $banIp->setEnable(true);
+        $banIp->setReason($reason);
+        $banIp->setAutomatic($automatic);
 
         $this->banIpRepository->save($banIp);
+
+        return true;
     }
 
     public function get(): ?RedirectResponse
@@ -129,57 +144,58 @@ class SecurityService
             return;
         }
 
-        $server        = $request->server;
-        $httpErrorLogs = new HttpErrorLogs();
-        $domain        = $server->get('REQUEST_SCHEME') . '://' . $server->get('SERVER_NAME');
-        $url           = $server->get('REQUEST_URI');
+        $server = $request->server;
+        $domain = $server->get('REQUEST_SCHEME') . '://' . $server->get('SERVER_NAME');
+        $url    = (string) $server->get('REQUEST_URI');
         if ($this->isDisableUrl($url) || $this->isIgnoredUrl($url)) {
             return;
         }
 
         $agent = (string) $server->get('HTTP_USER_AGENT');
-        if ($this->setBan($agent, $url)) {
+        $user  = $this->security->getUser();
+        $user  = ($user instanceof User) ? $user : null;
+
+        $ip    = $this->getCurrentClientIp();
+
+        if ('' === $agent || '0' === $agent) {
+            if ($this->addBan($ip, 'auto: empty-ua', true)) {
+                $this->notificationService->setNotification('Ban IP', $ip . ' - auto: empty-ua');
+            }
+
             return;
         }
 
-        $referer = $request->headers->get('referer');
-        $method  = $server->get('REQUEST_METHOD');
-        $data    = $this->httpErrorLogsRepository->findOneBy(
-            [
-                'domain'        => $domain,
-                'url'           => $url,
-                'referer'       => $referer,
-                'httpCode'      => $httpCode,
-                'requestMethod' => $method,
-            ]
-        );
+        if ($this->isForbiddenUrl($url)) {
+            if ($user instanceof User) {
+                $this->logHttpError($request, $server, $domain, $url, $agent, $httpCode, $user, $ip);
+                $this->notificationService->setNotification(
+                    'Forbidden URL hit',
+                    sprintf('User %s hit forbidden url %s (%s)', $user->getUserIdentifier(), $url, $ip)
+                );
+            } elseif ($this->addBan($ip, 'auto: forbidden-url', true)) {
+                $this->notificationService->setNotification('Ban IP', $ip . ' - auto: forbidden-url');
+            }
 
-        if ($data instanceof HttpErrorLogs) {
             return;
         }
 
-        $user = $this->security->getUser();
-        $user = ($user instanceof User) ? $user : null;
+        $this->logHttpError($request, $server, $domain, $url, $agent, $httpCode, $user, $ip);
+        if (!$user instanceof User) {
+            $this->banIfThresholdReached($ip);
+        }
+    }
 
-        $httpErrorLogs->setRefUser($user);
-        $httpErrorLogs->setDomain($domain);
-        $httpErrorLogs->setUrl($url);
-        $httpErrorLogs->setAgent($agent);
-        $httpErrorLogs->setHttpCode((string) $httpCode);
-        $httpErrorLogs->setInternetProtocol($this->getCurrentClientIp());
-        if (!is_null($referer)) {
-            $httpErrorLogs->setReferer($referer);
+    private function banIfThresholdReached(string $internetProtocol): void
+    {
+        if ('0.0.0.0' === $internetProtocol || $this->isWhitelistedIp($internetProtocol)) {
+            return;
         }
 
-        $httpErrorLogs->setRequestData(
-            [
-                'get'  => $request->query->all(),
-                'post' => $request->request->all(),
-            ]
-        );
-        $httpErrorLogs->setRequestMethod($method);
-
-        $this->httpErrorLogsRepository->save($httpErrorLogs);
+        $since = new DateTime('-' . self::BAN_WINDOW_HOURS . ' hours');
+        $count = $this->httpErrorLogsRepository->countRecentByInternetProtocol($internetProtocol, $since);
+        if (self::BAN_THRESHOLD <= $count && $this->addBan($internetProtocol, 'auto: 404-threshold', true)) {
+            $this->notificationService->setNotification('Ban IP', $internetProtocol . ' - auto: 404-threshold');
+        }
     }
 
     /**
@@ -238,26 +254,77 @@ class SecurityService
         $path = (string) (parse_url($url, PHP_URL_PATH) ?? $url);
         $name = strtolower(basename($path));
 
-        return str_starts_with($name, 'apple-touch-icon');
+        return str_starts_with($name, 'apple-touch-icon') || 'favicon.ico' === $name;
     }
 
-    private function setBan(string $agent, string $url): ?bool
+    private function isWhitelistedIp(string $internetProtocol): bool
     {
-        if ('' === $agent || '0' === $agent) {
-            $this->addBan($this->getCurrentClientIp());
-
-            return true;
+        $file = $this->fileService->getFileInAdapter('private', 'whitelist-ip.txt');
+        if (!is_file($file)) {
+            return false;
         }
 
-        if ($this->isForbiddenUrl($url)) {
-            if (!is_null($this->security->getUser())) {
-                $this->addBan($this->getCurrentClientIp());
-            }
+        $whitelist = array_filter(array_map(trim(...), explode("\n", (string) file_get_contents($file))));
 
-            return true;
+        return array_any(
+            $whitelist,
+            static fn (string $line): bool => '' !== $line && !str_starts_with($line, '#') && $line === $internetProtocol
+        );
+    }
+
+    private function logHttpError(
+        Request $request,
+        mixed $server,
+        string $domain,
+        string $url,
+        string $agent,
+        int $httpCode,
+        ?User $user,
+        string $internetProtocol
+    ): void
+    {
+        $referer = $request->headers->get('referer');
+        $method  = $server->get('REQUEST_METHOD');
+        $data    = $this->httpErrorLogsRepository->findOneBy(
+            [
+                'domain'           => $domain,
+                'url'              => $url,
+                'referer'          => $referer,
+                'httpCode'         => $httpCode,
+                'requestMethod'    => $method,
+                'internetProtocol' => $internetProtocol,
+            ]
+        );
+
+        $now = new DateTime();
+        if ($data instanceof HttpErrorLogs) {
+            $data->incrementHits();
+            $data->setLastSeenAt($now);
+            $this->httpErrorLogsRepository->save($data);
+
+            return;
         }
 
-        return null;
+        $httpErrorLogs = new HttpErrorLogs();
+        $httpErrorLogs->setRefUser($user);
+        $httpErrorLogs->setDomain($domain);
+        $httpErrorLogs->setUrl($url);
+        $httpErrorLogs->setAgent($agent);
+        $httpErrorLogs->setHttpCode((string) $httpCode);
+        $httpErrorLogs->setInternetProtocol($internetProtocol);
+        $httpErrorLogs->setLastSeenAt($now);
+        if (!is_null($referer)) {
+            $httpErrorLogs->setReferer($referer);
+        }
+
+        $httpErrorLogs->setRequestData(
+            [
+                'get' => $request->query->all(),
+            ]
+        );
+        $httpErrorLogs->setRequestMethod($method);
+
+        $this->httpErrorLogsRepository->save($httpErrorLogs);
     }
 
     /**
