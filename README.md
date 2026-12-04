@@ -1,6 +1,6 @@
 # @labstag/core
 
-![Version](https://img.shields.io/badge/version-1.13.3-blue.svg?cacheSeconds=2592000)
+![Version](https://img.shields.io/badge/version-1.13.4-blue.svg?cacheSeconds=2592000)
 ![Documentation](https://img.shields.io/badge/documentation-yes-brightgreen.svg)
 [![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/labstag/core/graphs/commit-activity)
 ![Continuous Integration](https://github.com/labstag/core/workflows/CI%20Pipeline/badge.svg?branch=develop)
@@ -37,8 +37,8 @@ task install-first       # Première installation Composer dans le conteneur www
 task deploy              # Déploie les stacks Docker Compose
 task waiting             # Attend que les services www/messenger soient prêts
 task ls                  # Liste les services de la stack
-task bash:www            # Shell dans le conteneur www
-task bash:messenger      # Shell dans le conteneur messenger
+task shell:www            # Shell dans le conteneur www
+task shell:messenger      # Shell dans le conteneur messenger
 ```
 
 > Le travail PHP/Symfony s'exécute dans le service Docker `www` via `task`.
@@ -94,7 +94,7 @@ task test:cleanup
 Test unique :
 
 ```sh
-task cmd-exec COMMAND="php bin/phpunit --filter 'TestName' tests/Unit/..." INTERACTIVE=false
+task exec:www COMMAND="php bin/phpunit --filter 'TestName' tests/Unit/..." INTERACTIVE=false
 ```
 
 ## Structure du projet

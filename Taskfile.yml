@@ -171,7 +171,7 @@ tasks:
       vars:
         SERVICE_NAME: "messenger"
 
-  cmd-exec:
+  exec:www:
     desc: "Execute a command in the Docker container"
     silent: true
     vars:
@@ -183,6 +183,21 @@ tasks:
     - task: docker:stack:exec
       vars:
         SERVICE_NAME: "www"
+        COMMAND: "{{.COMMAND}}"
+        INTERACTIVE: "{{.INTERACTIVE}}"
+
+  exec:messenger:
+    desc: "Execute a command in the Docker container"
+    silent: true
+    vars:
+      INTERACTIVE: '{{.INTERACTIVE | default "true"}}'
+    preconditions:
+    - sh: docker service ls | grep -q {{.STACK_NAME}}_messenger
+      msg: "Docker service {{.STACK_NAME}}_messenger is not started. Run 'task deploy' first"
+    cmds:
+    - task: docker:stack:exec
+      vars:
+        SERVICE_NAME: "messenger"
         COMMAND: "{{.COMMAND}}"
         INTERACTIVE: "{{.INTERACTIVE}}"
 
@@ -206,7 +221,7 @@ tasks:
       # Disable interactivity in CI/CD environment
       INTERACTIVE: '{{if or (eq (env "DOCKER_INTERACTIVE") "false") (eq (env "CI") "true") (eq (env "GITHUB_ACTIONS") "true")}}false{{else}}true{{end}}'
     cmds:
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "symfony console {{.CMD}}"
 
@@ -233,7 +248,7 @@ tasks:
     vars:
       CMD: '{{.CMD | default ""}}'
     cmds:
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "symfony composer {{.CMD}}"
 
@@ -329,7 +344,7 @@ tasks:
     desc: "Install Composer dependencies for production"
     silent: true
     cmds:
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "env APP_ENV=prod symfony composer install --no-progress --prefer-dist --optimize-autoloader --no-dev"
 
@@ -371,7 +386,7 @@ tasks:
     desc: "Check code with PHP CS Fixer"
     silent: true
     cmds:
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php -d memory_limit=-1 bin/php-cs-fixer fix src"
 
@@ -379,7 +394,7 @@ tasks:
     desc: "Check code with PHP CS Fixer in dry-run mode"
     silent: true
     cmds:
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php -d memory_limit=-1 bin/php-cs-fixer fix src --dry-run -v --diff"
 
@@ -387,7 +402,7 @@ tasks:
     desc: "Fix code with PHP Code Beautifier and Fixer"
     silent: true
     cmds:
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php -d memory_limit=-1 bin/phpcbf -d memory_limit=-1 --report=diff -p --extensions=php --standard=phpcs.xml"
 
@@ -395,7 +410,7 @@ tasks:
     desc: "Check code with PHP CodeSniffer"
     silent: true
     cmds:
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php -d memory_limit=-1 bin/phpcs --report=full --extensions=php src --standard=phpcs.xml"
 
@@ -403,7 +418,7 @@ tasks:
     desc: "Check code with PHP CodeSniffer and show only errors"
     silent: true
     cmds:
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php -d memory_limit=-1 bin/phpcs  --report=full --extensions=php --warning-severity=0 --standard=phpcs.xml"
 
@@ -411,7 +426,7 @@ tasks:
     desc: "Check code with PHP CodeSniffer and show only warnings"
     silent: true
     cmds:
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php -d memory_limit=-1 bin/phpcs --report=full --extensions=php --error-severity=0 --standard=phpcs.xml"
 
@@ -419,7 +434,7 @@ tasks:
     desc: "Check PHPDoc annotations with phpDocumentor"
     silent: true
     cmds:
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php -d memory_limit=-1 phpDocumentor.phar -d src -t public/docs"
 
@@ -427,7 +442,7 @@ tasks:
     desc: "Analyze code complexity with phploc"
     silent: true
     cmds:
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php -d memory_limit=-1 phploc.phar src"
 
@@ -437,7 +452,7 @@ tasks:
     vars:
       LEVEL: '{{.LEVEL | default "0"}}'
     cmds:
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "bin/phpstan analyse -l {{.LEVEL}}"
 
@@ -529,13 +544,13 @@ tasks:
       FILE: '{{.ENTITY}}.png'
       DOT_FILE: '{{.ENTITY}}.dot'
     cmds:
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "sh -c 'symfony console workflow:dump {{.ENTITY}} > {{.DOT_FILE}}'"
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "sh -c 'dot -Tpng {{.DOT_FILE}} -o {{.FILE}}'"
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "rm {{.DOT_FILE}} && echo 'Temporary DOT file deleted'"
 
@@ -696,7 +711,7 @@ tasks:
     cmds:
     - echo "🔧 Preparing test environment..."
     - echo "ℹ️  Using SQLite file database for tests"
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "rm -f var/test.db"
         INTERACTIVE: "false"
@@ -713,7 +728,7 @@ tasks:
     silent: true
     cmds:
     - echo "🧪 Running unit tests..."
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php bin/phpunit --testsuite=unit --colors=always"
         INTERACTIVE: "false"
@@ -724,7 +739,7 @@ tasks:
     silent: true
     cmds:
     - echo "🔗 Running integration tests..."
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php bin/phpunit --testsuite=integration --colors=always"
         INTERACTIVE: "false"
@@ -735,7 +750,7 @@ tasks:
     silent: true
     cmds:
     - echo "🌐 Running functional tests..."
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php bin/phpunit --testsuite=functional --colors=always"
         INTERACTIVE: "false"
@@ -746,7 +761,7 @@ tasks:
     silent: true
     cmds:
     - echo "⚡ Running performance tests..."
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php bin/phpunit --testsuite=performance --colors=always"
         INTERACTIVE: "false"
@@ -757,7 +772,7 @@ tasks:
     silent: true
     cmds:
     - echo "📊 Generating coverage report..."
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php bin/phpunit --coverage-html var/coverage --colors=always"
         INTERACTIVE: "false"
@@ -769,7 +784,7 @@ tasks:
     cmds:
     - echo "🚀 Running all tests..."
     - task: test:setup
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php bin/phpunit --colors=always"
         INTERACTIVE: "false"
@@ -781,7 +796,7 @@ tasks:
     silent: true
     cmds:
     - echo "🧹 Cleaning up test environment..."
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "rm -f var/test.db"
         INTERACTIVE: "false"
@@ -792,7 +807,7 @@ tasks:
     silent: true
     cmds:
     - echo "⚡ Quick tests (unit only)..."
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php bin/phpunit --testsuite=unit --colors=always --stop-on-failure"
         INTERACTIVE: "false"
@@ -810,7 +825,7 @@ tasks:
       while true; do
         inotifywait -r -e modify apps/src/ apps/tests/ --exclude=".*\.git.*|.*\.cache.*|.*var.*" -q
         echo "🔄 File modified, rerunning tests..."
-        task cmd-exec COMMAND="php bin/phpunit --testsuite=unit --colors=always --stop-on-failure" INTERACTIVE=false
+        task exec:www COMMAND="php bin/phpunit --testsuite=unit --colors=always --stop-on-failure" INTERACTIVE=false
       done
 
   test:debug:
@@ -818,7 +833,7 @@ tasks:
     silent: true
     cmds:
     - echo "🐛 Running tests in debug mode..."
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php bin/phpunit --debug --colors=always"
         INTERACTIVE: "false"
@@ -828,7 +843,7 @@ tasks:
     silent: true
     cmds:
     - echo "✅ Validating test configuration..."
-    - task: cmd-exec
+    - task: exec:www
       vars:
         COMMAND: "php bin/phpunit --list-tests"
         INTERACTIVE: "false"
