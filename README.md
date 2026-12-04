@@ -94,7 +94,7 @@ task test:cleanup
 Test unique :
 
 ```sh
-task exec:www COMMAND="php bin/phpunit --filter 'TestName' tests/Unit/..." INTERACTIVE=false
+task cmd:www COMMAND="php bin/phpunit --filter 'TestName' tests/Unit/..." INTERACTIVE=false
 ```
 
 ## Structure du projet
