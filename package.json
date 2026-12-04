@@ -35,7 +35,7 @@
     "@babel/core": "7.29.*",
     "@babel/preset-env": "7.29.*",
     "@eslint/js": "9.39.*",
-    "@symfony/webpack-encore": "5.3.*",
+    "@symfony/webpack-encore": "7.2.*",
     "autoprefixer": "10.6.*",
     "clean-webpack-plugin": "4.0.*",
     "core-js": "3.51.*",
