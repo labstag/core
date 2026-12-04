@@ -9,6 +9,7 @@ use Labstag\Repository\HttpErrorLogsRepository;
 use Labstag\Repository\RedirectionRepository;
 use Labstag\Service\FileService;
 use Labstag\Service\SecurityService;
+use Labstag\Service\SiteService;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -23,6 +24,7 @@ final class SecurityServiceTest extends TestCase
     {
         $service = new SecurityService(
             $this->createStub(Security::class),
+            $this->createStub(SiteService::class),
             new RequestStack(),
             $this->createStub(FileService::class),
             $this->createStub(BanIpRepository::class),
