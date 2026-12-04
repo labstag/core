@@ -2,6 +2,7 @@
 
 namespace Labstag\MessageHandler;
 
+use DateTime;
 use Labstag\Message\BanIpMessage;
 use Labstag\Repository\BanIpRepository;
 use Labstag\Repository\HttpErrorLogsRepository;
@@ -12,6 +13,12 @@ use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 #[AsMessageHandler]
 final class BanIpMessageHandler
 {
+    private const LOG_RETENTION_DAYS = 30;
+
+    private const THRESHOLD = 5;
+
+    private const WINDOW_HOURS = 24;
+
     public function __construct(
         private HttpErrorLogsRepository $httpErrorLogsRepository,
         private NotificationService $notificationService,
@@ -24,21 +31,26 @@ final class BanIpMessageHandler
     public function __invoke(BanIpMessage $banIpMessage): void
     {
         unset($banIpMessage);
-        $data = $this->httpErrorLogsRepository->getAllinternetProtocolWithNbr(5);
+        $since = new DateTime('-' . self::WINDOW_HOURS . ' hours');
+        $data  = $this->httpErrorLogsRepository->getAllinternetProtocolWithNbr(self::THRESHOLD, $since);
         foreach ($data as $httpErroLogs) {
             $internetProtocol = $httpErroLogs['internetProtocol'];
             if ($this->securityService->getCurrentClientIp() === $internetProtocol) {
                 continue;
             }
 
-            $this->securityService->addBan($internetProtocol);
-            $this->notificationService->setNotification(
-                'Ip banned',
-                sprintf('The ip %s has been banned automatically by system', $internetProtocol)
-            );
+            if ($this->securityService->addBan($internetProtocol, 'auto: 404-threshold', true)) {
+                $this->notificationService->setNotification(
+                    'Ip banned',
+                    sprintf('The ip %s has been banned automatically by system', $internetProtocol)
+                );
+            }
         }
 
-        $banIps = $this->banIpRepository->findOlderThanOneDay();
+        $before = new DateTime('-' . self::LOG_RETENTION_DAYS . ' days');
+        $this->httpErrorLogsRepository->deleteOlderThan($before);
+
+        $banIps = $this->banIpRepository->findOlderThanOneDayAutomatic();
         foreach ($banIps as $banIp) {
             $this->banIpRepository->delete($banIp);
             $this->notificationService->setNotification(
