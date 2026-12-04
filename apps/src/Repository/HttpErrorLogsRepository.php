@@ -33,7 +33,7 @@ class HttpErrorLogsRepository extends RepositoryAbstract
     public function deleteOlderThan(DateTime $before): int
     {
         $query = $this->getEntityManager()->createQuery(
-            'DELETE FROM ' . HttpErrorLogs::class . ' hel WHERE hel.createdAt <= :before'
+            'DELETE FROM ' . HttpErrorLogs::class . ' hel WHERE (hel.lastSeenAt IS NOT NULL AND hel.lastSeenAt <= :before) OR (hel.lastSeenAt IS NULL AND hel.createdAt <= :before)'
         );
         $query->setParameter('before', $before);
 
@@ -55,8 +55,9 @@ class HttpErrorLogsRepository extends RepositoryAbstract
         $queryBuilder->setParameter('since', $since);
         $queryBuilder->orderBy('nbr', SortDirection::Descending);
 
-        $query = $queryBuilder->getQuery();
-        $query->enableResultCache(3600, 'http-error-logs-ip-nbr-' . $nbr . '-' . $since->getTimestamp());
+        $query  = $queryBuilder->getQuery();
+        $bucket = (string) (int) floor($since->getTimestamp() / 3600);
+        $query->enableResultCache(3600, 'http-error-logs-ip-nbr-' . $nbr . '-' . $bucket);
 
         return $query->getResult();
     }

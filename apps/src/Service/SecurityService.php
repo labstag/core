@@ -158,26 +158,28 @@ class SecurityService
         $ip    = $this->getCurrentClientIp();
 
         if ('' === $agent || '0' === $agent) {
-            $this->addBan($ip, 'auto: empty-ua', true);
+            if ($this->addBan($ip, 'auto: empty-ua', true)) {
+                $this->notificationService->setNotification('Ban IP', $ip . ' - auto: empty-ua');
+            }
 
             return;
         }
 
         if ($this->isForbiddenUrl($url)) {
             if ($user instanceof User) {
-                $this->logHttpError($request, $server, $domain, $url, $agent, $httpCode, $user);
+                $this->logHttpError($request, $server, $domain, $url, $agent, $httpCode, $user, $ip);
                 $this->notificationService->setNotification(
                     'Forbidden URL hit',
                     sprintf('User %s hit forbidden url %s (%s)', $user->getUserIdentifier(), $url, $ip)
                 );
-            } else {
-                $this->addBan($ip, 'auto: forbidden-url', true);
+            } elseif ($this->addBan($ip, 'auto: forbidden-url', true)) {
+                $this->notificationService->setNotification('Ban IP', $ip . ' - auto: forbidden-url');
             }
 
             return;
         }
 
-        $this->logHttpError($request, $server, $domain, $url, $agent, $httpCode, $user);
+        $this->logHttpError($request, $server, $domain, $url, $agent, $httpCode, $user, $ip);
         if (!$user instanceof User) {
             $this->banIfThresholdReached($ip);
         }
@@ -191,8 +193,8 @@ class SecurityService
 
         $since = new DateTime('-' . self::BAN_WINDOW_HOURS . ' hours');
         $count = $this->httpErrorLogsRepository->countRecentByInternetProtocol($internetProtocol, $since);
-        if (self::BAN_THRESHOLD <= $count) {
-            $this->addBan($internetProtocol, 'auto: 404-threshold', true);
+        if (self::BAN_THRESHOLD <= $count && $this->addBan($internetProtocol, 'auto: 404-threshold', true)) {
+            $this->notificationService->setNotification('Ban IP', $internetProtocol . ' - auto: 404-threshold');
         }
     }
 
@@ -277,18 +279,20 @@ class SecurityService
         string $url,
         string $agent,
         int $httpCode,
-        ?User $user
+        ?User $user,
+        string $internetProtocol
     ): void
     {
         $referer = $request->headers->get('referer');
         $method  = $server->get('REQUEST_METHOD');
         $data    = $this->httpErrorLogsRepository->findOneBy(
             [
-                'domain'        => $domain,
-                'url'           => $url,
-                'referer'       => $referer,
-                'httpCode'      => $httpCode,
-                'requestMethod' => $method,
+                'domain'           => $domain,
+                'url'              => $url,
+                'referer'          => $referer,
+                'httpCode'         => $httpCode,
+                'requestMethod'    => $method,
+                'internetProtocol' => $internetProtocol,
             ]
         );
 
@@ -307,7 +311,7 @@ class SecurityService
         $httpErrorLogs->setUrl($url);
         $httpErrorLogs->setAgent($agent);
         $httpErrorLogs->setHttpCode((string) $httpCode);
-        $httpErrorLogs->setInternetProtocol($this->getCurrentClientIp());
+        $httpErrorLogs->setInternetProtocol($internetProtocol);
         $httpErrorLogs->setLastSeenAt($now);
         if (!is_null($referer)) {
             $httpErrorLogs->setReferer($referer);
