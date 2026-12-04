@@ -1,74 +1,125 @@
-# Welcome to @labstag/core 👋
+# @labstag/core
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue.svg?cacheSeconds=2592000)
+![Version](https://img.shields.io/badge/version-1.13.3-blue.svg?cacheSeconds=2592000)
 ![Documentation](https://img.shields.io/badge/documentation-yes-brightgreen.svg)
 [![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/labstag/core/graphs/commit-activity)
-![Continuous Integration](https://github.com/labstag/core/workflows/ci/badge.svg?branch=develop)
+![Continuous Integration](https://github.com/labstag/core/workflows/CI%20Pipeline/badge.svg?branch=develop)
 
-> Template de site internet sous Symfony
+Application web basée sur **Symfony 8.1** et **PHP 8.5**, avec un front-end compilé via **Webpack Encore**.
 
-## 🏠 [Homepage](https://github.com/labstag/core#readme)
+## Prérequis
 
-<!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-![All Contributors](https://img.shields.io/badge/all_contributors-5-orange.svg?style=flat-square)
-<!-- ALL-CONTRIBUTORS-BADGE:END -->
+- **PHP** >= 8.5 (le conteneur fournit PHP 8.5 ; un PHP système plus ancien ne suffit pas)
+- **Node.js** 26 (voir `.nvmrc`) + **npm**
+- **Docker** + **Docker Swarm** initialisé (`docker swarm init`)
+- **task** ([go-task](https://taskfile.dev/)) — runner Taskfile
+- Sous-module **`taskfiles/`** (`git clone --recurse-submodules`)
+- Dépôt **[koromerzhin/lampy](https://github.com/koromerzhin/lampy)** disponible au chemin `FOLDERLAMPY` (par défaut `./lampy`)
 
-## Prerequisites
-
-Software:
-
-- PHP >= 8.4 (app requires `>=8.4`; container ships 8.5) — local PHP 8.2 is insufficient
-- Node.js 22
-- npm
-- Docker + Docker Swarm
-- `task` (go-task) — Taskfile runner
-- `taskfiles` submodule (cloned with `--recurse-submodules`)
-- `koromerzhin/lampy` repository at the path set by `FOLDERLAMPY`
-
-Config:
-
-- Docker Swarm initialized (`docker swarm init`)
-- Root `.env` populated from `.env.example` (`SERVERNAME`, `FOLDERLAMPY`, `UID`/`GID`, …)
-- `apps/.env` populated from `apps/.env.example`
-
-Hosts:
-
-- labstag.traefik.me
-
-## Download
+## Installation
 
 ```sh
 git clone --recurse-submodules git@github.com:labstag/core.git labstag
 cd labstag
-```
-
-## Environnment
-
-Edit .env with .env.example
-
-## Install
-
-```sh
+cp .env.example .env
+# Adapter les valeurs dans .env (SERVERNAME, FOLDERLAMPY, UID/GID, ...) 
+# Les variables applicatives (APP_SECRET, DATABASE_URL, MAILER_DSN, ...) sont définies dans docker-compose-*.yml
 npm install
 ```
 
-## Create apps
+## Stack de développement (Docker Swarm + lampy)
+
+La stack complète repose sur `lampy` et les taskfiles. Commandes principales :
 
 ```sh
-npm run create:apps
+task exec                # Prépare l'env, récupère les images, déploie la stack, attend les services
+task install-first       # Première installation Composer dans le conteneur www
+task deploy              # Déploie les stacks Docker Compose
+task waiting             # Attend que les services www/messenger soient prêts
+task ls                  # Liste les services de la stack
+task bash:www            # Shell dans le conteneur www
+task bash:messenger      # Shell dans le conteneur messenger
 ```
 
-## Launch
+> Le travail PHP/Symfony s'exécute dans le service Docker `www` via `task`.
 
-``` sh
-npm run exec
+## Commandes utiles
+
+### Symfony / Composer
+
+```sh
+task symfony:console CMD="cache:clear"
+task composer:exec CMD="install"
+task composer:outdated
+task doctrine:migrate
+task doctrine:schema:update
+task doctrine:schema:validate
+task doctrine:fixtures
 ```
 
-## Docker image
+### Assets (Webpack Encore)
 
-Image: `koromerzhin/labstag:<version>` (default `latest`).
+```sh
+npm run encore:dev
+npm run encore:watch
+npm run encore:build
+```
 
-Run:
+### Lint / Qualité
+
+```sh
+task lint:all
+task quality:all          # lint + tests + phpstan niveau 5
+task quality:ci           # phpaudit + tests unitaires + phpstan niveau 8
+task phpstan LEVEL=5
+task fix:all
+npm run eslint
+npm run lint:stylelint
+```
+
+### Tests
+
+Les tests PHPUnit utilisent SQLite (`apps/var/test.db`, défini dans `phpunit.xml.dist`) ; DAMA Doctrine Test Bundle encapsule les tests dans des transactions.
+
+```sh
+task test:setup           # Supprime var/test.db, crée le schéma + fixtures
+task test:unit
+task test:integration
+task test:functional
+task test:performance
+task test:all             # setup + toutes les suites + cleanup
+task test:cleanup
+```
+
+Test unique :
+
+```sh
+task cmd-exec COMMAND="php bin/phpunit --filter 'TestName' tests/Unit/..." INTERACTIVE=false
+```
+
+## Structure du projet
+
+- `apps/` — application Symfony : code PHP (`src/`), config, templates, migrations, tests, public.
+- `apps/src/` — code applicatif (PSR-4 `Labstag\`), contrôleurs, entités, services, formulaires, extensions Twig, etc.
+- `apps/tests/{Unit,Integration,Functional,Performance}` — suites PHPUnit (PSR-4 `Labstag\Tests\`).
+- `assets/` — sources front (JS/SCSS) compilées par Webpack Encore vers `apps/public/build`.
+- `taskfiles/` — sous-module contenant les includes Taskfile.
+- `docker-compose-lampy.yml` / `docker-compose-hackariens.yml` / `docker-compose-test.yml` — définitions des stacks Docker.
+
+## Images Docker
+
+Images publiées :
+
+- `koromerzhin/labstag:<version>` (application web, Apache/PHP)
+- `koromerzhin/labstag-messenger:<version>` (worker Messenger, Supervisor)
+
+Build/push (version par défaut `latest`) :
+
+```sh
+task docker:image VERSION=x.y.z
+```
+
+Exemple d'exécution :
 
 ```sh
 docker run -d --name labstag \
@@ -80,54 +131,37 @@ docker run -d --name labstag \
   koromerzhin/labstag:latest
 ```
 
-Or with Compose:
+## Release
 
-```yaml
-services:
-  labstag:
-    image: koromerzhin/labstag:latest
-    ports:
-      - "80:80"
-    environment:
-      APP_ENV: prod
-      APP_SECRET: change_me
-      DATABASE_URL: "mysql://user:pass@db:3306/labstag"
-    volumes:
-      - ./public:/var/www/public
+Le projet utilise [release-it](https://github.com/release-it/release-it) (config `.release-it.json`) :
+
+```sh
+npm run release
 ```
 
-## Author
+## Auteur
 
 👤 **Koromerzhin**
 
-- Website: [https://www.letoullec.fr](https://www.letoullec.fr)
-- Twitter: [@koromerzhin](https://twitter.com/koromerzhin)
-- Github: [@koromerzhin](https://github.com/koromerzhin)
-- LinkedIn: [@koromerzhin](https://linkedin.com/in/koromerzhin)
+- Site : [https://www.letoullec.fr](https://www.letoullec.fr)
+- X/Twitter : [@koromerzhin](https://twitter.com/koromerzhin)
+- GitHub : [@koromerzhin](https://github.com/koromerzhin)
+- LinkedIn : [@koromerzhin](https://linkedin.com/in/koromerzhin)
 
-## 🤝 Contributing
+## 🤝 Contributions
 
-Contributions, issues and feature requests are welcome!
-Feel free to check
-[issues page](https://github.com/labstag/core/issues).
-You can also take a look at the
-[contributing guide](https://github.com/labstag/core/blob/develop/CONTRIBUTING.md).
+Les contributions, issues et demandes de fonctionnalités sont les bienvenues.
+Consultez la page [issues](https://github.com/labstag/core/issues).
 
-## Show your support
-
-Give a ⭐️ if this project helped you!
-
-## 📝 License
+## 📝 Licence
 
 Copyright © 2020 [Koromerzhin](https://github.com/koromerzhin).
 
-This project is
-[MIT](https://github.com/labstag/core/blob/develop/LICENSE) licensed.
+Ce projet est sous licence [MIT](https://github.com/labstag/core/blob/develop/LICENSE).
 
-## ✨ Contributors
+## ✨ Contributeurs
 
-Thanks goes to these wonderful people
-([emoji key](https://allcontributors.org/docs/en/emoji-key)):
+Merci à ces personnes formidables ([emoji key](https://allcontributors.org/docs/en/emoji-key)) :
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->
@@ -145,11 +179,4 @@ Thanks goes to these wonderful people
 
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
-This project follows the
-[all-contributors](https://github.com/all-contributors/all-contributors)
-specification. Contributions of any kind welcome!
-
----
-
-_This README was generated with ❤️ by
-[readme-md-generator](https://github.com/kefranabg/readme-md-generator)_
+Ce projet suit la spécification [all-contributors](https://github.com/all-contributors/all-contributors). Contributions de tout type bienvenues !

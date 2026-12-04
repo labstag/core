@@ -122,7 +122,7 @@ tasks:
     cmds:
     - task: docker:stack:check:containers:ready
       vars:
-        CONTAINERS: "www,messenger"
+        SERVICES: "www,messenger"
         STACK_NAME: "{{.STACK_NAME}}"
 
   ls:
@@ -151,7 +151,7 @@ tasks:
       vars:
         TOOLS_DIR: ./../apps
 
-  bash:www:
+  shell:www:
     desc: "Open a bash shell in the www container"
     preconditions:
     - sh: docker service ls | grep -q {{.STACK_NAME}}_www
@@ -161,7 +161,7 @@ tasks:
       vars:
         SERVICE_NAME: "www"
 
-  bash:messenger:
+  shell:messenger:
     desc: "Open a bash shell in the messenger container"
     preconditions:
     - sh: docker service ls | grep -q {{.STACK_NAME}}_messenger
@@ -839,6 +839,12 @@ tasks:
       vars:
         CMD: "doctrine:schema:validate --env=test"
     - echo "✅ Test configuration is valid"
+
+  remove:
+    desc: "Remove stack labstag"
+    silent: true
+    cmds:
+    - docker stack rm {{.STACK_NAME}}
 
   docker:image:build:
     desc: "Build Docker image koromerzhin/labstag (VERSION=x.y.z, default latest)"
