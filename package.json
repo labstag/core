@@ -46,7 +46,7 @@
     "favicons": "^7.3.1",
     "favicons-webpack-plugin": "6.0.*",
     "file-loader": "6.2.*",
-    "globals": "15.15.*",
+    "globals": "17.14.*",
     "jscpd": "5.4.*",
     "postcss-discard-comments": "7.0.*",
     "postcss-loader": "8.2.*",
