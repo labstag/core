@@ -26,7 +26,7 @@ final class CronSchedule implements ScheduleProviderInterface
     {
         $schedule = new Schedule();
         $schedule->add(
-            RecurringMessage::cron('0 */1 * * *', new BanIpMessage()),
+            RecurringMessage::cron('*/5 * * * *', new BanIpMessage()),
             RecurringMessage::cron('0 10 * * *', new UpdateSerieMessage()),
             RecurringMessage::cron('0 11 * * *', new UpdatePersonMessage()),
             RecurringMessage::cron('0 12 * * *', new NotificationMessage()),

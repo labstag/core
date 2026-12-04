@@ -1,0 +1,1 @@
+# Une IP par ligne. Ces IP ne seront jamais bannies automatiquement.

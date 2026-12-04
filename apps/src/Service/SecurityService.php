@@ -34,17 +34,17 @@ class SecurityService
     {
     }
 
-    public function addBan(string $internetProtocol, string $reason = '', bool $automatic = false): void
+    public function addBan(string $internetProtocol, string $reason = '', bool $automatic = false): bool
     {
         if ('0.0.0.0' === $internetProtocol || $this->isWhitelistedIp($internetProtocol)) {
-            return;
+            return false;
         }
 
         $banIp = $this->banIpRepository->findOneBy(
             ['internetProtocol' => $internetProtocol]
         );
         if ($banIp instanceof BanIp) {
-            return;
+            return false;
         }
 
         $banIp = new BanIp();
@@ -54,6 +54,8 @@ class SecurityService
         $banIp->setAutomatic($automatic);
 
         $this->banIpRepository->save($banIp);
+
+        return true;
     }
 
     public function get(): ?RedirectResponse
