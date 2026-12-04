@@ -124,7 +124,7 @@
                 <div class="wrapper">
                     <ul> 
                     {% for acting in cast %}
-                        <li class="teaser-acting">
+                        <li class="teaser-person">
                             {% include "teasers/acting.html.twig"  with {'acting': acting} %}
                         </li>
                     {% endfor %}
@@ -144,7 +144,7 @@
                 <div class="wrapper">
                     <ul> 
                     {% for acting in crew %}
-                        <li class="teaser-acting">
+                        <li class="teaser-person">
                             {% if acting.person != null %}
                                 {% include "teasers/acting.html.twig"  with {'acting': acting} %}
                             {% endif %}
