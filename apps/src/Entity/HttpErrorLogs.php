@@ -2,6 +2,7 @@
 
 namespace Labstag\Entity;
 
+use DateTime;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
@@ -11,6 +12,7 @@ use Labstag\Repository\HttpErrorLogsRepository;
 use Symfony\Bridge\Doctrine\IdGenerator\UuidGenerator;
 
 #[ORM\Entity(repositoryClass: HttpErrorLogsRepository::class)]
+#[ORM\Index(name: 'idx_http_error_logs_ip_last_seen', columns: ['internet_protocol', 'last_seen_at'])]
 #[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false)]
 class HttpErrorLogs
 {
@@ -23,6 +25,11 @@ class HttpErrorLogs
     #[ORM\Column(type: Types::TEXT)]
     protected ?string $domain = null;
 
+    #[ORM\Column(
+        options: ['default' => 1]
+    )]
+    protected int $hits = 1;
+
     #[ORM\Column(length: 255)]
     protected ?string $httpCode = null;
 
@@ -34,6 +41,9 @@ class HttpErrorLogs
 
     #[ORM\Column(length: 255)]
     protected ?string $internetProtocol = null;
+
+    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    protected ?DateTime $lastSeenAt = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     protected ?string $referer = null;
@@ -63,6 +73,11 @@ class HttpErrorLogs
         return $this->domain;
     }
 
+    public function getHits(): int
+    {
+        return $this->hits;
+    }
+
     public function getHttpCode(): ?string
     {
         return $this->httpCode;
@@ -76,6 +91,11 @@ class HttpErrorLogs
     public function getInternetProtocol(): ?string
     {
         return $this->internetProtocol;
+    }
+
+    public function getLastSeenAt(): ?DateTime
+    {
+        return $this->lastSeenAt;
     }
 
     public function getReferer(): ?string
@@ -106,6 +126,13 @@ class HttpErrorLogs
         return $this->url;
     }
 
+    public function incrementHits(): static
+    {
+        ++$this->hits;
+
+        return $this;
+    }
+
     public function setAgent(string $agent): static
     {
         $this->agent = $agent;
@@ -120,6 +147,13 @@ class HttpErrorLogs
         return $this;
     }
 
+    public function setHits(int $hits): static
+    {
+        $this->hits = $hits;
+
+        return $this;
+    }
+
     public function setHttpCode(string $httpCode): static
     {
         $this->httpCode = $httpCode;
@@ -130,6 +164,13 @@ class HttpErrorLogs
     public function setInternetProtocol(string $internetProtocol): static
     {
         $this->internetProtocol = $internetProtocol;
+
+        return $this;
+    }
+
+    public function setLastSeenAt(?DateTime $lastSeenAt): static
+    {
+        $this->lastSeenAt = $lastSeenAt;
 
         return $this;
     }
