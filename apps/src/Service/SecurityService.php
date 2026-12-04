@@ -17,6 +17,7 @@ class SecurityService
 {
     public function __construct(
         private Security $security,
+        private SiteService $siteService,
         private RequestStack $requestStack,
         private FileService $fileService,
         private BanIpRepository $banIpRepository,
@@ -47,6 +48,11 @@ class SecurityService
         $request = $this->requestStack->getCurrentRequest();
         if (is_null($request)) {
             return null;
+        }
+
+        $faviconRedirect = $this->getUrlFavicon();
+        if ($faviconRedirect instanceof RedirectResponse) {
+            return $faviconRedirect;
         }
 
         $pathinfo = $request->getPathInfo();
@@ -127,7 +133,7 @@ class SecurityService
         $httpErrorLogs = new HttpErrorLogs();
         $domain        = $server->get('REQUEST_SCHEME') . '://' . $server->get('SERVER_NAME');
         $url           = $server->get('REQUEST_URI');
-        if ($this->isDisableUrl($url)) {
+        if ($this->isDisableUrl($url) || $this->isIgnoredUrl($url)) {
             return;
         }
 
@@ -138,7 +144,7 @@ class SecurityService
 
         $referer = $request->headers->get('referer');
         $method  = $server->get('REQUEST_METHOD');
-        $data    = $this->httpErrorLogsRepository->findBy(
+        $data    = $this->httpErrorLogsRepository->findOneBy(
             [
                 'domain'        => $domain,
                 'url'           => $url,
@@ -148,7 +154,7 @@ class SecurityService
             ]
         );
 
-        if ([] !== $data) {
+        if ($data instanceof HttpErrorLogs) {
             return;
         }
 
@@ -190,26 +196,49 @@ class SecurityService
         );
     }
 
+    private function getUrlFavicon(): ?object
+    {
+        $request = $this->requestStack->getCurrentRequest();
+
+        if ('/favicon.ico' === $request->getPathInfo()) {
+            $favicon = $this->siteService->getFileFavicon();
+            $public  = is_array($favicon) ? ($favicon['public'] ?? '') : '';
+            if ('' !== $public) {
+                return new RedirectResponse($public);
+            }
+        }
+
+        return null;
+    }
+
     private function isDisableUrl(string $url): bool
     {
         $file    = $this->fileService->getFileInAdapter('private', 'disable.txt');
-        $disable = explode("\n", file_get_contents($file));
+        $disable = array_filter(array_map(trim(...), explode("\n", (string) file_get_contents($file))));
 
-        return array_any($disable, fn ($type): bool => str_contains($url, $type));
+        return array_any($disable, fn (string $type): bool => str_contains($url, $type));
     }
 
     private function isForbiddenUrl(string $url): bool
     {
         $file      = $this->fileService->getFileInAdapter('private', 'forbidden.txt');
-        $forbidden = explode("\n", file_get_contents($file));
+        $forbidden = array_filter(array_map(trim(...), explode("\n", (string) file_get_contents($file))));
 
         return array_any(
             $forbidden,
-            fn ($type): bool => str_contains($url, $type) || str_contains(
+            fn (string $type): bool => str_contains($url, $type) || str_contains(
                 strtolower($url),
                 strtolower($type)
             )
         );
+    }
+
+    private function isIgnoredUrl(string $url): bool
+    {
+        $path = (string) (parse_url($url, PHP_URL_PATH) ?? $url);
+        $name = strtolower(basename($path));
+
+        return str_starts_with($name, 'apple-touch-icon');
     }
 
     private function setBan(string $agent, string $url): ?bool
