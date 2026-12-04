@@ -6,7 +6,7 @@ networks:
 
 services:
   messenger:
-    image: koromerzhin/labstag:1.13.4-messenger
+    image: koromerzhin/labstag:1.13.6-messenger
     command: ["/usr/local/bin/start-messenger.sh"]
     user: "${UID:-1000}:${GID:-1000}"
     environment:
@@ -40,7 +40,7 @@ services:
       - serverhackariens
 
   www:
-    image: koromerzhin/labstag:1.13.4
+    image: koromerzhin/labstag:1.13.6
     user: "${UID:-1000}:${GID:-1000}"
     environment:
       TZ: "${TZ}"

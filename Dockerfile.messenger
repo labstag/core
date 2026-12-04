@@ -22,7 +22,8 @@ COPY --chown=root:root docker/supervisor/ /etc/supervisor/
 COPY --chown=root:root docker/start-messenger.sh /usr/local/bin/start-messenger.sh
 
 USER root
-RUN mkdir -p /var/www/.config /var/www/var/cache /var/www/var/log /var/www/public/uploads \
+RUN rm -rf /var/www/var/cache/* /var/www/var/log/* \
+    && mkdir -p /var/www/.config /var/www/var/cache /var/www/var/log /var/www/public/uploads \
     && chown -R www-data:www-data /var/www/.config /var/www/var /var/www/public/uploads /var/www/private \
     && chmod -R u+rwX,g+rwX,o+rX /var/www/.config /var/www/var /var/www/public/uploads /var/www/private \
     && chmod 755 /usr/local/bin/start-messenger.sh
