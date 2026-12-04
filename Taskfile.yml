@@ -107,6 +107,7 @@ tasks:
       vars:
         COMPOSE_FILE: "{{.DOCKERCOMPOSEFILE}}"
         STACK_NAME: "{{.STACK_NAME}}"
+    - task: waiting
     - task: cache-clear
 
   install-first:
@@ -121,7 +122,7 @@ tasks:
     cmds:
     - task: docker:stack:check:containers:ready
       vars:
-        CONTAINERS: "www"
+        CONTAINERS: "www,messenger"
         STACK_NAME: "{{.STACK_NAME}}"
 
   ls:
