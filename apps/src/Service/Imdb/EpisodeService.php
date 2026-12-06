@@ -79,6 +79,7 @@ class EpisodeService
             $episode->setRefseason($season);
             $episode->setTitle($data['name']);
             $episode->setNumber($data['episode_number']);
+            $this->episodeRepository->save($episode);
 
             $selectEpisode = $episode;
         }

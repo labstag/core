@@ -2,6 +2,7 @@
 
 namespace Labstag\Service\Imdb;
 
+use Doctrine\ORM\EntityManagerInterface;
 use Labstag\Api\TheMovieDbApi;
 use Labstag\Entity\Company;
 use Labstag\Message\CompanyMessage;
@@ -15,6 +16,7 @@ class CompanyService
     public function __construct(
         private LoggerInterface $logger,
         private MessageDispatcherService $messageDispatcherService,
+        private EntityManagerInterface $entityManager,
         private CompanyRepository $companyRepository,
         private FileUploadService $fileUploadService,
         private TheMovieDbApi $theMovieDbApi,
@@ -27,20 +29,43 @@ class CompanyService
      */
     public function getCompany(array $data): Company
     {
-        $company = $this->companyRepository->findOneBy(
+        $filters = $this->entityManager->getFilters();
+        if ($filters->has('softdeleteable') && $filters->isEnabled('softdeleteable')) {
+            $filters->disable('softdeleteable');
+        }
+
+        $companies = $this->companyRepository->findBy(
             [
                 'tmdb' => $data['id'],
             ]
         );
-        if (!$company instanceof Company) {
+        if (0 === count($companies)) {
             $company = new Company();
             $company->setTitle($data['name']);
             $company->setTmdb($data['id']);
             $this->companyRepository->save($company);
             $this->messageDispatcherService->dispatch(new CompanyMessage($company->getId()));
+
+            return $company;
         }
 
-        return $company;
+        $selectCompany = null;
+        foreach ($companies as $position => $company) {
+            if (0 != $position) {
+                $this->companyRepository->delete($company);
+                continue;
+            }
+
+            if (null != $company->getDeletedAt()) {
+                $company->setDeletedAt();
+            }
+
+            $selectCompany = $company;
+        }
+
+        $this->messageDispatcherService->dispatch(new CompanyMessage($selectCompany->getId()));
+
+        return $selectCompany;
     }
 
     public function update(Company $company): bool
