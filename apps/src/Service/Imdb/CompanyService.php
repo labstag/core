@@ -63,6 +63,7 @@ class CompanyService
             $selectCompany = $company;
         }
 
+        $this->companyRepository->save($selectCompany);
         $this->messageDispatcherService->dispatch(new CompanyMessage($selectCompany->getId()));
 
         return $selectCompany;

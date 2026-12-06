@@ -91,6 +91,7 @@ class PersonService
             $selectPerson = $person;
         }
 
+        $this->personRepository->save($selectPerson);
         $this->messageDispatcherService->dispatch(new PersonMessage($selectPerson->getId()));
 
         return $selectPerson;

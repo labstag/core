@@ -82,6 +82,7 @@ class SeasonService
             $selectSeason = $season;
         }
 
+        $this->seasonRepository->save($selectSeason);
         $this->messageDispatcherService->dispatch(new SeasonMessage($selectSeason->getId()));
 
         return $selectSeason;
