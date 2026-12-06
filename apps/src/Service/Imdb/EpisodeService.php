@@ -79,8 +79,13 @@ class EpisodeService
             $episode->setRefseason($season);
             $episode->setTitle($data['name']);
             $episode->setNumber($data['episode_number']);
+            $this->episodeRepository->save($episode);
 
-            return $episode;
+            $selectEpisode = $episode;
+        }
+
+        if (is_null($selectEpisode->getAirDate()) || '' === (string) $selectEpisode->getImg()) {
+            $this->messageDispatcherService->dispatch(new EpisodeMessage($selectEpisode->getId()));
         }
 
         return $selectEpisode;

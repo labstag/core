@@ -7,6 +7,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Labstag\Api\TheMovieDbApi;
 use Labstag\Entity\Person;
 use Labstag\Message\PersonMessage;
+use Labstag\Repository\PersonRepository;
 use Labstag\Service\File\FileUploadService;
 use Labstag\Service\MessageDispatcherService;
 
@@ -15,6 +16,7 @@ class PersonService
     public function __construct(
         private MessageDispatcherService $messageDispatcherService,
         private EntityManagerInterface $entityManager,
+        private PersonRepository $personRepository,
         private FileUploadService $fileUploadService,
         private TheMovieDbApi $theMovieDbApi,
     )
@@ -59,23 +61,39 @@ class PersonService
             $filters->disable('softdeleteable');
         }
 
-        $entityRepository = $this->entityManager->getRepository(Person::class);
-        $person           = $entityRepository->findOneBy(
+        $persons = $this->personRepository->findBy(
             [
                 'tmdb' => $data['id'],
             ]
         );
-
-        if (!$person instanceof Person) {
+        if (0 === count($persons)) {
             $person = new Person();
             $person->setEnable(true);
             $person->setTmdb($data['id']);
             $person->setTitle($data['name']);
-            $entityRepository->save($person);
+            $this->personRepository->save($person);
             $this->messageDispatcherService->dispatch(new PersonMessage($person->getId()));
+
+            return $person;
         }
 
-        return $person;
+        $selectPerson = null;
+        foreach ($persons as $position => $person) {
+            if (0 != $position) {
+                $this->personRepository->delete($person);
+                continue;
+            }
+
+            if (null != $person->getDeletedAt()) {
+                $person->setDeletedAt();
+            }
+
+            $selectPerson = $person;
+        }
+
+        $this->messageDispatcherService->dispatch(new PersonMessage($selectPerson->getId()));
+
+        return $selectPerson;
     }
 
     public function update(Person $person): bool

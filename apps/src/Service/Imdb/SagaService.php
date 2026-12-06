@@ -2,6 +2,7 @@
 
 namespace Labstag\Service\Imdb;
 
+use Doctrine\ORM\EntityManagerInterface;
 use Labstag\Api\TheMovieDbApi;
 use Labstag\Entity\Saga;
 use Labstag\Message\SagaMessage;
@@ -13,6 +14,7 @@ use Psr\Log\LoggerInterface;
 class SagaService
 {
     public function __construct(
+        private EntityManagerInterface $entityManager,
         private LoggerInterface $logger,
         private MessageDispatcherService $messageDispatcherService,
         private SagaRepository $sagaRepository,
@@ -27,21 +29,44 @@ class SagaService
      */
     public function getSaga(array $data): Saga
     {
-        $saga = $this->sagaRepository->findOneBy(
+        $filters = $this->entityManager->getFilters();
+        if ($filters->has('softdeleteable') && $filters->isEnabled('softdeleteable')) {
+            $filters->disable('softdeleteable');
+        }
+
+        $sagas = $this->sagaRepository->findBy(
             [
                 'tmdb' => $data['id'],
             ]
         );
-        if (!$saga instanceof Saga) {
+        if (0 === count($sagas)) {
             $saga = new Saga();
             $saga->setEnable(true);
             $saga->setTitle($this->setName($data['name']));
             $saga->setTmdb($data['id']);
             $this->sagaRepository->save($saga);
             $this->messageDispatcherService->dispatch(new SagaMessage($saga->getId()));
+
+            return $saga;
         }
 
-        return $saga;
+        $selectSaga = null;
+        foreach ($sagas as $position => $saga) {
+            if (0 != $position) {
+                $this->sagaRepository->delete($saga);
+                continue;
+            }
+
+            if (null != $saga->getDeletedAt()) {
+                $saga->setDeletedAt();
+            }
+
+            $selectSaga = $saga;
+        }
+
+        $this->messageDispatcherService->dispatch(new SagaMessage($selectSaga->getId()));
+
+        return $selectSaga;
     }
 
     /**
