@@ -64,6 +64,7 @@ class SagaService
             $selectSaga = $saga;
         }
 
+        $this->sagaRepository->save($selectSaga);
         $this->messageDispatcherService->dispatch(new SagaMessage($selectSaga->getId()));
 
         return $selectSaga;

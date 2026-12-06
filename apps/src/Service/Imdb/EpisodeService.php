@@ -84,6 +84,7 @@ class EpisodeService
             $selectEpisode = $episode;
         }
 
+        $this->episodeRepository->save($selectEpisode);
         if (is_null($selectEpisode->getAirDate()) || '' === (string) $selectEpisode->getImg()) {
             $this->messageDispatcherService->dispatch(new EpisodeMessage($selectEpisode->getId()));
         }
