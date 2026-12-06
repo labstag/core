@@ -14,7 +14,6 @@
     "before:init": [
       "git pull"
     ],
-    "after:bump": "npx auto-changelog -p",
-    "after:release": "task docker:image"
+    "after:bump": "npx auto-changelog -p"
   }
 }
