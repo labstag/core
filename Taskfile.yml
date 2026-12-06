@@ -58,6 +58,13 @@ tasks:
     - chmod -R 777 ./apps/var
     - chmod -R 777 ./apps/public/uploads
 
+  hooks:install:
+    desc: "Install git hooks (core.hooksPath -> .githooks)"
+    cmds:
+      - git config core.hooksPath .githooks
+      - chmod +x .githooks/pre-commit
+      - echo "✅ Git hooks installed (.githooks)"
+
   getapacheconf:
     desc: "Retrieve Apache configuration from Docker image"
     silent: true
