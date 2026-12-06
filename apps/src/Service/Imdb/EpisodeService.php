@@ -80,7 +80,11 @@ class EpisodeService
             $episode->setTitle($data['name']);
             $episode->setNumber($data['episode_number']);
 
-            return $episode;
+            $selectEpisode = $episode;
+        }
+
+        if (is_null($selectEpisode->getAirDate()) || '' === (string) $selectEpisode->getImg()) {
+            $this->messageDispatcherService->dispatch(new EpisodeMessage($selectEpisode->getId()));
         }
 
         return $selectEpisode;
