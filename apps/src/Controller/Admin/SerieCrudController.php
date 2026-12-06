@@ -47,11 +47,12 @@ class SerieCrudController extends CrudControllerAbstract
 
     public function apiSerie(Request $request): Response
     {
-        $page               = $request->query->get('page', 1);
-        $all                = $request->request->all();
-        $data               = [
-            'imdb'  => $all['serie']['imdb'] ?? '',
-            'title' => $all['serie']['title'] ?? '',
+        $page   = $request->query->get('page', 1);
+        $all    = $request->request->all();
+        $form   = $all['serie'] ?? $all;
+        $data   = [
+            'imdb'  => $form['imdb'] ?? '',
+            'title' => $form['title'] ?? '',
         ];
         $series = $this->serieService->getSerieApi($data, $page);
 

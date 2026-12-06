@@ -4,7 +4,7 @@ namespace Labstag\Message;
 
 use Symfony\Component\Messenger\Attribute\AsMessage;
 
-#[AsMessage('async')]
+#[AsMessage('high')]
 final class PageCinemaMessage
 {
     /*
