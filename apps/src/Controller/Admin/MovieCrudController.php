@@ -48,11 +48,12 @@ class MovieCrudController extends CrudControllerAbstract
 
     public function apiMovie(Request $request): Response
     {
-        $page               = $request->query->get('page', 1);
-        $all                = $request->request->all();
-        $data               = [
-            'imdb'  => $all['movie']['imdb'] ?? '',
-            'title' => $all['movie']['title'] ?? '',
+        $page   = $request->query->get('page', 1);
+        $all    = $request->request->all();
+        $form   = $all['movie'] ?? $all;
+        $data   = [
+            'imdb'  => $form['imdb'] ?? '',
+            'title' => $form['title'] ?? '',
         ];
         $movies = $this->movieService->getMovieApi($data, $page);
 
