@@ -111,7 +111,7 @@ parameters:
 				Use \{@see Types\:\:DATETIME_IMMUTABLE\} instead\.$#
 			'''
 			identifier: classConstant.deprecated
-			count: 2
+			count: 3
 			path: src/Entity/HttpErrorLogs.php
 
 		-
