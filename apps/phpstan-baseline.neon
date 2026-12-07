@@ -321,14 +321,4 @@ parameters:
 			count: 3
 			path: src/Entity/User.php
 
-		-
-			message: '#^Class Labstag\\Repository\\Casting not found\.$#'
-			identifier: class.notFound
-			count: 1
-			path: src/Repository/PersonRepository.php
 
-		-
-			message: '#^Class Labstag\\Repository\\Casting not found\.$#'
-			identifier: class.notFound
-			count: 1
-			path: src/Repository/SerieRepository.php

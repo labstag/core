@@ -37,6 +37,9 @@ jobs:
           php-version: '8.5'
           tools: composer
 
+      - name: Setup environment file
+        run: cp apps/.env.example apps/.env
+
       - name: Install PHP dependencies (prod)
         working-directory: apps
         run: composer install --no-dev --optimize-autoloader --no-interaction

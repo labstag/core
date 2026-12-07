@@ -18,20 +18,6 @@ class PersonRepository extends RepositoryAbstract
         parent::__construct($registry, Person::class);
     }
 
-    public function delete(object $entity): void
-    {
-        if ($entity instanceof Person) {
-            $castings = $this->getEntityManager()->getRepository(Casting::class)->findBy(
-                ['refPerson' => $entity]
-            );
-            foreach ($castings as $casting) {
-                $this->getEntityManager()->remove($casting);
-            }
-        }
-
-        parent::delete($entity);
-    }
-
     /**
      * @return string[]
      */
