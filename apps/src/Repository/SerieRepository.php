@@ -36,13 +36,6 @@ class SerieRepository extends RepositoryAbstract
                 $this->getEntityManager()->getRepository(Season::class)->delete($season);
             }
 
-            $castings = $this->getEntityManager()->getRepository(Casting::class)->findBy(
-                ['refSerie' => $entity]
-            );
-            foreach ($castings as $casting) {
-                $this->getEntityManager()->remove($casting);
-            }
-
             if ($wasEnabled && $filters->has('softdeleteable') && !$filters->isEnabled('softdeleteable')) {
                 $filters->enable('softdeleteable');
             }
