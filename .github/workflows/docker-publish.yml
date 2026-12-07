@@ -42,6 +42,9 @@ jobs:
 
       - name: Install PHP dependencies (prod)
         working-directory: apps
+        env:
+          APP_ENV: prod
+          APP_DEBUG: "0"
         run: composer install --no-dev --optimize-autoloader --no-interaction
 
       - name: Set version from tag
