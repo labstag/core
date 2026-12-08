@@ -4,8 +4,7 @@
 
 - Always use Git Flow (feature/develop/release/hotfix). Never commit or merge to `main` without explicit user authorization.
 - All user-facing strings in Twig templates must be translation keys (`|trans`); add entries to `apps/translations/messages.fr.xlf`.
-- Run lint and tests before any release.
-- Après chaque modification, lancer `task fix:all`.
+- `task fix:all` et `task lint:all` sont lancés automatiquement par le pre-commit (`.githooks/pre-commit`) ; ne pas les relancer manuellement sauf besoin.
 - Toujours répondre en français à l'utilisateur.
 
 Symfony 8.1 application (`apps/`) plus a Webpack Encore frontend (root `assets/`). PHP code lives in `apps/src` (PSR-4 `Labstag\`); tests in `apps/tests` (PSR-4 `Labstag\Tests\`).
@@ -94,7 +93,7 @@ Lint / quality:
 
 - Always use Git Flow (feature/develop/release/hotfix branches); never commit directly to `main`.
 - Never merge or push a merge without explicit user authorization.
-- After a release: merge `main` back into `develop`, push `develop`, and checkout `develop` so the working branch is `develop` again. Run `task dockerimage` after the release.
+- After a release: merge `main` back into `develop`, push `develop`, and checkout `develop` so the working branch is `develop` again.
 
 ## Gotchas
 
