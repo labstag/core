@@ -10,6 +10,7 @@ use Labstag\Message\NotificationMessage;
 use Labstag\Message\PageCinemaMessage;
 use Labstag\Message\PersonAllMessage;
 use Labstag\Message\SerieAllMessage;
+use Labstag\Message\UpdateEpisodeMessage;
 use Labstag\Message\UpdatePersonMessage;
 use Labstag\Message\UpdateSerieMessage;
 use Labstag\Service\MessageDispatcherService;
@@ -29,17 +30,18 @@ class ExecuteMessageCommand
     public function __invoke(SymfonyStyle $symfonyStyle): int
     {
         $choices = [
-            'PageCinema'   => 'Generate cinema pages',
-            'BanIp'        => 'Ban IP addresses',
-            'Series'       => 'Update series',
-            'Notification' => 'Send notifications',
-            'Meta'         => 'Clean meta entries',
-            'Person'       => 'Update persons',
-            'UpdatePerson' => 'Update stale persons',
-            'Movie'        => 'Update movies',
-            'Files'        => 'Clean files',
-            'All'          => 'Execute all tasks',
-            'Cancel'       => 'Cancel execution',
+            'PageCinema'    => 'Generate cinema pages',
+            'BanIp'         => 'Ban IP addresses',
+            'Series'        => 'Update series',
+            'Notification'  => 'Send notifications',
+            'Meta'          => 'Clean meta entries',
+            'Person'        => 'Update persons',
+            'UpdatePerson'  => 'Update stale persons',
+            'UpdateEpisode' => 'Update incomplete episodes',
+            'Movie'         => 'Update movies',
+            'Files'         => 'Clean files',
+            'All'           => 'Execute all tasks',
+            'Cancel'        => 'Cancel execution',
         ];
 
         $selected = $symfonyStyle->choice('Which task do you want to execute?', array_values($choices), 8);
@@ -47,18 +49,19 @@ class ExecuteMessageCommand
         $selectedKey = array_search($selected, $choices, true);
 
         $messages = [
-            'PageCinema'   => PageCinemaMessage::class,
-            'BanIp'        => BanIpMessage::class,
-            'Series'       => [
+            'PageCinema'    => PageCinemaMessage::class,
+            'BanIp'         => BanIpMessage::class,
+            'Series'        => [
                 UpdateSerieMessage::class,
                 SerieAllMessage::class,
             ],
-            'Meta'         => MetaAllMessage::class,
-            'Person'       => PersonAllMessage::class,
-            'UpdatePerson' => UpdatePersonMessage::class,
-            'Movie'        => MovieAllMessage::class,
-            'Files'        => DeleteOldFileMessage::class,
-            'Notification' => NotificationMessage::class,
+            'Meta'          => MetaAllMessage::class,
+            'Person'        => PersonAllMessage::class,
+            'UpdatePerson'  => UpdatePersonMessage::class,
+            'UpdateEpisode' => UpdateEpisodeMessage::class,
+            'Movie'         => MovieAllMessage::class,
+            'Files'         => DeleteOldFileMessage::class,
+            'Notification'  => NotificationMessage::class,
         ];
 
         $toExecute = 'All' === $selectedKey ? array_keys($messages) : [$selectedKey];

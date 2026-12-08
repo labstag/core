@@ -41,6 +41,24 @@ class EpisodeRepository extends RepositoryAbstract
     }
 
     /**
+     * @return list<string>
+     */
+    public function findIncomplete(int $limit = 100, int $days = 7): array
+    {
+        $threshold = new DateTimeImmutable('-' . $days . ' days');
+
+        $queryBuilder = $this->createQueryBuilder('e');
+        $queryBuilder->select('e.id');
+        $queryBuilder->andWhere('e.tmdb IS NOT NULL');
+        $queryBuilder->andWhere("e.airDate IS NULL OR e.img IS NULL OR e.img = ''");
+        $queryBuilder->andWhere('e.updatedAt IS NULL OR e.updatedAt < :threshold');
+        $queryBuilder->setParameter('threshold', $threshold);
+        $queryBuilder->setMaxResults($limit);
+
+        return $queryBuilder->getQuery()->getSingleColumnResult();
+    }
+
+    /**
      * @return Episode[]
      */
     public function getByCasting(string $personId): array
