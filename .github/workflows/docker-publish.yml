@@ -33,8 +33,7 @@ jobs:
 
       - name: Install COMPOSER
         run: |
-            task dockerimage:env:prod
-            task dockerimage:init
+            task getpull-image
 
       - name: Set version from tag
         id: version

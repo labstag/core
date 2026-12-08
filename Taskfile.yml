@@ -19,7 +19,7 @@ vars:
   ENVIRONMENT: '{{.ENVIRONMENT | default "development"}}'
   STACK_NAME: '{{.STACK | default "labstag"}}'
   FOLDERSQL: '{{.FOLDERSQL | default "database_init"}}'
-  FILESQL: '{{.FILESQL | default "dump.sql"}}'
+  FILESQL: '{{.FILESQL | default "01_labstag.sql"}}'
   FOLDERLAMPY: '{{.FOLDERLAMPY | default "lampy"}}'
   SERVERNAME: '{{.SERVERNAME | default "labstag.traefik.me"}}'
   DOCKERCOMPOSEFILE: '{{.DOCKERCOMPOSEFILE | default "docker-compose.yml"}}'
@@ -888,13 +888,6 @@ tasks:
     - rm -rf apps/*.phar
     - npm run encore:build
 
-  dockerimage:end:
-    desc: "Finalize Docker image build environment"
-    silent: true
-    cmds:
-    - task: composer:delete
-    - task: composer:install:dev
-
   dockerimage:build:
     desc: "Build Docker image koromerzhin/labstag (VERSION=x.y.z, default latest)"
     vars:
@@ -939,7 +932,6 @@ tasks:
     - task: dockerimage:messenger:push
       vars:
         VERSION: "{{.VERSION}}"
-    - task: dockerimage:end
 
   dockerimage:messenger:build:
     desc: "Build Docker image koromerzhin/labstag messenger (VERSION=x.y.z, default latest)"
