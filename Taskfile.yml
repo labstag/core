@@ -268,7 +268,13 @@ tasks:
     desc: "Delete Composer dependencies"
     silent: true
     cmds:
-    - cmd: docker run --rm -v $(pwd)/apps:/var/www -w /var/www $(awk '/www:/ {f=1} f && /image:/ {print $2; exit}' {{.DOCKERCOMPOSEFILE}}) rm -rf vendor
+    - cmd: |
+        IMAGE=$(awk '/www:/ {f=1} f && /image:/ {print $2; exit}' {{.DOCKERCOMPOSEFILE}} 2>/dev/null || true)
+        if [ -n "$IMAGE" ]; then
+          docker run --rm -v $(pwd)/apps:/var/www -w /var/www "$IMAGE" rm -rf vendor
+        else
+          rm -rf apps/vendor
+        fi
 
   composer:fund:
     desc: "Show funding links of Composer dependencies"
