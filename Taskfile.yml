@@ -46,6 +46,7 @@ tasks:
 
   help:
     desc: "Display detailed help"
+    silent: true
     aliases: [ h ]
     cmds:
     - task: default
@@ -60,6 +61,7 @@ tasks:
 
   hooks:install:
     desc: "Install git hooks (core.hooksPath -> .githooks)"
+    silent: true
     cmds:
       - git config core.hooksPath .githooks
       - chmod +x .githooks/pre-commit
@@ -119,7 +121,7 @@ tasks:
 
   install-first:
     desc: "Initial installation of Composer and dependencies"
-    silent: false
+    silent: true
     cmds:
     - docker run --rm -v $(pwd)/apps:/var/www -w /var/www $(awk '/www:/ {f=1} f && /image:/ {print $2; exit}' {{.DOCKERCOMPOSEFILE}}) symfony composer install
 
@@ -142,6 +144,7 @@ tasks:
 
   exec:
     desc: "Execute a command in a running container"
+    silent: true
     cmds:
     - test -f apps/.env || cp apps/.env.example apps/.env
     - task: copysql
@@ -154,6 +157,7 @@ tasks:
 
   download-phar:
     desc: "Download various phar files"
+    silent: true
     cmds:
     - task: download:php:tools
       vars:
@@ -161,6 +165,7 @@ tasks:
 
   shell:www:
     desc: "Open a bash shell in the www container"
+    silent: true
     preconditions:
     - sh: docker service ls | grep -q {{.STACK_NAME}}_www
       msg: "Docker service {{.STACK_NAME}}_www is not started. Run 'task deploy' first"
@@ -171,6 +176,7 @@ tasks:
 
   shell:messenger:
     desc: "Open a bash shell in the messenger container"
+    silent: true
     preconditions:
     - sh: docker service ls | grep -q {{.STACK_NAME}}_messenger
       msg: "Docker service {{.STACK_NAME}}_messenger is not started. Run 'task deploy' first"
@@ -184,30 +190,34 @@ tasks:
     silent: true
     vars:
       INTERACTIVE: '{{.INTERACTIVE | default "true"}}'
-    preconditions:
-    - sh: docker service ls | grep -q {{.STACK_NAME}}_www
-      msg: "Docker service {{.STACK_NAME}}_www is not started. Run 'task deploy' first"
     cmds:
-    - task: docker:stack:exec
-      vars:
-        SERVICE_NAME: "www"
-        COMMAND: "{{.COMMAND}}"
-        INTERACTIVE: "{{.INTERACTIVE}}"
+    - |
+      if docker service ls | grep -q {{.STACK_NAME}}_www; then
+        task docker:stack:exec SERVICE_NAME="www" COMMAND="{{.COMMAND}}" INTERACTIVE="{{.INTERACTIVE}}"
+      else
+        if [ "{{.INTERACTIVE}}" = "true" ]; then
+          docker run --rm -it -v $(pwd)/apps:/var/www -w /var/www $(awk '/www:/ {f=1} f && /image:/ {print $2; exit}' {{.DOCKERCOMPOSEFILE}}) bash -lc '{{.COMMAND}}'
+        else
+          docker run --rm -v $(pwd)/apps:/var/www -w /var/www $(awk '/www:/ {f=1} f && /image:/ {print $2; exit}' {{.DOCKERCOMPOSEFILE}}) bash -lc '{{.COMMAND}}'
+        fi
+      fi
 
   cmd:messenger:
     desc: "Execute a command in the Docker container"
     silent: true
     vars:
       INTERACTIVE: '{{.INTERACTIVE | default "true"}}'
-    preconditions:
-    - sh: docker service ls | grep -q {{.STACK_NAME}}_messenger
-      msg: "Docker service {{.STACK_NAME}}_messenger is not started. Run 'task deploy' first"
     cmds:
-    - task: docker:stack:exec
-      vars:
-        SERVICE_NAME: "messenger"
-        COMMAND: "{{.COMMAND}}"
-        INTERACTIVE: "{{.INTERACTIVE}}"
+    - |
+      if docker service ls | grep -q {{.STACK_NAME}}_messenger; then
+        task docker:stack:exec SERVICE_NAME="messenger" COMMAND="{{.COMMAND}}" INTERACTIVE="{{.INTERACTIVE}}"
+      else
+        if [ "{{.INTERACTIVE}}" = "true" ]; then
+          docker run --rm -it -v $(pwd)/apps:/var/www -w /var/www $(awk '/messenger:/ {f=1} f && /image:/ {print $2; exit}' {{.DOCKERCOMPOSEFILE}}) bash -lc '{{.COMMAND}}'
+        else
+          docker run --rm -v $(pwd)/apps:/var/www -w /var/www $(awk '/messenger:/ {f=1} f && /image:/ {print $2; exit}' {{.DOCKERCOMPOSEFILE}}) bash -lc '{{.COMMAND}}'
+        fi
+      fi
 
   symfony:about:
     desc: "Show Symfony information"
@@ -221,9 +231,6 @@ tasks:
     desc: "Execute a Symfony command"
     internal: true
     silent: true
-    preconditions:
-    - sh: docker service ls | grep -q {{.STACK_NAME}}_www
-      msg: "Docker service {{.STACK_NAME}}_www is not started. Run 'task deploy' first"
     vars:
       CMD: '{{.CMD | default ""}}'
       # Disable interactivity in CI/CD environment
@@ -481,15 +488,15 @@ tasks:
     cmds:
     - task: cmd:www
       vars:
-        COMMAND: "bin/phpstan analyse -l {{.LEVEL}}"
+        COMMAND: "php -d memory_limit=-1 bin/phpstan analyse -l {{.LEVEL}} --memory-limit=-1"
 
   lint:twig:
     desc: "Check Twig templates"
     silent: true
     cmds:
-    - task: symfony:console
+    - task: cmd:www
       vars:
-        CMD: "lint:twig templates"
+        COMMAND: "php -d memory_limit=-1 bin/console lint:twig templates"
 
   messenger:stats:
     desc: "Show Messenger statistics"
@@ -626,6 +633,7 @@ tasks:
 
   quality:all:
     desc: "Run all quality checks: linters + tests + static analysis"
+    silent: true
     cmds:
     - echo "🔍 Complete quality checks in progress..."
     - task: lint:all
@@ -637,6 +645,7 @@ tasks:
 
   quality:ci:
     desc: "Quality checks for continuous integration"
+    silent: true
     cmds:
     - echo "🔄 CI quality checks in progress..."
     - task: lint:phpaudit
@@ -890,6 +899,7 @@ tasks:
 
   dockerimage:build:
     desc: "Build Docker image koromerzhin/labstag (VERSION=x.y.z, default latest)"
+    silent: true
     vars:
       VERSION:
         sh: 'echo "${VERSION:-$(jq -r .version package.json)}"'
@@ -902,6 +912,7 @@ tasks:
 
   dockerimage:push:
     desc: "Push Docker image koromerzhin/labstag (VERSION=x.y.z, default latest)"
+    silent: true
     vars:
       VERSION:
         sh: 'echo "${VERSION:-$(jq -r .version package.json)}"'
@@ -914,6 +925,7 @@ tasks:
 
   dockerimage:
     desc: "Build and push both Docker images (VERSION=x.y.z, default latest)"
+    silent: true
     vars:
       VERSION:
         sh: 'echo "${VERSION:-$(jq -r .version package.json)}"'
@@ -935,6 +947,7 @@ tasks:
 
   dockerimage:messenger:build:
     desc: "Build Docker image koromerzhin/labstag messenger (VERSION=x.y.z, default latest)"
+    silent: true
     vars:
       VERSION:
         sh: 'echo "${VERSION:-$(jq -r .version package.json)}"'
@@ -947,6 +960,7 @@ tasks:
 
   dockerimage:messenger:push:
     desc: "Push Docker image koromerzhin/labstag messenger (VERSION=x.y.z, default latest)"
+    silent: true
     vars:
       VERSION:
         sh: 'echo "${VERSION:-$(jq -r .version package.json)}"'
@@ -959,11 +973,13 @@ tasks:
 
   messenger:remove:
     desc: "Remove the labstag messenger service"
+    silent: true
     cmds:
     - docker service rm {{.STACK_NAME}}_messenger || true
 
   messenger:restart:
     desc: "Remove and restart the labstag messenger service"
+    silent: true
     cmds:
     - task: messenger:remove
     - task: deploy
