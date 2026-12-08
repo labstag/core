@@ -69,6 +69,7 @@ class SeasonService
         }
 
         $selectSeason = null;
+        $undeleted    = false;
         foreach ($seasons as $position => $season) {
             if (0 != $position) {
                 $this->seasonRepository->delete($season);
@@ -76,6 +77,7 @@ class SeasonService
             }
 
             if (null != $season->getDeletedAt()) {
+                $undeleted = true;
                 $season->setDeletedAt();
             }
 
@@ -83,7 +85,9 @@ class SeasonService
         }
 
         $this->seasonRepository->save($selectSeason);
-        $this->messageDispatcherService->dispatch(new SeasonMessage($selectSeason->getId()));
+        if ($undeleted) {
+            $this->messageDispatcherService->dispatch(new SeasonMessage($selectSeason->getId()));
+        }
 
         return $selectSeason;
     }

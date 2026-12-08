@@ -51,6 +51,7 @@ class SagaService
         }
 
         $selectSaga = null;
+        $undeleted  = false;
         foreach ($sagas as $position => $saga) {
             if (0 != $position) {
                 $this->sagaRepository->delete($saga);
@@ -58,6 +59,7 @@ class SagaService
             }
 
             if (null != $saga->getDeletedAt()) {
+                $undeleted = true;
                 $saga->setDeletedAt();
             }
 
@@ -65,7 +67,9 @@ class SagaService
         }
 
         $this->sagaRepository->save($selectSaga);
-        $this->messageDispatcherService->dispatch(new SagaMessage($selectSaga->getId()));
+        if ($undeleted) {
+            $this->messageDispatcherService->dispatch(new SagaMessage($selectSaga->getId()));
+        }
 
         return $selectSaga;
     }

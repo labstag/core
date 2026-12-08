@@ -78,6 +78,7 @@ class PersonService
         }
 
         $selectPerson = null;
+        $undeleted    = false;
         foreach ($persons as $position => $person) {
             if (0 != $position) {
                 $this->personRepository->delete($person);
@@ -85,6 +86,7 @@ class PersonService
             }
 
             if (null != $person->getDeletedAt()) {
+                $undeleted = true;
                 $person->setDeletedAt();
             }
 
@@ -92,7 +94,9 @@ class PersonService
         }
 
         $this->personRepository->save($selectPerson);
-        $this->messageDispatcherService->dispatch(new PersonMessage($selectPerson->getId()));
+        if ($undeleted) {
+            $this->messageDispatcherService->dispatch(new PersonMessage($selectPerson->getId()));
+        }
 
         return $selectPerson;
     }

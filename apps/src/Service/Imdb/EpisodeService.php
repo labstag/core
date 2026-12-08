@@ -60,6 +60,7 @@ class EpisodeService
         }
 
         $selectEpisode = null;
+        $undeleted     = false;
         foreach ($episodes as $position => $episode) {
             if (0 != $position) {
                 $this->episodeRepository->delete($episode);
@@ -67,25 +68,15 @@ class EpisodeService
             }
 
             if (null != $episode->getDeletedAt()) {
+                $undeleted = true;
                 $episode->setDeletedAt();
             }
 
             $selectEpisode = $episode;
         }
 
-        if (is_null($selectEpisode)) {
-            $episode = new Episode();
-            $episode->setEnable(true);
-            $episode->setRefseason($season);
-            $episode->setTitle($data['name']);
-            $episode->setNumber($data['episode_number']);
-            $this->episodeRepository->save($episode);
-
-            $selectEpisode = $episode;
-        }
-
         $this->episodeRepository->save($selectEpisode);
-        if (is_null($selectEpisode->getAirDate()) || '' === (string) $selectEpisode->getImg()) {
+        if ($undeleted) {
             $this->messageDispatcherService->dispatch(new EpisodeMessage($selectEpisode->getId()));
         }
 
