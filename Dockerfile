@@ -4,7 +4,8 @@ WORKDIR /var/www
 
 # Install PHP dependencies first for better layer caching
 COPY apps/composer.json apps/composer.lock apps/symfony.lock /var/www/
-COPY apps/vendor/ /var/www/vendor/
+RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader --no-scripts \
+    && composer clear-cache
 
 # Copy only the runtime-relevant parts of apps/
 COPY --chown=www-data:www-data apps/src/ /var/www/src/

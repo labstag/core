@@ -885,10 +885,8 @@ tasks:
     desc: "Initialize Docker image build environment"
     silent: true
     cmds:
-    - task: composer:delete
     - rm -rf apps/*.phar
     - npm run encore:build
-    - task: composer:install:prod
 
   dockerimage:end:
     desc: "Finalize Docker image build environment"

@@ -1,4 +1,5 @@
 apps/supervisord.log*
+apps/vendor
 apps/var/cache
 apps/var/log
 apps/.phpunit.cache
