@@ -25,27 +25,14 @@ jobs:
 
       - name: Install npm dependencies
         run: npm ci
+      
+      - name: Setup Task
+        uses: go-task/setup-task@v1
 
-      - name: Build assets
-        run: npm run encore:build
-        env:
-          NODE_ENV: production
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.5'
-          tools: composer
-
-      - name: Setup environment file
-        run: cp apps/.env.example apps/.env
-
-      - name: Install PHP dependencies (prod)
-        working-directory: apps
-        env:
-          APP_ENV: prod
-          APP_DEBUG: "0"
-        run: composer install --no-dev --optimize-autoloader --no-interaction
+      - name: Install COMPOSER
+        run: |
+            task dockerimage:env:prod
+            task dockerimage:init
 
       - name: Set version from tag
         id: version
@@ -59,14 +46,10 @@ jobs:
 
       - name: Build and push app image
         run: |
-          VERSION="${{ steps.version.outputs.version }}"
-          docker build -f Dockerfile -t "koromerzhin/labstag:${VERSION}" -t koromerzhin/labstag:latest .
-          docker push "koromerzhin/labstag:${VERSION}"
-          docker push koromerzhin/labstag:latest
+          task dockerimage:build VERSION="${{ steps.version.outputs.version }}"
+          task dockerimage:push VERSION="${{ steps.version.outputs.version }}"
 
       - name: Build and push messenger image
         run: |
-          VERSION="${{ steps.version.outputs.version }}"
-          docker build -f Dockerfile.messenger -t "koromerzhin/labstag:${VERSION}-messenger" -t koromerzhin/labstag:latest-messenger .
-          docker push "koromerzhin/labstag:${VERSION}-messenger"
-          docker push koromerzhin/labstag:latest-messenger
+          task dockerimage:build:messenger VERSION="${{ steps.version.outputs.version }}"
+          task dockerimage:push:messenger VERSION="${{ steps.version.outputs.version }}"

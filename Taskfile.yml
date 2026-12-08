@@ -143,12 +143,12 @@ tasks:
   exec:
     desc: "Execute a command in a running container"
     cmds:
-    - task: set-env-ids
+    - test -f apps/.env || cp apps/.env.example apps/.env
     - task: copysql
     - task: getpull-image
     - task: getapacheconf
     - task: deploy
-    - task: waitingg
+    - task: waiting
     - task -d "{{.FOLDERLAMPY}}" sql FILE="mariadb_init/{{.FILESQL}}"
     - task: ls
 
@@ -255,10 +255,20 @@ tasks:
     silent: true
     vars:
       CMD: '{{.CMD | default ""}}'
+      APP_ENV: '{{.APP_ENV | default ""}}'
     cmds:
-    - task: cmd:www
-      vars:
-        COMMAND: "symfony composer {{.CMD}}"
+    - |
+      if docker service ls | grep -q {{.STACK_NAME}}_www; then
+        task cmd:www COMMAND="{{if .APP_ENV}}env APP_ENV={{.APP_ENV}} {{end}}symfony composer {{.CMD}}"
+      else
+        docker run --rm -v $(pwd)/apps:/var/www -w /var/www $(awk '/www:/ {f=1} f && /image:/ {print $2; exit}' {{.DOCKERCOMPOSEFILE}}) bash -lc '{{if .APP_ENV}}APP_ENV={{.APP_ENV}} {{end}}COMPOSER_MEMORY_LIMIT=-1 php -d memory_limit=-1 $(command -v composer) {{.CMD}}'
+      fi
+
+  composer:delete:
+    desc: "Delete Composer dependencies"
+    silent: true
+    cmds:
+    - cmd: docker run --rm -v $(pwd)/apps:/var/www -w /var/www $(awk '/www:/ {f=1} f && /image:/ {print $2; exit}' {{.DOCKERCOMPOSEFILE}}) rm -rf vendor
 
   composer:fund:
     desc: "Show funding links of Composer dependencies"
@@ -344,6 +354,7 @@ tasks:
     desc: "Install Composer dependencies for development"
     silent: true
     cmds:
+    - sed -i "s/^APP_ENV=prod$/APP_ENV=dev/" apps/.env
     - task: composer:exec
       vars:
         CMD: "install --no-progress --prefer-dist --optimize-autoloader"
@@ -352,9 +363,11 @@ tasks:
     desc: "Install Composer dependencies for production"
     silent: true
     cmds:
-    - task: cmd:www
+    - sed -i "s/^APP_ENV=dev$/APP_ENV=prod/" apps/.env
+    - task: composer:exec
       vars:
-        COMMAND: "env APP_ENV=prod symfony composer install --no-progress --prefer-dist --optimize-autoloader --no-dev"
+        CMD: "install --no-progress --prefer-dist --optimize-autoloader --no-dev"
+        APP_ENV: "prod"
 
   ecs-check:
     desc: "Check code with PHP CS Fixer"
@@ -631,6 +644,7 @@ tasks:
     desc: "Automatically fix code issues"
     silent: true
     cmds:
+    - task: composer:install:dev
     - npm run eslint:fix
     - npm run lint:stylelint:fix
     - task: ecs-fix
@@ -691,23 +705,6 @@ tasks:
     cmds:
     - task: doctrine:fixtures
     - task: star:add
-
-  set-env-ids:
-    desc: "Update UID/GID in .env file"
-    silent: true
-    cmds:
-    - |
-      if ! grep -q "UID=" .env; then
-        echo "UID=$(id -u)" >> .env
-      else
-        sed -i "s/UID=.*/UID=$(id -u)/" .env
-      fi
-    - |
-      if ! grep -q "GID=" .env; then
-        echo "GID=$(id -g)" >> .env
-      else
-        sed -i "s/GID=.*/GID=$(id -g)/" .env
-      fi
 
   # =====================================
   # TÂCHES DE TESTS (DOCKER ONLY)
@@ -869,25 +866,44 @@ tasks:
     cmds:
     - docker stack rm {{.STACK_NAME}}
 
-  docker:image:build:
+  dockerimage:env:prod:
+    desc: "Configure apps/.env for production"
+    silent: true
+    cmds:
+    - test -f apps/.env || cp apps/.env.example apps/.env
+    - |
+      SECRET=$(openssl rand -hex 16)
+      sed -i "s/^APP_SECRET=.*/APP_SECRET=${SECRET}/" apps/.env
+
+  dockerimage:init:
+    desc: "Initialize Docker image build environment"
+    silent: true
+    cmds:
+    - task: composer:delete
+    - rm -rf apps/*.phar
+    - npm run encore:build
+    - task: composer:install:prod
+
+  dockerimage:end:
+    desc: "Finalize Docker image build environment"
+    silent: true
+    cmds:
+    - task: composer:delete
+    - task: composer:install:dev
+
+  dockerimage:build:
     desc: "Build Docker image koromerzhin/labstag (VERSION=x.y.z, default latest)"
     vars:
       VERSION:
         sh: 'echo "${VERSION:-$(jq -r .version package.json)}"'
     cmds:
-    - rm -rf apps/vendor
-    - rm -rf apps/*.phar
-    - npm run encore:build
-    - task: composer:install:prod
     - docker build -f Dockerfile -t koromerzhin/labstag:{{.VERSION}} .
     - |
       if [ "{{.VERSION}}" != "latest" ]; then
         docker tag koromerzhin/labstag:{{.VERSION}} koromerzhin/labstag:latest
       fi
-    - rm -rf apps/vendor
-    - task: composer:install:dev
 
-  docker:image:push:
+  dockerimage:push:
     desc: "Push Docker image koromerzhin/labstag (VERSION=x.y.z, default latest)"
     vars:
       VERSION:
@@ -899,26 +915,29 @@ tasks:
         docker push koromerzhin/labstag:latest
       fi
 
-  docker:image:
+  dockerimage:
     desc: "Build and push both Docker images (VERSION=x.y.z, default latest)"
     vars:
       VERSION:
         sh: 'echo "${VERSION:-$(jq -r .version package.json)}"'
     cmds:
-    - task: docker:image:build
+    - task: dockerimage:env:prod
+    - task: dockerimage:init
+    - task: dockerimage:build
       vars:
         VERSION: "{{.VERSION}}"
-    - task: docker:image:push
+    - task: dockerimage:push
       vars:
         VERSION: "{{.VERSION}}"
-    - task: docker:image:messenger:build
+    - task: dockerimage:messenger:build
       vars:
         VERSION: "{{.VERSION}}"
-    - task: docker:image:messenger:push
+    - task: dockerimage:messenger:push
       vars:
         VERSION: "{{.VERSION}}"
+    - task: dockerimage:end
 
-  docker:image:messenger:build:
+  dockerimage:messenger:build:
     desc: "Build Docker image koromerzhin/labstag messenger (VERSION=x.y.z, default latest)"
     vars:
       VERSION:
@@ -930,7 +949,7 @@ tasks:
         docker tag koromerzhin/labstag:{{.VERSION}}-messenger koromerzhin/labstag:latest-messenger
       fi
 
-  docker:image:messenger:push:
+  dockerimage:messenger:push:
     desc: "Push Docker image koromerzhin/labstag messenger (VERSION=x.y.z, default latest)"
     vars:
       VERSION:
