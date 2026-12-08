@@ -189,7 +189,7 @@ tasks:
     desc: "Execute a command in the Docker container"
     silent: true
     vars:
-      INTERACTIVE: '{{.INTERACTIVE | default "true"}}'
+      INTERACTIVE: '{{.INTERACTIVE | default "false"}}'
     cmds:
     - |
       if docker service ls | grep -q {{.STACK_NAME}}_www; then
@@ -206,7 +206,7 @@ tasks:
     desc: "Execute a command in the Docker container"
     silent: true
     vars:
-      INTERACTIVE: '{{.INTERACTIVE | default "true"}}'
+      INTERACTIVE: '{{.INTERACTIVE | default "false"}}'
     cmds:
     - |
       if docker service ls | grep -q {{.STACK_NAME}}_messenger; then
