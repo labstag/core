@@ -48,15 +48,8 @@ class MessengerCrudController extends CrudControllerAbstract
         $bodyField = TextField::new('body', new TranslatableMessage('Body'));
         if (Crud::PAGE_INDEX === $pageName) {
             $bodyField->formatValue(
-                static function (?string $value): string {
-                    $formatted = self::formatMessengerBody($value);
-                    if ('' === $formatted) {
-                        return '';
-                    }
-
-                    return strtok($formatted, "\n") ?: $formatted;
-                }
-            );
+                static fn (?string $value): string => self::formatMessengerBody($value)
+            )->setMaxLength(100000)->setTemplatePath('admin/field/messenger_body_index.html.twig');
         } else {
             $bodyField->renderAsHtml()->formatValue(
                 static fn (?string $value): string => nl2br(
