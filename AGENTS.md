@@ -4,7 +4,7 @@
 
 - Always use Git Flow (feature/develop/release/hotfix). Never commit or merge to `main` without explicit user authorization.
 - All user-facing strings in Twig templates must be translation keys (`|trans`); add entries to `apps/translations/messages.fr.xlf`.
-- `task fix:all` et `task lint:all` sont lancés automatiquement par le pre-commit (`.githooks/pre-commit`) ; ne pas les relancer manuellement sauf besoin.
+- Le pre-commit (`.githooks/pre-commit`) lance des checks ciblés selon les fichiers stagés (front/PHP/Twig/YAML/MD/actions/Docker) ; lancer `task fix:all` ou `task lint:all` manuellement seulement si besoin.
 - Toujours répondre en français à l'utilisateur.
 
 Symfony 8.1 application (`apps/`) plus a Webpack Encore frontend (root `assets/`). PHP code lives in `apps/src` (PSR-4 `Labstag\`); tests in `apps/tests` (PSR-4 `Labstag\Tests\`).

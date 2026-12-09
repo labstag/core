@@ -1,7 +1,41 @@
 #!/bin/sh
 set -e
 cd "$(git rev-parse --show-toplevel)"
-echo "pre-commit: task fix:all..."
-task fix:all
-echo "pre-commit: task lint:all..."
-task lint:all
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$staged" ] && exit 0
+
+run() { echo "pre-commit: $*"; "$@"; }
+
+# Front
+if echo "$staged" | grep -qE '^(assets/|package\.json|eslint|stylelint)'; then
+  run npm run eslint
+  run npm run lint:stylelint
+fi
+
+# PHP / Twig / Symfony
+if echo "$staged" | grep -qE '^(apps/(src|tests|templates|config|migrations)/|apps/composer\.(json|lock))|\.php$|\.twig$'; then
+  run task lint:twig
+  run task lint:container
+  run task lint:phpaudit
+fi
+
+# YAML
+if echo "$staged" | grep -qE '\.ya?ml$'; then
+  run task lint:yml IGNORE_DIR="lampy,taskfiles,apps/vendor"
+fi
+
+# Markdown
+if echo "$staged" | grep -qE '\.md$'; then
+  run task lint:md IGNORE_DIR="lampy,taskfiles" CONFIG=".markdownlint.json"
+fi
+
+# GitHub Actions
+if echo "$staged" | grep -qE '^\.github/workflows/'; then
+  run task lint:action
+fi
+
+# Docker
+if echo "$staged" | grep -qE '^(Dockerfile|docker-compose.*\.yml$|\.dockerignore$)'; then
+  run task lint:docker DOCKERCOMPOSEFILE="docker-compose-lampy.yml"
+fi
