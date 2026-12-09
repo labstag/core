@@ -9,12 +9,13 @@ use Labstag\Repository\ConfigurationRepository;
 use Labstag\Service\ConfigurationService;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 final class ConfigurationServiceTest extends TestCase
 {
 
-    private ConfigurationRepository $repository;
+    private ConfigurationRepository&Stub $repository;
 
     private ConfigurationService $service;
 

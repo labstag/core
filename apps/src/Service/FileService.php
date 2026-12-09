@@ -55,7 +55,7 @@ class FileService
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array<int, array<string, mixed>>
      */
     public function getFilesByAdapter(string $type, string $file = ''): array
     {

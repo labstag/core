@@ -43,7 +43,7 @@ class PageData extends HomeData implements DataInterface
     }
 
     /**
-     * @return array<int, string>
+     * @return list<class-string>
      */
     #[Override]
     public function getShortCodes(): array

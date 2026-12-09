@@ -16,7 +16,7 @@ class GeocodeService
     }
 
     /**
-     * @return mixed[]
+     * @return list<string>
      */
     public function csv(string $country): array
     {
@@ -42,15 +42,26 @@ class GeocodeService
         $csv     = str_getcsv($content, "\n", escape: '\\');
         $zipArchive->close();
 
-        return $csv;
+        /** @var list<string> $lines */
+        $lines = [];
+        foreach ($csv as $line) {
+            if (is_string($line) && '' !== $line) {
+                $lines[] = $line;
+            }
+        }
+
+        return $lines;
     }
 
     /**
-     * @param mixed[] $csv
-     * @return mixed[]
+     * @param list<string> $csv
+     * @return list<list<string>>
      */
     public function tables(array $csv): array
     {
-        return array_map(fn ($line): array => str_getcsv((string) $line, "\t", escape: '\\'), $csv);
+        return array_map(
+            static fn (string $line): array => str_getcsv($line, "\t", escape: '\\'),
+            $csv
+        );
     }
 }

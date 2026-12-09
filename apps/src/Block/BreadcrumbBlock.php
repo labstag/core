@@ -78,19 +78,21 @@ class BreadcrumbBlock extends BlockAbstract
     public function getJsonLd($urls): string|false
     {
         try {
-            $breadcrumbList  = Schema::breadcrumbList();
-            $breadcrumbs     = [];
+            $breadcrumbList = Schema::breadcrumbList();
+            $breadcrumbs    = [];
             foreach ($urls as $position => $data) {
                 $item = Schema::listItem();
                 $item->position($position + 1);
                 $item->name($data['title']);
                 $item->item(
-                    $this->router->generate(
-                        'front',
-                        [
-                            'slug' => $data['url'],
-                        ],
-                        0
+                    Schema::webPage()->url(
+                        $this->router->generate(
+                            'front',
+                            [
+                                'slug' => $data['url'],
+                            ],
+                            0
+                        )
                     )
                 );
                 $breadcrumbs[] = $item;

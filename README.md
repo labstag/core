@@ -1,6 +1,6 @@
 # @labstag/core
 
-![Version](https://img.shields.io/badge/version-1.13.4-blue.svg?cacheSeconds=2592000)
+![Version](https://img.shields.io/badge/version-1.14.7-blue.svg?cacheSeconds=2592000)
 ![Documentation](https://img.shields.io/badge/documentation-yes-brightgreen.svg)
 [![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/labstag/core/graphs/commit-activity)
 ![Continuous Integration](https://github.com/labstag/core/workflows/CI%20Pipeline/badge.svg?branch=develop)
@@ -69,9 +69,9 @@ npm run encore:build
 
 ```sh
 task lint:all
-task quality:all          # lint + tests + phpstan niveau 5
-task quality:ci           # phpaudit + tests unitaires + phpstan niveau 8
-task phpstan LEVEL=5
+task quality:all          # lint + tests + phpstan
+task quality:ci           # phpaudit + tests unitaires + phpstan
+task phpstan              # niveau par défaut: 5 (config apps/phpstan.neon)
 task fix:all
 npm run eslint
 npm run lint:stylelint

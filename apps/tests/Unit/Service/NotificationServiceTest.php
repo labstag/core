@@ -13,14 +13,15 @@ use Labstag\Service\ConfigurationService;
 use Labstag\Service\NotificationService;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 final class NotificationServiceTest extends TestCase
 {
 
-    private ConfigurationService $config;
+    private ConfigurationService&Stub $config;
 
-    private EntityManagerInterface $em;
+    private EntityManagerInterface&Stub $em;
 
     private NotificationService $service;
 

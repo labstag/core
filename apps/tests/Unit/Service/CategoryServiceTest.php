@@ -11,14 +11,15 @@ use Labstag\Repository\CategoryRepository;
 use Labstag\Service\CategoryService;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 final class CategoryServiceTest extends TestCase
 {
 
-    private EntityManagerInterface $em;
+    private EntityManagerInterface&Stub $em;
 
-    private CategoryRepository $repository;
+    private CategoryRepository&Stub $repository;
 
     private CategoryService $service;
 

@@ -18,7 +18,11 @@ final class GeocodeMessageHandler
 
     public function __invoke(GeocodeMessage $geocodeMessage): void
     {
-        $data    = $geocodeMessage->getData();
+        $data = $geocodeMessage->getData();
+        if (count($data) < 12) {
+            return;
+        }
+
         $geocode = $this->geoCodeRepository->findOneBy(
             [
                 'countryCode'   => $data[0],

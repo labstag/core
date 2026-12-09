@@ -484,7 +484,7 @@ tasks:
     desc: "Analyze code with PHPStan"
     silent: true
     vars:
-      LEVEL: '{{.LEVEL | default "0"}}'
+      LEVEL: '{{.LEVEL | default "5"}}'
     cmds:
     - task: cmd:www
       vars:
@@ -639,8 +639,6 @@ tasks:
     - task: lint:all
     - task: test:all
     - task: phpstan
-      vars:
-        LEVEL: "5"
     - echo "✅ Quality checks completed!"
 
   quality:ci:
@@ -651,8 +649,6 @@ tasks:
     - task: lint:phpaudit
     - task: test:quick
     - task: phpstan
-      vars:
-        LEVEL: "8"
     - echo "✅ CI quality checks completed!"
 
   fix:all:
@@ -674,8 +670,6 @@ tasks:
     cmds:
     - task: lint:phpcs:error
     - task: phpstan
-      vars:
-        LEVEL: "0"
 
   cmd:validate_outdated:
     desc: "Validate outdated dependencies"

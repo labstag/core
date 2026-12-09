@@ -27,7 +27,7 @@ $configure->withPaths(
         __DIR__ . '/tests',
     ]
 );
-$configure->withPhpSets(php84: true);
+$configure->withPhpSets(php85: true);
 $configure->withAttributesSets(
     symfony: true,
 );

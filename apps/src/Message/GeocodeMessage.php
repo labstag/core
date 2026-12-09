@@ -7,17 +7,17 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('async')]
 final class GeocodeMessage
 {
+    /**
+     * @param list<string> $data
+     */
     public function __construct(
-        /**
-         * @var array<string, mixed>
-         */
         private array $data,
     )
     {
     }
 
     /**
-     * @return array<string, mixed>
+     * @return list<string>
      */
     public function getData(): array
     {

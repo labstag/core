@@ -57,9 +57,9 @@ abstract class DataAbstract
     }
 
     /**
-     * @return array<string, mixed>
+     * @return list<class-string>
      */
-    public function getShortcodes(): array
+    public function getShortCodes(): array
     {
         return [];
     }

@@ -65,9 +65,9 @@ Single test:
 Lint / quality:
 
 - `task lint:all`
-- `task quality:all` (lint + tests + phpstan level 5)
-- `task quality:ci` (phpaudit + unit tests + phpstan level 8)
-- `task phpstan LEVEL=5`
+- `task quality:all` (lint + tests + phpstan)
+- `task quality:ci` (phpaudit + unit tests + phpstan)
+- `task phpstan` (niveau par défaut: 5, défini dans `apps/phpstan.neon`)
 - `npm run eslint` / `npm run lint:stylelint`
 - `task fix:all`
 

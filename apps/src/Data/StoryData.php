@@ -62,6 +62,9 @@ class StoryData extends PageData implements DataInterface
         return $creativeWorkSeries;
     }
 
+    /**
+     * @return list<class-string>
+     */
     #[Override]
     public function getShortCodes(): array
     {

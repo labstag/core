@@ -19,7 +19,7 @@
         <server name="APP_ENV" value="test" force="true" />
         <server name="SHELL_VERBOSITY" value="-1" />
         <server name="SYMFONY_PHPUNIT_REMOVE" value="" />
-        <server name="SYMFONY_PHPUNIT_VERSION" value="12.4" />
+        <server name="SYMFONY_PHPUNIT_VERSION" value="13.4" />
         <server name="DATABASE_URL" value="sqlite:///%kernel.project_dir%/var/test.db" force="true" />
         <server name="KERNEL_CLASS" value="Labstag\Kernel" force="true" />
     </php>

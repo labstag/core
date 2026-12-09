@@ -40,7 +40,7 @@ class PersonService
                 continue;
             }
 
-            foreach ($credits ?? [] as $credit) {
+            foreach ($credits as $credit) {
                 $person           = $this->getPerson($credit);
                 $row              = $credit;
                 $row['personId']  = $person->getId();
