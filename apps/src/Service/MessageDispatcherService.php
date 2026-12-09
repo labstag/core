@@ -145,7 +145,12 @@ class MessageDispatcherService
                 if (is_scalar($value) || null === $value) {
                     $params[] = '%' . $value . '%';
                     $sql      .= ' AND body LIKE ?';
+
+                    continue;
                 }
+
+                $params[] = '%' . serialize($value) . '%';
+                $sql      .= ' AND body LIKE ?';
             }
 
             $count = $connection->fetchOne($sql, $params);

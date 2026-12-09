@@ -26,6 +26,10 @@ final class ImportMessageHandler
         $type       = $importMessage->getType();
         $data       = $importMessage->getData();
         $file       = $this->fileService->getFileInAdapter('private', $fileName);
+        if (null === $file) {
+            return;
+        }
+
         $fileFormat = $this->detectFileFormat($file);
 
         match ($fileFormat) {
@@ -78,17 +82,8 @@ final class ImportMessageHandler
         };
 
         $rows   = $this->fileService->getimportCsvFile($path, $delimiter);
-        $newrow = $rows;
-        if (isset($rows[0]['Nom'])) {
-            $newrow = [];
-            foreach ($rows as $row) {
-                $newrow[$row['Nom']] = $row;
-            }
-        }
-
         foreach ($rows as $row) {
             $message = $this->createMessage($type, $row, $data);
-
             if (!is_null($message)) {
                 $this->messageDispatcherService->dispatch($message);
             }
@@ -101,12 +96,7 @@ final class ImportMessageHandler
     private function importXmlFile(string $path, array $data, string $type): void
     {
         $rows   = $this->fileService->getimportXmlFile($path);
-        $newrow = [];
         foreach ($rows as $row) {
-            $newrow[$row['name']] = $row;
-        }
-
-        foreach ($newrow as $row) {
             $message = $this->createMessage($type, $row, $data);
 
             if (!is_null($message)) {
