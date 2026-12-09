@@ -47,10 +47,10 @@ jobs:
 
       - name: Build and push app image
         run: |
-          task dockerimage:build VERSION="${{ steps.version.outputs.version }}"
-          task dockerimage:push VERSION="${{ steps.version.outputs.version }}"
+          task dockerimage:www:build VERSION="${{ steps.version.outputs.version }}"
+          task dockerimage:www:push VERSION="${{ steps.version.outputs.version }}"
 
       - name: Build and push messenger image
         run: |
-          task dockerimage:build:messenger VERSION="${{ steps.version.outputs.version }}"
-          task dockerimage:push:messenger VERSION="${{ steps.version.outputs.version }}"
+          task dockerimage:messenger:build VERSION="${{ steps.version.outputs.version }}"
+          task dockerimage:messenger:push VERSION="${{ steps.version.outputs.version }}"

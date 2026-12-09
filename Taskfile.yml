@@ -897,7 +897,7 @@ tasks:
     - rm -rf apps/*.phar
     - npm run encore:build
 
-  dockerimage:build:
+  dockerimage:www:build:
     desc: "Build Docker image koromerzhin/labstag (VERSION=x.y.z, default latest)"
     silent: true
     vars:
@@ -910,7 +910,7 @@ tasks:
         docker tag koromerzhin/labstag:{{.VERSION}} koromerzhin/labstag:latest
       fi
 
-  dockerimage:push:
+  dockerimage:www:push:
     desc: "Push Docker image koromerzhin/labstag (VERSION=x.y.z, default latest)"
     silent: true
     vars:
@@ -932,10 +932,10 @@ tasks:
     cmds:
     - task: dockerimage:env:prod
     - task: dockerimage:init
-    - task: dockerimage:build
+    - task: dockerimage:www:build
       vars:
         VERSION: "{{.VERSION}}"
-    - task: dockerimage:push
+    - task: dockerimage:www:push
       vars:
         VERSION: "{{.VERSION}}"
     - task: dockerimage:messenger:build
