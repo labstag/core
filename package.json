@@ -51,7 +51,7 @@
     "postcss-discard-comments": "7.0.*",
     "postcss-loader": "8.2.*",
     "regenerator-runtime": "0.14.*",
-    "release-it": "19.2.*",
+    "release-it": "21.2.*",
     "sass": "1.108.*",
     "sass-loader": "16.0.*",
     "stylelint": "16.26.*",
