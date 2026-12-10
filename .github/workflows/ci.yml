@@ -1,102 +1,137 @@
 name: CI Pipeline
+
 on:
   push:
     branches:
       - '**'
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  security:
+  audit:
+    name: Audit dépendances
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
+
       - name: npm audit
         run: npm audit --audit-level=high || true
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
-      - name: composer audit
-        run: cd apps && composer audit || true
+          extensions: ctype, iconv, pdo_sqlite, intl, mbstring, xml, zip, gd
+          tools: composer:v2
+          coverage: none
 
-  lint:
+      - name: composer audit
+        working-directory: apps
+        run: composer audit || true
+
+  lint-front:
+    name: Lint front
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    env:
-      DOCKER_INTERACTIVE: false
     steps:
-      # === SETUP PHASE ===
       - name: Checkout
         uses: actions/checkout@v5
-        with:
-          submodules: recursive
 
-      - name: Setup Docker Compose
-        uses: docker/setup-compose-action@v1
-      
-      - name: Setup Task
-        uses: go-task/setup-task@v1
-      
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
           cache-dependency-path: 'package-lock.json'
-      
-      - name: Repository lampy
-        uses: actions/checkout@v5
-        with:
-          submodules: recursive
-          repository: koromerzhin/lampy
-          ref: '4.4.0'
-          path: lampy
-
-      - name: Setup cache
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: ${{ runner.os }}-node-
 
       - name: Install dependencies
-        run: |
-            if [ ! -d node_modules ]; then
-                npm install
-            fi
-      
-      - name: Setup environment files
-        run: |
-          cp apps/.env.example apps/.env
-          cp .env.example .env
-      
-      - name: Setup database and infrastructure
-        run: |
-          task copysql
-          cd lampy && task lampy:exec
-      
-      - name: Deploy containers
-        run: |
-          task set-env-ids
-          task getpull-image
-          task install-first
-          task deploy
-          task waiting
+        run: npm ci
 
-  launch:
+      - name: ESLint
+        run: npm run eslint
+
+      - name: Stylelint
+        run: npm run lint:stylelint
+
+  quality:
+    name: Qualité PHP (PHPStan + PHPUnit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: ctype, iconv, pdo_sqlite, intl, mbstring, xml, zip, gd
+          tools: composer:v2
+          coverage: none
+
+      - name: Get composer cache directory
+        id: composer-cache
+        working-directory: apps
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache composer
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('apps/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Setup environment file
+        run: cp apps/.env.example apps/.env
+
+      - name: Install PHP dependencies
+        working-directory: apps
+        run: composer install --prefer-dist --no-progress --no-interaction --no-scripts
+
+      - name: Prepare test database
+        working-directory: apps
+        env:
+          APP_ENV: test
+          DATABASE_URL: "sqlite:///%kernel.project_dir%/var/test.db"
+        run: |
+          mkdir -p var
+          rm -f var/test.db
+          php bin/console doctrine:schema:update --env=test --force
+          php bin/console doctrine:fixtures:load --env=test --no-interaction
+
+      - name: PHPStan
+        working-directory: apps
+        env:
+          APP_ENV: test
+          DATABASE_URL: "sqlite:///%kernel.project_dir%/var/test.db"
+        run: php -d memory_limit=-1 bin/phpstan analyse -l 5 --memory-limit=-1
+
+      - name: PHPUnit (unit)
+        working-directory: apps
+        run: php bin/phpunit --testsuite=unit --colors=always
+
+      - name: PHPUnit (integration)
+        working-directory: apps
+        run: php bin/phpunit --testsuite=integration --colors=always
+
+  e2e:
+    name: Build + Cypress
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    needs: lint
+    needs: quality
     env:
       DOCKER_INTERACTIVE: false
     steps:
-      # === SETUP PHASE ===
       - name: Checkout
         uses: actions/checkout@v5
         with:
@@ -104,17 +139,17 @@ jobs:
 
       - name: Setup Docker Compose
         uses: docker/setup-compose-action@v1
-      
+
       - name: Setup Task
         uses: go-task/setup-task@v1
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
           cache-dependency-path: 'package-lock.json'
-      
+
       - name: Repository lampy
         uses: actions/checkout@v5
         with:
@@ -132,25 +167,25 @@ jobs:
 
       - name: Install dependencies
         run: |
-            if [ ! -d node_modules ]; then
-                npm install
-            fi
-      
+          if [ ! -d node_modules ]; then
+            npm install
+          fi
+
       - name: Build assets
         run: npm run encore:build
         env:
           NODE_ENV: production
-      
+
       - name: Setup environment files
         run: |
           cp apps/.env.example apps/.env
           cp .env.example .env
-      
+
       - name: Setup database and infrastructure
         run: |
           task copysql
           cd lampy && task lampy:exec
-      
+
       - name: Deploy containers
         run: |
           task set-env-ids
@@ -158,7 +193,7 @@ jobs:
           task install-first
           task deploy
           task waiting
-      
+
       - name: Setup PHP tools and permissions
         run: |
           task download-phar
@@ -166,19 +201,20 @@ jobs:
           sudo chown -R $USER:$USER ./apps
           sudo chmod -R 755 ./apps
           task symfony:about
+
       - name: Prepare application
         run: |
           sudo chown -R $USER:$USER ./apps/public
           sudo chmod -R 755 ./apps/public
           task assets
-      
+
       - name: Database setup
         run: |
           task doctrine:migrate
           task doctrine:schema:update
           task doctrine:schema:validate
           task doctrine:fixtures
-      
+
       - name: Run Cypress tests
         uses: cypress-io/github-action@v6
         continue-on-error: true
@@ -191,14 +227,13 @@ jobs:
         env:
           CYPRESS_CACHE_FOLDER: ~/.cache/Cypress
           CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
-      
+
       - name: Docker stack stop
         if: always()
         run: |
           docker stack rm labstag
           docker stack rm lampy
-      
-      # === ARTIFACTS PHASE ===
+
       - name: Archive test results
         uses: actions/upload-artifact@v4
         if: always()
