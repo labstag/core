@@ -42,7 +42,7 @@
     "cypress": "15.21.*",
     "dotenv": "18.0.*",
     "dotenv-webpack": "9.0.*",
-    "eslint": "9.39.*",
+    "eslint": "10.16.*",
     "favicons": "^7.3.1",
     "favicons-webpack-plugin": "6.0.*",
     "file-loader": "6.2.*",
