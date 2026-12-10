@@ -76,7 +76,7 @@ final class ImportMessageHandler
     {
         $delimiter = match ($type) {
             'game'  => ',',
-            'serie' => ';',
+            'serie' => ',',
             'movie' => ';',
             default => ',',
         };
