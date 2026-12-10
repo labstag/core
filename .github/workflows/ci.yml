@@ -26,7 +26,7 @@ jobs:
           cache: 'npm'
 
       - name: npm audit
-        run: npm audit --audit-level=high || true
+        run: npm audit --audit-level=high
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -38,7 +38,7 @@ jobs:
 
       - name: composer audit
         working-directory: apps
-        run: composer audit || true
+        run: composer audit
 
   lint-front:
     name: Lint front
@@ -109,12 +109,23 @@ jobs:
           php bin/console doctrine:schema:update --env=test --force
           php bin/console doctrine:fixtures:load --env=test --no-interaction
 
+      - name: Validate Doctrine schema
+        working-directory: apps
+        env:
+          APP_ENV: test
+          DATABASE_URL: "sqlite:///%kernel.project_dir%/var/test.db"
+        run: php bin/console doctrine:schema:validate --env=test --skip-sync
+
       - name: PHPStan
         working-directory: apps
         env:
           APP_ENV: test
           DATABASE_URL: "sqlite:///%kernel.project_dir%/var/test.db"
-        run: php -d memory_limit=-1 bin/phpstan analyse -l 5 --memory-limit=-1
+        run: php -d memory_limit=-1 bin/phpstan analyse --memory-limit=-1
+
+      - name: Rector (dry-run)
+        working-directory: apps
+        run: composer rector-dry
 
       - name: PHPUnit (unit)
         working-directory: apps
