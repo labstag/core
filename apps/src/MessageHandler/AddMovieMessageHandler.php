@@ -24,6 +24,10 @@ final class AddMovieMessageHandler
         $data = $addMovieMessage->getData();
 
         $imdb  = trim((string) ($data['ID IMDb'] ?? ''));
+        if (empty($imdb)) {
+            return;
+        }
+
         $movie = $this->movieRepository->findOneBy(
             ['imdb' => $imdb]
         );
@@ -40,9 +44,9 @@ final class AddMovieMessageHandler
         $movie->setAdult(false);
         $movie->setImdb($imdb);
 
-        $tmdb       = (string) $data['ID TMDB'];
-        $duration   = empty($data['Durée']) ? null : (int) $data['Durée'];
-        $title      = trim((string) $data['Titre']);
+        $tmdb     = trim((string) ($data['ID TMDB'] ?? ''));
+        $duration = empty($data['Durée']) ? null : (int) $data['Durée'];
+        $title    = trim((string) ($data['Titre'] ?? ''));
         $movie->setTmdb($tmdb);
         $movie->setDuration($duration);
         $movie->setTitle($title);

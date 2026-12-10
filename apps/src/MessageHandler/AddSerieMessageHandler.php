@@ -45,8 +45,8 @@ final class AddSerieMessageHandler
         $serie->setAdult(false);
         $serie->setImdb($imdb);
 
-        $tmdb       = (string) $data['tmdbId'];
-        $title      = trim((string) $data['Title']);
+        $tmdb  = trim((string) ($data['tmdbId'] ?? ''));
+        $title = trim((string) ($data['Title'] ?? ''));
         $serie->setTmdb($tmdb);
         $serie->setTitle($title);
         $serie->setFile(true);
