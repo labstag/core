@@ -146,7 +146,6 @@ tasks:
     desc: "Execute a command in a running container"
     silent: true
     cmds:
-    - test -f apps/.env || cp apps/.env.example apps/.env
     - task: copysql
     - task: getpull-image
     - task: getapacheconf
@@ -367,7 +366,6 @@ tasks:
     desc: "Install Composer dependencies for development"
     silent: true
     cmds:
-    - sed -i "s/^APP_ENV=prod$/APP_ENV=dev/" apps/.env
     - task: composer:exec
       vars:
         CMD: "install --no-progress --prefer-dist --optimize-autoloader"
@@ -376,7 +374,6 @@ tasks:
     desc: "Install Composer dependencies for production"
     silent: true
     cmds:
-    - sed -i "s/^APP_ENV=dev$/APP_ENV=prod/" apps/.env
     - task: composer:exec
       vars:
         CMD: "install --no-progress --prefer-dist --optimize-autoloader --no-dev"
@@ -876,13 +873,10 @@ tasks:
     - docker stack rm {{.STACK_NAME}}
 
   dockerimage:env:prod:
-    desc: "Configure apps/.env for production"
+    desc: "No-op (env provided by Docker)"
     silent: true
     cmds:
-    - test -f apps/.env || cp apps/.env.example apps/.env
-    - |
-      SECRET=$(openssl rand -hex 16)
-      sed -i "s/^APP_SECRET=.*/APP_SECRET=${SECRET}/" apps/.env
+    - echo "APP_SECRET is provided by Docker environment"
 
   dockerimage:init:
     desc: "Initialize Docker image build environment"

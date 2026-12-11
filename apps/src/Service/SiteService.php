@@ -11,6 +11,12 @@ use Symfony\Component\Security\Core\User\UserInterface;
 
 class SiteService
 {
+
+    /**
+     * @var array<string, mixed>|null|false
+     */
+    private array|false|null $favicon = false;
+
     public function __construct(
         #[AutowireIterator('labstag.datas')]
         private iterable $datas,
@@ -52,9 +58,13 @@ class SiteService
      */
     public function getFileFavicon(): ?array
     {
-        $favicon = $this->getFavicon('favicon.ico');
+        if (false !== $this->favicon) {
+            return $this->favicon;
+        }
 
-        return $favicon ?? $this->getFavicon('favicon');
+        $this->favicon = $this->getFavicon('favicon.ico') ?? $this->getFavicon('favicon');
+
+        return $this->favicon;
     }
 
     public function getTitleMeta(object $entity): ?string
@@ -104,9 +114,17 @@ class SiteService
      */
     private function getFavicon(string $type): ?array
     {
-        $info = null;
         $file = $this->fileService->getFileInAdapter('assets', 'manifest.json');
-        $json = json_decode(file_get_contents($file), true);
+        if (null === $file || !is_file($file)) {
+            return null;
+        }
+
+        $json = json_decode((string) file_get_contents($file), true);
+        if (!is_array($json)) {
+            return null;
+        }
+
+        $info = null;
         foreach ($json as $title => $file) {
             $info = null;
             if (0 === substr_count((string) $title, $type)) {

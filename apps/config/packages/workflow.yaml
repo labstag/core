@@ -2,28 +2,28 @@ framework:
   workflows:
     chapter:
       type: 'workflow'
-      audit_trail:
-        enabled: true
-      marking_store:
+      audit_trail: &content_audit
+        enabled: "%kernel.debug%"
+      marking_store: &content_marking
         type: 'method'
         property: 'state'
       supports:
-      - Labstag\Entity\Chapter
-      initial_marking: start
-      places:
-      - start
-      - draft
-      - rereading
-      - published
-      - rejected
-      transitions:
+        - Labstag\Entity\Chapter
+      initial_marking: &content_initial start
+      places: &content_places
+        - start
+        - draft
+        - rereading
+        - published
+        - rejected
+      transitions: &content_transitions
         submit:
           from: start
           to: draft
         reread:
           from: draft
           to: rereading
-        correct:
+        fix:
           from: rereading
           to: draft
         publish:
@@ -34,164 +34,49 @@ framework:
           to: rejected
     edito:
       type: 'workflow'
-      audit_trail:
-        enabled: "%kernel.debug%"
-      marking_store:
-        type: 'method'
-        property: 'state'
+      audit_trail: *content_audit
+      marking_store: *content_marking
       supports:
-      - Labstag\Entity\Edito
-      initial_marking: start
-      places:
-      - start
-      - draft
-      - rereading
-      - published
-      - rejected
-      transitions:
-        submit:
-          from: start
-          to: draft
-        reread:
-          from: draft
-          to: rereading
-        fix:
-          from: rereading
-          to: draft
-        publish:
-          from: rereading
-          to: published
-        reject:
-          from: rereading
-          to: rejected
+        - Labstag\Entity\Edito
+      initial_marking: *content_initial
+      places: *content_places
+      transitions: *content_transitions
     story:
       type: 'workflow'
-      audit_trail:
-        enabled: "%kernel.debug%"
-      marking_store:
-        type: 'method'
-        property: 'state'
+      audit_trail: *content_audit
+      marking_store: *content_marking
       supports:
-      - Labstag\Entity\Story
-      initial_marking: start
-      places:
-      - start
-      - draft
-      - rereading
-      - published
-      - rejected
-      transitions:
-        submit:
-          from: start
-          to: draft
-        reread:
-          from: draft
-          to: rereading
-        fix:
-          from: rereading
-          to: draft
-        publish:
-          from: rereading
-          to: published
-        reject:
-          from: rereading
-          to: rejected
+        - Labstag\Entity\Story
+      initial_marking: *content_initial
+      places: *content_places
+      transitions: *content_transitions
     memo:
       type: 'workflow'
-      audit_trail:
-        enabled: "%kernel.debug%"
-      marking_store:
-        type: 'method'
-        property: 'state'
+      audit_trail: *content_audit
+      marking_store: *content_marking
       supports:
-      - Labstag\Entity\Memo
-      initial_marking: start
-      places:
-      - start
-      - draft
-      - rereading
-      - published
-      - rejected
-      transitions:
-        submit:
-          from: start
-          to: draft
-        reread:
-          from: draft
-          to: rereading
-        fix:
-          from: rereading
-          to: draft
-        publish:
-          from: rereading
-          to: published
-        reject:
-          from: rereading
-          to: rejected
+        - Labstag\Entity\Memo
+      initial_marking: *content_initial
+      places: *content_places
+      transitions: *content_transitions
     post:
       type: 'workflow'
-      audit_trail:
-        enabled: "%kernel.debug%"
-      marking_store:
-        type: 'method'
-        property: 'state'
+      audit_trail: *content_audit
+      marking_store: *content_marking
       supports:
-      - Labstag\Entity\Post
-      initial_marking: start
-      places:
-      - start
-      - draft
-      - rereading
-      - published
-      - rejected
-      transitions:
-        submit:
-          from: start
-          to: draft
-        reread:
-          from: draft
-          to: rereading
-        fix:
-          from: rereading
-          to: draft
-        publish:
-          from: rereading
-          to: published
-        reject:
-          from: rereading
-          to: rejected
+        - Labstag\Entity\Post
+      initial_marking: *content_initial
+      places: *content_places
+      transitions: *content_transitions
     page:
       type: 'workflow'
-      audit_trail:
-        enabled: "%kernel.debug%"
-      marking_store:
-        type: 'method'
-        property: 'state'
+      audit_trail: *content_audit
+      marking_store: *content_marking
       supports:
-      - Labstag\Entity\Page
-      initial_marking: start
-      places:
-      - start
-      - draft
-      - rereading
-      - published
-      - rejected
-      transitions:
-        submit:
-          from: start
-          to: draft
-        reread:
-          from: draft
-          to: rereading
-        fix:
-          from: rereading
-          to: draft
-        publish:
-          from: rereading
-          to: published
-        reject:
-          from: rereading
-          to: rejected
+        - Labstag\Entity\Page
+      initial_marking: *content_initial
+      places: *content_places
+      transitions: *content_transitions
     user:
       type: 'workflow'
       audit_trail:
@@ -200,14 +85,14 @@ framework:
         type: 'method'
         property: 'state'
       supports:
-      - Labstag\Entity\User
+        - Labstag\Entity\User
       initial_marking: start
       places:
-      - start
-      - unverifed
-      - valid
-      - lostpassword
-      - disable
+        - start
+        - unverifed
+        - valid
+        - lostpassword
+        - disable
       transitions:
         submit:
           from: start

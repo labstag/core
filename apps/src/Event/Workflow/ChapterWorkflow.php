@@ -10,12 +10,12 @@ class ChapterWorkflow extends WorkflowAbstract
     /**
      * @param TransitionEvent<object> $transitionEvent
      */
-    #[AsTransitionListener(workflow: 'chapter', transition: 'correct')]
-    public function onCorrect(TransitionEvent $transitionEvent): void
+    #[AsTransitionListener(workflow: 'chapter', transition: 'fix')]
+    public function onFix(TransitionEvent $transitionEvent): void
     {
         $chapter = $transitionEvent->getSubject();
         unset($chapter);
-        // Ton code pour la transition "correct"
+        // Ton code pour la transition "fix"
     }
 
     /**

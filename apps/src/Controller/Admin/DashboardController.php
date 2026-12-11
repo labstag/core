@@ -163,8 +163,7 @@ class DashboardController extends AbstractDashboardController
         $paragraphs = [];
         foreach ($memos as $memo) {
             $idMemo              = $memo->getId();
-            $paragraphs          = $memo->getParagraphs()->getValues();
-            $paragraphs[$idMemo] = $this->paragraphService->generate($paragraphs, [], false);
+            $paragraphs[$idMemo] = $this->paragraphService->generate($memo->getParagraphs()->getValues(), [], false);
         }
 
         $statLabels      = [];
