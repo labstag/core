@@ -29,7 +29,7 @@
         background: white;
       }
 
-      li {
+      > li {
         &::before {
           content: "";
           position: absolute;
