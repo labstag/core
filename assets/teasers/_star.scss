@@ -5,50 +5,145 @@
   @extend %teaser;
   @extend %card;
 
-  a {
-    display: block;
+  .star-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     color: inherit;
     text-decoration: none;
+
+    &[target="_blank"]::before {
+      content: none;
+    }
+  }
+
+  .star-media {
+    position: relative;
   }
 
   .background {
-    height: 160px;
+    height: 170px;
+    border-bottom: 1px solid #2a2f3a;
+  }
+
+  .star-badges {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+
+  .star-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(15, 17, 21, 0.82);
+    border: 1px solid #3a4150;
+    font-size: 0.8rem;
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+
+    .label {
+      color: variables.$colortext-muted;
+    }
+
+    .value {
+      color: variables.$colortext;
+      font-weight: 700;
+    }
+  }
+
+  .star-badge--language {
+    color: variables.$colortext;
+    font-weight: 600;
+  }
+
+  .star-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    flex: 1;
+  }
+
+  .star-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
   }
 
   .title {
-    font-size: 1.05rem;
-    margin: 0.5rem 0 0.25rem;
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .star-license {
+    margin: 0;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: #232833;
+    border: 1px solid #343b49;
+    font-size: 0.75rem;
+    color: variables.$colortext-muted;
+    white-space: nowrap;
   }
 
   .description {
     color: variables.$colortext-muted;
-    font-size: 0.85rem;
-    padding: 0 1rem 0.5rem;
-  }
-
-  .wrapper {
-    padding: 0.75rem 1rem 1rem;
-  }
-
-  .star-info {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
     margin: 0;
 
-    li {
-      background: #232833;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 0.75rem;
-      color: variables.$colortext-muted;
-
-      b {
-        color: variables.$colortext;
-        font-weight: 600;
-      }
+    p {
+      margin: 0;
     }
+  }
+
+  .star-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid #2a2f3a;
+  }
+
+  .star-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+
+    .value {
+      color: variables.$colortext;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .label {
+      color: variables.$colortext-muted;
+      font-size: 0.78rem;
+    }
+  }
+
+  &:hover .title,
+  .star-card:focus-visible .title {
+    color: #a5b4fc;
+  }
+
+  .star-card:focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 3px;
+    border-radius: 8px;
   }
 }

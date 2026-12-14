@@ -1,47 +1,114 @@
 @use "../placeholders" as *;
 @use "../icons";
+@use "../variables";
 
 .teaser-serie {
   @extend %teaser;
+  @extend %card;
+
+  .serie-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .serie-media {
+    position: relative;
+  }
 
   .background {
-    height: 433px;
+    height: 430px;
+    border-bottom: 1px solid #2a2f3a;
+  }
+
+  .serie-badges {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: flex;
     align-items: flex-end;
     justify-content: space-between;
+    gap: 0.5rem;
+  }
 
-    .year {
-      background-color: #363636;
-      color: yellow;
-      padding: 5px;
-      margin: 5px;
+  .serie-badge {
+    display: inline-flex;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(15, 17, 21, 0.82);
+    border: 1px solid #3a4150;
+    color: variables.$colortext;
+    font-size: 0.8rem;
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+  }
+
+  .serie-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1rem;
+  }
+
+  .title {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .serie-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+    color: variables.$colortext-muted;
+    font-size: 0.85rem;
+  }
+
+  .serie-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    &::before {
+      @extend .iconbefore;
     }
 
-    .seasons {
-      background-color: #363636;
-      color: yellow;
-      padding: 5px;
-      margin: 5px;
+    &.is-onair::before {
+      @extend .icon-play;
+      color: #34d399;
+    }
+
+    &.is-ended::before {
+      @extend .icon-stop;
+      color: #a0a8b8;
     }
   }
 
-  .duration {
+  .serie-duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+
     &::before {
       @extend .iconbefore;
       @extend .icon-runtime;
     }
   }
 
-  .play {
-    &::before {
-      @extend .iconbefore;
-      @extend .icon-play;
-    }
+  .serie-card:hover .title,
+  .serie-card:focus-visible .title {
+    color: #a5b4fc;
   }
 
-  .stop {
-    &::before {
-      @extend .iconbefore;
-      @extend .icon-stop;
-    }
+  .serie-card:focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 3px;
+    border-radius: 8px;
   }
 }

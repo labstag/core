@@ -18,7 +18,9 @@
                         <li class="teaser-movie">
                             {% include "teasers/movie.html.twig"  with {'movie': row} %}
                         </li>
-                    {% endfor %}
+                    {% else %}
+                    <li class="list-empty">{{ 'Aucun contenu pour le moment.'|trans }}</li>
+                {% endfor %}
                 </ul>
             {% endif %}
         </div>

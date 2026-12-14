@@ -10,13 +10,17 @@
             </a>
         </div>
         <div class="list">
-            <ul>
-                {% for row in news %}
-                    <li class="teaser-post">
-                        {% include "teasers/post.html.twig"  with {'post': row} %}
-                    </li>
-                {% endfor %}
-            </ul>
+            {% if news is not empty %}
+                <ul>
+                    {% for row in news %}
+                        <li class="teaser-post">
+                            {% include "teasers/post.html.twig"  with {'post': row} %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="empty-state">{{ 'Aucun contenu pour le moment.'|trans }}</p>
+            {% endif %}
         </div>
     </div>
 </section>

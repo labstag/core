@@ -1,15 +1,52 @@
 @use "../placeholders" as *;
+@use "../variables";
 
 .paragraph_head-saga {
-  @extend %head;
+  .first {
+    @extend %head;
 
-  .content {}
+    .wrapper {
+      align-items: flex-end;
+    }
 
-  .background {}
+    .content {
+      padding: clamp(1.5rem, 3vw, 2.5rem) 1rem;
+    }
+  }
 
-  .wrapper {}
+  .saga-hero {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
 
-  .title {}
+  .title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.1;
+    color: variables.$colortext;
+  }
 
-  .date {}
+  .saga-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .saga-meta-item {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(15, 17, 21, 0.72);
+    border: 1px solid #3a4150;
+    color: variables.$colortext;
+    font-size: 0.9rem;
+  }
+
+  .description {
+    margin-top: 1.5rem;
+  }
 }

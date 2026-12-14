@@ -6,7 +6,10 @@
                 <li class="teaser-story">
                     {% include "teasers/story.html.twig"  with {'story': story} %}
                 </li>
+                {% else %}
+                <li class="list-empty">{{ 'Aucun contenu pour le moment.'|trans }}</li>
             {% endfor %}
+
         </ul>
         <div class="navigation">
             {{ knp_pagination_render(pagination) }}

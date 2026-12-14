@@ -1,6 +1,7 @@
 @use "../placeholders" as *;
 @use "../mixins";
 @use "../icons";
+@use "../variables";
 
 .teaser-episode {
   @extend %teaser;
@@ -13,53 +14,139 @@
     "overview"
     "links";
   grid-template-columns: 1fr;
-  grid-template-rows: auto 1fr auto auto;
+  grid-template-rows: auto auto 1fr auto;
+  overflow: hidden;
 
   @include mixins.respond-to(md) {
     grid-template-areas:
       "img content"
       "overview overview"
       "links links";
-    grid-template-columns: 2fr 3fr;
-    gap: 16px;
-    grid-template-rows: 1fr auto auto;
+    grid-template-columns: minmax(220px, 300px) 1fr;
+    gap: 0;
+    grid-template-rows: auto 1fr auto;
   }
 
   .background {
     grid-area: img;
-    height: 219px;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    height: auto;
+    border-bottom: 1px solid #2a2f3a;
+
+    @include mixins.respond-to(md) {
+      aspect-ratio: auto;
+      min-height: 100%;
+      height: 100%;
+      border-bottom: 0;
+      border-right: 1px solid #2a2f3a;
+    }
   }
 
   .wrapper {
     grid-area: content;
-    padding: 1rem;
-
-    .title {
-      text-align: center;
-    }
-
-    > div,
-    .duration {
-      text-align: left;
-    }
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    justify-content: center;
   }
 
-  .overview {
-    grid-area: overview;
-    padding: 0 1rem 1rem;
-    text-align: justify;
-    min-height: 4.5em;
+  .title {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    color: variables.$colortext;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
   }
 
-  .links {
-    grid-area: links;
-    padding: 0 1rem 1rem;
+  .episode-number {
+    color: #a5b4fc;
+    font-weight: 700;
+  }
+
+  .episode-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    color: #d7dbe3;
+    font-size: 0.92rem;
+  }
+
+  .episode-date {
+    color: variables.$colortext-muted;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .duration {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    line-height: 1.45;
   }
 
   .duration {
     &::before {
       @extend .iconbefore;
       @extend .icon-runtime;
+      margin-top: 0.15rem;
+      flex: 0 0 auto;
+    }
+  }
+
+  .overview {
+    grid-area: overview;
+    padding: 0 1rem 1rem;
+    color: variables.$colortext-muted;
+    line-height: 1.6;
+    text-align: left;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .links {
+    grid-area: links;
+    padding: 0 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .links .episode-date {
+    margin: 0;
+  }
+
+  .episode-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    min-height: 2.25rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid #3a4150;
+    background: rgba(15, 17, 21, 0.35);
+    color: #d7dbe3;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: rgba(99, 102, 241, 0.18);
+      border-color: #6366f1;
+      color: #fff;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #818cf8;
+      outline-offset: 2px;
     }
   }
 }

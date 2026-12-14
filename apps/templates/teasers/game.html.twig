@@ -1,9 +1,8 @@
-<a href="{{ site_path(game) }}">
-    <div class="background spoiler" data-bg="{{ site_asset(game, 'img') }}">
+<a class="game-card" href="{{ site_path(game) }}" title="{{ game.title|e('html_attr') }}">
+    <div class="game-media">
+        <div class="background spoiler" data-bg="{{ site_asset(game, 'img') }}" style="--image-url: url('{{ site_asset(game, 'img') }}')"></div>
     </div>
-    <div class="wrapper">
-        <h2 class="title">
-            {{ game.title }}
-        </h2>
+    <div class="game-body">
+        <h2 class="title">{{ game.title }}</h2>
     </div>
 </a>

@@ -1,109 +1,141 @@
-$color_1: #fff;
-$color_2: #333;
-$border-color_1: #7ab55c;
+@use "variables";
+@use "placeholders" as *;
 
 form {
-	color: $color_1;
-	max-width: 500px;
-	margin: 0 auto;
-	padding: 20px;
-	border-radius: 12px;
-	box-shadow: 0 4px 10px rgb(0 0 0 / 8%);
+  color: variables.$colortext;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 12px;
 
-	a {
-		text-decoration: underline;
-	}
+  a {
+    color: variables.$accent;
+    text-decoration: underline;
+  }
 
-	.form-check {
-		display: inline-flex;
-	}
+  .form-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
 
-	label {
-		display: block;
-		margin-bottom: 6px;
-		font-weight: 600;
-		color: $color_1;
-	}
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: variables.$colortext;
+  }
 
-	input {
-		width: 100%;
-		padding: 10px 14px;
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 14px;
+    margin-bottom: 15px;
+    background: #1a1d24;
+    color: variables.$colortext;
+    border: 1px solid #3a4150;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    line-height: 1.4;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 
-		&[type="checkbox"] {
-			width: auto;
-			margin-right: 5px;
-		}
+    &::placeholder {
+      color: variables.$colortext-muted;
+    }
 
-		margin-bottom: 15px;
-		background: #f8f8f8;
-		border: 1px solid #dcdcdc;
-		border-radius: 8px;
-		font-size: 15px;
-		transition: all .25s ease;
+    &:hover {
+      border-color: #818cf8;
+    }
 
-		&:focus {
-			background: #fff;
-			border-color: $border-color_1;
-			box-shadow: 0 0 0 3px rgb(122 181 92 / 25%);
-			outline: none;
-		}
-	}
+    &:focus {
+      border-color: variables.$accent;
+      box-shadow: 0 0 0 3px rgb(99 102 241 / 25%);
+      outline: none;
+    }
 
-	select {
-		width: 100%;
-		padding: 10px 14px;
-		margin-bottom: 15px;
-		background: #f8f8f8;
-		border: 1px solid #dcdcdc;
-		border-radius: 8px;
-		font-size: 15px;
-		transition: all .25s ease;
+    &[aria-invalid="true"],
+    &.is-invalid {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgb(239 68 68 / 15%);
+    }
 
-		&:focus {
-			background: #fff;
-			border-color: $border-color_1;
-			box-shadow: 0 0 0 3px rgb(122 181 92 / 25%);
-			outline: none;
-		}
-	}
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
 
-	textarea {
-		width: 100%;
-		padding: 10px 14px;
-		margin-bottom: 15px;
-		background: #f8f8f8;
-		border: 1px solid #dcdcdc;
-		border-radius: 8px;
-		font-size: 15px;
-		transition: all .25s ease;
-		min-height: 120px;
-		resize: vertical;
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: auto;
+    margin-right: 5px;
+    margin-bottom: 0;
+    accent-color: variables.$accent;
+  }
 
-		&:focus {
-			background: #fff;
-			border-color: $border-color_1;
-			box-shadow: 0 0 0 3px rgb(122 181 92 / 25%);
-			outline: none;
-		}
-	}
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
 
-	button {
-		width: 100%;
-		margin: auto;
-		margin: 20px 0;
-		display: inline-block;
-		padding: 12px 0;
-		font-size: 16px;
-		font-weight: 600;
-		background: #7ab55c;
-		color: $color_1;
-		border: none;
-		border-radius: 8px;
-		cursor: pointer;
-		transition: background .25s ease;
+  .form-help,
+  .help-text {
+    margin-top: -8px;
+    margin-bottom: 12px;
+    font-size: 0.875rem;
+    color: variables.$colortext-muted;
+  }
 
-		&:hover {
-			background: #679d4f;
-		}
-	}
+  .form-error,
+  .invalid-feedback {
+    margin-top: -8px;
+    margin-bottom: 12px;
+    font-size: 0.875rem;
+    color: #f87171;
+  }
+
+  button,
+  [type="submit"] {
+    width: 100%;
+    margin: 20px 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    background: variables.$accent;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgb(99 102 241 / 30%);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      background: #4f46e5;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgb(99 102 241 / 40%);
+    }
+
+    &:active {
+      background: #4338ca;
+      transform: translateY(0);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #818cf8;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+  }
 }

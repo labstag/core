@@ -1,17 +1,21 @@
 {% use "elements.html.twig" %}
+{% set nav_id = 'nav-' ~ (block.id|default('main')) %}
 <div{% with {attr: block_contextmenu(block)} %}{{ block('attributes') }}{% endwith %}>
-    <div class="wrapper">
-        <ul>
+    <nav class="wrapper block-nav" aria-label="{{ block.title|default('Navigation'|trans) }}">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="{{ nav_id }}-list" data-nav-toggle>
+            <span class="nav-toggle-label">{{ 'Menu'|trans }}</span>
+        </button>
+        <ul id="{{ nav_id }}-list">
             {% for link in links %}
                 <li>
-                    <a href="{{ link.url }}"{% if link.blank %} target="_blank"{% endif %}{% if link.classes != '' %} class="{{ link.classes }}"{% endif %}>
+                    <a href="{{ link.url }}"{% if link.blank %} target="_blank" rel="noopener noreferrer"{% endif %}{% if link.classes != '' %} class="{{ link.classes }}"{% endif %}{% if link.links is defined and link.links|length != 0 %} aria-haspopup="true" aria-expanded="false"{% endif %}>
                         {{ link.title }}
                     </a>
                     {% if link.links is defined and link.links|length != 0 %}
                         <ul>
                             {% for sublink in link.links %}
                                 <li>
-                                    <a href="{{ sublink.url }}"{% if sublink.blank %} target="_blank"{% endif %}{% if sublink.classes != '' %} class="{{ sublink.classes }}"{% endif %}>
+                                    <a href="{{ sublink.url }}"{% if sublink.blank %} target="_blank" rel="noopener noreferrer"{% endif %}{% if sublink.classes != '' %} class="{{ sublink.classes }}"{% endif %}>
                                         {{ sublink.title }}
                                     </a>
                                 </li>
@@ -21,5 +25,5 @@
                 </li>
             {% endfor %}
         </ul>
-    </div>
+    </nav>
 </div>

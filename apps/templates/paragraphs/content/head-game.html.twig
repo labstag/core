@@ -1,43 +1,35 @@
 {% use "elements.html.twig" %}
 <section{% with {attr: paragraph_contextmenu(paragraph)} %}{{ block('attributes') }}{% endwith %}>
-	<div class="first">
+    <div class="first head-hero">
         <div class="background" style="--image-url: url('{{ site_asset(game, 'img') }}')"></div>
-        <div class="content">
-            <div class="wrapper">
-                <h3 class="title">
-                    {{ game.title }}
-                </h3>
+        <div class="wrapper">
+            <div class="content">
+                <h1 class="title">{{ game.title }}</h1>
+                <div class="meta">
+                    {% if game.franchises|length != 0 %}
+                        <span class="meta-item">
+                            <span class="meta-label">{{ 'Franchise'|trans }} :</span>
+                            {% for franchise in game.franchises %}{{ franchise.title }}{% if not loop.last %}, {% endif %}{% endfor %}
+                        </span>
+                    {% endif %}
+                    {% if game.platforms|length != 0 %}
+                        <span class="meta-item">
+                            <span class="meta-label">{{ 'Platforms'|trans }} :</span>
+                            {% for platform in game.platforms %}{{ platform }}{% if not loop.last %}, {% endif %}{% endfor %}
+                        </span>
+                    {% endif %}
+                </div>
                 {% if game.categories|length > 0 %}
                     <div class="categories">
                         {% for category in game.categories %}
-                            <span class="categorie-{{ category.slug }}">
-                                <a href="{{ site_path(category) }}">
-                                    {{ category.title }}
-                                </a>
+                            <span class="category-{{ category.slug }}">
+                                <a href="{{ site_path(category) }}">{{ category.title }}</a>
                             </span>
                         {% endfor %}
                     </div>
                 {% endif %}
-                <ul>
-                    {% if game.franchises|length != 0 %}
-                        <li>
-                            {{ 'Franchise'|trans }}: 
-                            {% for franchise in game.franchises %}
-                                <span class="franchise">{{ franchise.title }}</span>{% if not loop.last %},{% endif %}
-                            {% endfor %}
-                        </li>
-                    {% endif %}
-                    <li>
-                        {{ 'Platforms'|trans }}: 
-                        {% for platform in game.platforms %}
-                            <span class="platform">{{ platform }}</span>{% if not loop.last %},{% endif %}
-                        {% endfor %}
-                    </li> 
-                </ul>
                 <div class="links">
-                    <a href="{{ game.url }}" target="_blank" title="{{ 'IGDB Page'|trans|e('html_attr') }}">
-                        {{ 'IGDB Page'|trans }}
-                    </a>
+                    <a class="btn-secondary" href="{{ game.url }}" target="_blank" rel="noopener noreferrer" title="{{ 'IGDB Page'|trans|e('html_attr') }}">IGDB</a>
                 </div>
             </div>
         </div>

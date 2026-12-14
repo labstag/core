@@ -1,18 +1,67 @@
 @use "../placeholders" as *;
+@use "../variables";
 
 .teaser-movie {
   @extend %teaser;
+  @extend %card;
+
+  .movie-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .movie-media {
+    position: relative;
+  }
 
   .background {
-    align-items: flex-end;
-    justify-content: flex-start;
     height: 420px;
+    border-bottom: 1px solid #2a2f3a;
+  }
 
-    .year {
-      background-color: #363636;
-      color: yellow;
-      padding: 5px;
-      margin: 5px;
-    }
+  .movie-badges {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .movie-badge {
+    display: inline-flex;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(15, 17, 21, 0.82);
+    border: 1px solid #3a4150;
+    color: variables.$colortext;
+    font-size: 0.8rem;
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+  }
+
+  .movie-body {
+    padding: 1rem;
+  }
+
+  .title {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .movie-card:hover .title,
+  .movie-card:focus-visible .title {
+    color: #a5b4fc;
+  }
+
+  .movie-card:focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 3px;
+    border-radius: 8px;
   }
 }

@@ -9,7 +9,10 @@
                 <li class="teaser-page">
                     {% include "teasers/page.html.twig"  with {'page': page} %}
                 </li>
+                {% else %}
+                <li class="list-empty">{{ 'Aucun contenu pour le moment.'|trans }}</li>
             {% endfor %}
+
         </ul>
     </div>
 </section>

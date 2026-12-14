@@ -17,7 +17,9 @@
                         <li class="teaser-episode" id="episode-{{ row.number }}">
                             {% include "teasers/episode.html.twig"  with {'episode': row} %}
                         </li>
-                    {% endfor %}
+                    {% else %}
+                    <li class="list-empty">{{ 'Aucun contenu pour le moment.'|trans }}</li>
+                {% endfor %}
                 </ul>
             {% endif %}
         </div>

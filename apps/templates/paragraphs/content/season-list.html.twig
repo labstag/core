@@ -11,7 +11,10 @@
                 <li class="teaser-season" id="season-{{ row.number }}">
                     {% include "teasers/season.html.twig"  with {'season': row} %}
                 </li>
+                {% else %}
+                <li class="list-empty">{{ 'Aucun contenu pour le moment.'|trans }}</li>
             {% endfor %}
+
         </ul>
     </div>
 </section>

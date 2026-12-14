@@ -5,6 +5,7 @@
 .paragraph_head-cv {
   @extend %head;
   margin-top: 0px;
+  min-height: clamp(320px, 40vw, 520px);
 
   .content {
     display: grid;
@@ -12,35 +13,45 @@
       "title1"
       "title2"
       "pdf";
-    height: 250px;
+    min-height: clamp(320px, 40vw, 520px);
     justify-content: space-around;
+    justify-items: center;
+    align-content: center;
+    gap: 1rem;
+    padding: 2.5rem 1rem;
+    text-align: center;
 
     @include mixins.respond-to(md) {
       grid-template-areas:
-        "title1 pdf"
-        "title2 pdf";
+        "pdf title1"
+        "pdf title2";
     }
   }
 
   h1 {
     grid-area: title1;
+    margin: 0;
   }
 
   h2 {
     font-family: 'Lobster', system-ui;
     grid-area: title2;
-    font-size: 40px;
-    height: 100%;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: 0;
   }
 
   .pdf {
     grid-area: pdf;
-    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
+
+    a {
+      @extend %btn;
+      text-decoration: none;
+    }
   }
 }

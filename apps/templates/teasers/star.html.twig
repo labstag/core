@@ -1,19 +1,32 @@
-<a href="{{ star.url }}" target="_blank" title="{{ star.title|e('html_attr') }}">
-    <div class="background spoiler" data-bg="{{ site_asset(star, 'img') }}"></div>
-    <h2 class="title">{{ star.title }}</h2>
-    <div class="description html-content">{{ star.description|raw }}</div>
-    <div class="wrapper">
-        <b>{{ 'Informations'|trans }}</b>
-        <ul class="star-info">
-            {% if star.license != '' %}
-                <li><b>{{ 'License'|trans }}</b> : {{ star.license }}</li>
-            {% endif %}
+<a class="star-card" href="{{ star.url }}" target="_blank" rel="noopener noreferrer">
+    <div class="star-media">
+        <div class="background spoiler" data-bg="{{ site_asset(star, 'img') }}" style="--image-url: url('{{ site_asset(star, 'img') }}')"></div>
+        <div class="star-badges">
             {% if star.language != '' %}
-                <li><b>{{ 'Language'|trans }}</b> : {{ star.language }}</li>
+                <span class="star-badge star-badge--language">{{ star.language }}</span>
             {% endif %}
-            <li><b>{{ 'Forks'|trans }}</b> : {{ star.forks }}</li>
-            <li><b>{{ 'Stars'|trans }}</b> : {{ star.stargazers }}</li>
-            <li><b>{{ 'Watchers'|trans }}</b> : {{ star.watchers }}</li>
-        </ul>
+            <span class="star-badge star-badge--stars"><span class="label">{{ 'Stars'|trans }}</span><span class="value">{{ star.stargazers }}</span></span>
+        </div>
+    </div>
+    <div class="star-body">
+        <div class="star-head">
+            <h2 class="title">{{ star.title }}</h2>
+            {% if star.license != '' %}
+                <p class="star-license">{{ star.license }}</p>
+            {% endif %}
+        </div>
+        {% if star.description %}
+            <div class="description html-content">{{ star.description|raw }}</div>
+        {% endif %}
+        <div class="star-stats">
+            <div class="star-stat">
+                <span class="value">{{ star.forks }}</span>
+                <span class="label">{{ 'Forks'|trans }}</span>
+            </div>
+            <div class="star-stat">
+                <span class="value">{{ star.watchers }}</span>
+                <span class="label">{{ 'Watchers'|trans }}</span>
+            </div>
+        </div>
     </div>
 </a>

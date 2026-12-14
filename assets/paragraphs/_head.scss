@@ -1,11 +1,25 @@
 @use "../placeholders" as *;
+@use "../variables";
 
 .paragraph_head {
-  @extend %head;
+  .head-hero {
+    @extend %head;
+  }
 
-  .content {}
+  .wrapper {
+    align-items: flex-end;
+  }
 
-  .background {}
+  .content {
+    padding: clamp(1.5rem, 3vw, 2.5rem) 1rem;
+    max-width: 900px;
+  }
 
-  h1 {}
+  .title {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    color: variables.$colortext;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  }
 }

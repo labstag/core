@@ -2,6 +2,7 @@
 @use "../variables";
 
 .block_admin {
+  --admin-bar-h: 86px;
   position: fixed;
   width: 100%;
   background-color: variables.$adminbg;

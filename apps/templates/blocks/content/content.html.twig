@@ -11,9 +11,9 @@
             {% endif %}
         {% endfor %}
     </section>
-    {% if aside is defined %}
+    {% if aside is defined and aside is not empty %}
         <aside>
-            aa
+            {{ aside }}
         </aside>
     {% endif %}
 </div>

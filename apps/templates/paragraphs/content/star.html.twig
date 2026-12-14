@@ -1,13 +1,17 @@
 {% use "elements.html.twig" %}
 <section{% with {attr: paragraph_contextmenu(paragraph)} %}{{ block('attributes') }}{% endwith %}>
     <div class="wrapper">
-        <ul>
-            {% for row in pagination %}
-                <li class="teaser-star">
-                    {% include "teasers/star.html.twig"  with {'star': row} %}
-                </li>
-            {% endfor %}
-        </ul>
+        {% if pagination|length > 0 %}
+            <ul>
+                {% for row in pagination %}
+                    <li class="teaser-star">
+                        {% include "teasers/star.html.twig"  with {'star': row} %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty-state">{{ 'Aucun contenu pour le moment.'|trans }}</p>
+        {% endif %}
         <div class="navigation">
             {{ knp_pagination_render(pagination) }}
         </div>
