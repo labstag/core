@@ -47,14 +47,14 @@ class CinemaGenerate
 
         $entityRepository = $this->entityManager->getRepository(Page::class);
         $page             = $entityRepository->findOneBy(
-            ['title' => $title]
+            ['type' => PageEnum::SORTIESEMAINE->value]
         );
 
         $configuration = $this->configurationService->getConfiguration();
         if (!$page instanceof Page) {
             $page = new Page();
             $page->setRefuser($this->getUser());
-            $page->setType(PageEnum::PAGE->value);
+            $page->setType(PageEnum::SORTIESEMAINE->value);
             $page->setEnable(true);
             $page->setTitle($title);
             $home = $entityRepository->findOneBy(

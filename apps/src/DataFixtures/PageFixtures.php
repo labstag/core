@@ -443,8 +443,8 @@ class PageFixtures extends FixtureAbstract implements DependentFixtureInterface
     {
         $sortie = new Page();
         $sortie->setPage($page);
-        $sortie->setTitle('Sortie de la semaine');
-        $sortie->setType(PageEnum::PAGE->value);
+        $sortie->setTitle('Sorties de la semaine');
+        $sortie->setType(PageEnum::SORTIESEMAINE->value);
         $this->addParagraphText($sortie);
         $this->paragraphService->addParagraph($sortie, 'sibling');
 

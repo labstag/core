@@ -13,6 +13,7 @@ enum PageEnum: string
     case LOSTPASSWORD   = 'lostpassword';
     case MOVIES         = 'movie';
     case PAGE           = 'page';
+    case SORTIESEMAINE  = 'sortiesemaine';
     case PERSONS        = 'person';
     case POSTS          = 'post';
     case SAGA           = 'saga';
