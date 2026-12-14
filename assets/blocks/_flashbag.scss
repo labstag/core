@@ -1,7 +1,77 @@
+@use "../variables";
+
 .block_flashbag {
-  .wrapper {}
+  .wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
 
-  .flash-error {}
+  .flash-message {
+    border-radius: 10px;
+    padding: 12px 16px;
+    border: 1px solid #3a4150;
+    background: #1a1d24;
+    color: variables.$colortext;
+  }
 
-  .flash-info {}
+  .flash-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .flash-title {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .flash-list {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  .flash-close {
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+
+    &:hover {
+      background: rgb(255 255 255 / 10%);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #818cf8;
+      outline-offset: 2px;
+    }
+  }
+
+  .flash-success {
+    border-color: #10b981;
+    background: rgb(16 185 129 / 12%);
+  }
+
+  .flash-info,
+  .flash-notice {
+    border-color: #6366f1;
+    background: rgb(99 102 241 / 12%);
+  }
+
+  .flash-warning {
+    border-color: #f59e0b;
+    background: rgb(245 158 11 / 12%);
+  }
+
+  .flash-error,
+  .flash-danger {
+    border-color: #ef4444;
+    background: rgb(239 68 68 / 12%);
+  }
 }

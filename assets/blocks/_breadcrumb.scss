@@ -3,8 +3,6 @@
 .block_breadcrumb {
   display: block;
 
-  .wrapper {}
-
   ul {
     display: flex;
     flex-direction: column;
@@ -12,16 +10,21 @@
 
     @include mixins.respond-to(md) {
       flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
     }
   }
 
   li {
-    &+li::before {
-      content: '>';
+    & + li::before {
+      content: "/";
       margin: 0 8px;
-      color: #888;
+      color: #a0a8b8;
     }
   }
 
-  a {}
+  [aria-current="page"] span {
+    color: #e8e8ea;
+    font-weight: 600;
+  }
 }

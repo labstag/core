@@ -1,0 +1,29 @@
+{% if pageCount > 1 %}
+<nav aria-label="{{ 'Pagination'|trans }}">
+    <ul class="pagination">
+        {% if previous is defined %}
+            <li>
+                <a class="page previous" rel="prev" href="{{ path(route, knp_pagination_query(query, previous, options)) }}">{{ 'label_previous'|trans({}, 'KnpPaginatorBundle') }}</a>
+            </li>
+        {% endif %}
+
+        {% for page in pagesInRange %}
+            {% if page != current %}
+                <li>
+                    <a class="page" href="{{ path(route, knp_pagination_query(query, page, options)) }}">{{ page }}</a>
+                </li>
+            {% else %}
+                <li>
+                    <span class="page current" aria-current="page">{{ page }}</span>
+                </li>
+            {% endif %}
+        {% endfor %}
+
+        {% if next is defined %}
+            <li>
+                <a class="page next" rel="next" href="{{ path(route, knp_pagination_query(query, next, options)) }}">{{ 'label_next'|trans({}, 'KnpPaginatorBundle') }}</a>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}

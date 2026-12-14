@@ -1,15 +1,55 @@
 @use "../placeholders" as *;
+@use "../variables";
+@use "../icons";
 
 .paragraph_head-chapter {
   @extend %head;
 
-  .background {}
+  .wrapper {
+    align-items: flex-end;
+  }
 
-  .wrapper {}
+  .content {
+    padding: clamp(1.5rem, 3vw, 2.5rem) 1rem;
+  }
 
-  .title {}
+  .chapter-hero {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
 
-  .author {}
+  .title {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    color: variables.$colortext;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  }
 
-  .date {}
+  .chapter-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+  }
+
+  .chapter-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(15, 17, 21, 0.72);
+    border: 1px solid #3a4150;
+    color: variables.$colortext;
+    font-size: 0.9rem;
+  }
+
+  .date::before {
+    @extend .iconbefore;
+    @extend .icon-date;
+  }
 }

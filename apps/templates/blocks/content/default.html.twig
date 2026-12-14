@@ -1,4 +1,6 @@
 {% use "elements.html.twig" %}
+{% if app.debug %}
 <div{% with {attr: block_contextmenu(block)} %}{{ block('attributes') }}{% endwith %}>
     {{ 'Block not configured'|trans }} ({{ block_type(block) }})
 </div>
+{% endif %}

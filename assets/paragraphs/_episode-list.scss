@@ -12,7 +12,7 @@
   .title {}
 
   .episode-list {
-    ul {
+    ul:not(.pagination) {
       list-style: none;
       display: grid;
       grid-template-columns: 1fr;

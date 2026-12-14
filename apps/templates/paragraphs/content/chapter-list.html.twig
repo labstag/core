@@ -11,7 +11,10 @@
                 <li class="teaser-chapter">
                     {% include "teasers/chapter.html.twig"  with {'chapter': row} %}
                 </li>
+                {% else %}
+                <li class="list-empty">{{ 'Aucun contenu pour le moment.'|trans }}</li>
             {% endfor %}
+
         </ul>
     </div>
 </section>

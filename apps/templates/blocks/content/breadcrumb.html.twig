@@ -1,17 +1,13 @@
 {% use "elements.html.twig" %}
-<nav aria-label="breadcrumb"{% with {attr: block_contextmenu(block)} %}{{ block('attributes') }}{% endwith %}>
+<nav aria-label="{{ 'Fil d\'Ariane'|trans }}"{% with {attr: block_contextmenu(block)} %}{{ block('attributes') }}{% endwith %}>
     <div class="wrapper">
         <ul>
             {% for row in urls %}
                 <li{% if loop.last %} aria-current="page"{% endif %}>
-                    {% if loop.last == false %}
-                        <a href="{{ path('front', {'slug': row.url})}}">{{ row.title }}</a>
-                    {% elseif params|length != 0 %}
-                        <a href="{{ path('front', {'slug': row.url})}}">{{ row.title }}</a>
-                    {% elseif loop.last == true and urls|length == 1 %}
-                        <a href="{{ path('front', {'slug': row.url})}}">{{ row.title }}</a>
+                    {% if not loop.last %}
+                        <a href="{{ path('front', {'slug': row.url}) }}">{{ row.title }}</a>
                     {% else %}
-                        {{ row.title }}
+                        <span>{{ row.title }}</span>
                     {% endif %}
                 </li>
             {% endfor %}

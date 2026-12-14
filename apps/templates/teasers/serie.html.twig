@@ -9,40 +9,37 @@
     {% endfor %}
 {% endfor %}
 {% if serie.isinProduction %}
-    {% set title_icon = 'play' %}
-    {% set title_icon_title = 'In production'|trans %}
+    {% set status_label = 'In production'|trans %}
+    {% set status_class = 'is-onair' %}
 {% else %}
-    {% set title_icon = 'stop' %}
-    {% set title_icon_title = 'Not in production'|trans %}
+    {% set status_label = 'Not in production'|trans %}
+    {% set status_class = 'is-ended' %}
 {% endif %}
-{% if serie.isinProduction %}
-    {% set title_icon = 'play' %}
-    {% set title_icon_title = 'In production'|trans %}
-{% else %}
-    {% set title_icon = 'stop' %}
-    {% set title_icon_title = 'Not in production'|trans %}
-{% endif %}
-<a href="{{ site_path(serie) }}">
-    <div class="background spoiler" data-bg="{{ site_asset(serie, 'poster') }}">
-        {% if serie.releaseDate != '' %}
-            <span class="year">
-                {{ serie.releaseDate|date('Y') }}
-            </span>
-        {% endif %}
-        <span class="seasons">
-            {% if seasons == 0 %}
-                {{ 'No season'|trans }}
-            {% elseif seasons == 1 %}
-                {{ '1 season'|trans }}
-            {% else %}
-                {{ '%count% seasons'|trans({'%count%': seasons}) }}
+<a class="serie-card" href="{{ site_path(serie) }}">
+    <div class="serie-media">
+        <div class="background spoiler" data-bg="{{ site_asset(serie, 'poster') }}" style="--image-url: url('{{ site_asset(serie, 'poster') }}')"></div>
+        <div class="serie-badges">
+            {% if serie.releaseDate != '' %}
+                <span class="serie-badge">{{ serie.releaseDate|date('Y') }}</span>
             {% endif %}
-        </span>
+            <span class="serie-badge">
+                {% if seasons == 0 %}
+                    {{ 'No season'|trans }}
+                {% elseif seasons == 1 %}
+                    {{ '1 season'|trans }}
+                {% else %}
+                    {{ '%count% seasons'|trans({'%count%': seasons}) }}
+                {% endif %}
+            </span>
+        </div>
     </div>
-    <div class="wrapper">
-        <h2 class="title {{ title_icon }}" title="{{ title_icon_title|e('html_attr') }}">{{ serie.title }}</h2>
-        <div class="duration">
-            {{ time_runtime(runtime) }}
+    <div class="serie-body">
+        <h2 class="title">{{ serie.title }}</h2>
+        <div class="serie-meta">
+            <span class="serie-status {{ status_class }}">{{ status_label }}</span>
+            {% if runtime > 0 %}
+                <span class="serie-duration">{{ time_runtime(runtime) }}</span>
+            {% endif %}
         </div>
     </div>
 </a>

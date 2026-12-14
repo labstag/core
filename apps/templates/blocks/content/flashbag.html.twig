@@ -2,9 +2,14 @@
 <div{% with {attr: block_contextmenu(block)} %}{{ block('attributes') }}{% endwith %}>
     <div class="wrapper">
         {% for label, messages in app.flashes %}
-            <div class="flash-{{ label }}">
-                <div>{{ label }}</div>
-                <ul>
+            {% set role = label in ['error', 'danger'] ? 'alert' : 'status' %}
+            {% set live = label in ['error', 'danger'] ? 'assertive' : 'polite' %}
+            <div class="flash-message flash-{{ label }}" role="{{ role }}" aria-live="{{ live }}">
+                <div class="flash-header">
+                    <p class="flash-title">{{ label|trans }}</p>
+                    <button type="button" class="flash-close" data-flash-close aria-label="{{ 'Fermer'|trans }}">&times;</button>
+                </div>
+                <ul class="flash-list">
                     {% for message in messages %}
                         <li>{{ message }}</li>
                     {% endfor %}

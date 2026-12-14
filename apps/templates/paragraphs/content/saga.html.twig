@@ -1,13 +1,17 @@
 {% use "elements.html.twig" %}
 <section{% with {attr: paragraph_contextmenu(paragraph)} %}{{ block('attributes') }}{% endwith %}>
     <div class="wrapper">
-        <ul>
-            {% for saga in pagination %}
-                <li class="teaser-saga">
-                    {% include "teasers/saga.html.twig"  with {'saga': saga} %}
-                </li>
-            {% endfor %}
-        </ul>
+        {% if pagination|length > 0 %}
+            <ul>
+                {% for saga in pagination %}
+                    <li class="teaser-saga">
+                        {% include "teasers/saga.html.twig"  with {'saga': saga} %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty-state">{{ 'Aucun contenu pour le moment.'|trans }}</p>
+        {% endif %}
         <div class="navigation">
             {{ knp_pagination_render(pagination) }}
         </div>

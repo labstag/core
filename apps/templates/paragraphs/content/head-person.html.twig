@@ -3,30 +3,36 @@
 {% set series = casting_series(person) %}
 {% set episodes = casting_episodes(person) %}
 <section{% with {attr: paragraph_contextmenu(paragraph)} %}{{ block('attributes') }}{% endwith %}>
-	<div class="first">
+    <div class="first head-hero">
         <div class="background" style="--image-url: url('{{ site_asset(person, 'profile') }}')"></div>
         <div class="content">
             <div class="wrapper">
-                <h3 class="title">
-                    {{ person.title }}
-                </h3>
-                <div class="birthday">
-                    {{ 'Date of birth : %date%'|trans({ '%date%': person.birthday|format_date(locale: 'fr_FR', dateFormat: 'full') }) }}
-                </div>
-                {% if person.deathday %}
-                    <div class="deathday">
-                        {{ 'Date of death : %date%'|trans({ '%date%': person.deathday|format_date(locale: 'fr_FR', dateFormat: 'full') }) }}
+                <div class="person-hero">
+                    <h1 class="title">{{ person.title }}</h1>
+                    <div class="person-meta">
+                        <span class="person-meta-item">
+                            <span class="icon icon-birthday" aria-hidden="true"></span>
+                            <span>{{ 'Date of birth : %date%'|trans({ '%date%': person.birthday|format_date(locale: 'fr_FR', dateFormat: 'full') }) }}</span>
+                        </span>
+                        {% if person.deathday %}
+                            <span class="person-meta-item">
+                                <span class="icon icon-deathday" aria-hidden="true"></span>
+                                <span>{{ 'Date of death : %date%'|trans({ '%date%': person.deathday|format_date(locale: 'fr_FR', dateFormat: 'full') }) }}</span>
+                            </span>
+                        {% endif %}
                     </div>
-                {% endif %}
+                </div>
             </div>
         </div>
     </div>
     <div class="second">
-        <div class="biography">
-            <div class="wrapper">
-                {{ person.biography|raw }}
+        {% if person.biography is not empty %}
+            <div class="biography">
+                <div class="wrapper">
+                    {{ person.biography|raw }}
+                </div>
             </div>
-        </div>
+        {% endif %}
         {% set totalseries = series['cast']|length+ series['crew']|length %}
         {% set totalmovies = movies['cast']|length + movies['crew']|length %}
         {% set totalepisodes = episodes['cast']|length + episodes['crew']|length %}

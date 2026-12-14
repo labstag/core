@@ -8,6 +8,7 @@ export class Links {
   }
 
   initBlock(block) {
+    this.initNavToggle(block);
     const menuItems = block.querySelectorAll('ul > li:has(> ul)');
 
     menuItems.forEach((menuItem) => {
@@ -17,8 +18,28 @@ export class Links {
     // Fermer les sous-menus au clic extérieur
     document.addEventListener('click', (e) => {
       if (!block.contains(e.target)) {
-        menuItems.forEach((item) => item.classList.remove('is-open'));
+        menuItems.forEach((item) => {
+          item.classList.remove('is-open');
+          item.querySelector(':scope > a[aria-expanded]')?.setAttribute('aria-expanded', 'false');
+        });
+        if (block.classList.contains('is-open')) {
+          block.classList.remove('is-open');
+          const toggle = block.querySelector('[data-nav-toggle]');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        }
       }
+    });
+  }
+
+  initNavToggle(block) {
+    const toggle = block.querySelector('[data-nav-toggle]');
+    const list = block.querySelector('.block-nav > ul');
+    if (!toggle || !list) return;
+    if (!block.classList.contains('headerlink_principal')) return;
+    block.classList.add('js-nav');
+    toggle.addEventListener('click', () => {
+      const open = block.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
 
@@ -39,11 +60,17 @@ export class Links {
       const isOpen = menuItem.classList.contains('is-open');
 
       // Fermer tous les autres sous-menus
-      menuItems.forEach((item) => item.classList.remove('is-open'));
+      menuItems.forEach((item) => {
+        item.classList.remove('is-open');
+        item.querySelector(':scope > a[aria-expanded]')?.setAttribute('aria-expanded', 'false');
+      });
 
       // Toggle le sous-menu actuel
       if (!isOpen) {
         menuItem.classList.add('is-open');
+        link.setAttribute('aria-expanded', 'true');
+      } else {
+        link.setAttribute('aria-expanded', 'false');
       }
     });
 
@@ -61,12 +88,14 @@ export class Links {
       case 'ArrowDown':
         e.preventDefault();
         menuItem.classList.add('is-open');
+        link.setAttribute('aria-expanded', 'true');
         submenu.querySelector('a')?.focus();
         break;
 
       case 'Escape':
         e.preventDefault();
         menuItem.classList.remove('is-open');
+        link.setAttribute('aria-expanded', 'false');
         link.focus();
         break;
     }
@@ -101,9 +130,9 @@ export class Links {
       case 'Escape':
         e.preventDefault();
         menuItem.classList.remove('is-open');
+        mainLink.setAttribute('aria-expanded', 'false');
         mainLink.focus();
         break;
     }
   }
 }
-

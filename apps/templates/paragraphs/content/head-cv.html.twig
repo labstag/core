@@ -9,7 +9,7 @@
             <h2>{{ paragraph.title }}</h2>
             {% if paragraph.pdf %}
                 <div class="pdf">
-                    <a href="{{ site_asset(paragraph, 'pdf', false) }}" target="_blank">
+                    <a href="{{ site_asset(paragraph, 'pdf', false) }}" target="_blank" rel="noopener noreferrer">
                         {{ "My CV"|trans }}
                     </a>
                 </div>

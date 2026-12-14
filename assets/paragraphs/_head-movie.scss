@@ -4,77 +4,127 @@
 @use "../variables";
 
 .paragraph_head-movie {
-  .first {
+  .head-hero {
     @extend %head;
-    min-height: 300px;
-
-    .background {}
 
     .wrapper {
-      padding: 1rem;
+      align-items: flex-end;
+    }
+
+    .content {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.85rem;
+      padding: clamp(1.5rem, 3vw, 2.5rem) 1rem;
+      max-width: 900px;
     }
 
     .title {
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      margin: 0 0 0.5rem;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      color: #e8e8ea;
+      font-size: 0.95rem;
+    }
+
+    .date,
+    .duration,
+    .certification,
+    .evaluation {
+      color: #d7dbe3;
+    }
+
+    .duration {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+
+      &::before {
+        @extend .iconbefore;
+        @extend .icon-runtime;
+      }
+    }
+
+    .certification,
+    .evaluation {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 17, 21, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .categories {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      list-style: none;
+      gap: 0.5rem;
       padding: 0;
       margin: 0;
 
       span {
-        background: #232833;
-        border-radius: 6px;
-        padding: 4px 10px;
-        font-size: 0.8rem;
+        display: inline-flex;
+        align-items: center;
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        line-height: 1.2;
+        background: rgba(99, 102, 241, 0.85);
+        color: #fff;
+        white-space: nowrap;
+      }
 
-        a {
-          color: #fff;
-          text-shadow: 0 1px 2px rgb(0 0 0 / 60%);
-          text-decoration: none;
+      a {
+        color: inherit;
+        text-decoration: none;
 
-          &:hover {
-            text-decoration: none;
-          }
+        &:hover {
+          text-decoration: underline;
         }
       }
     }
 
     .citation {
-      color: variables.$colortext-muted;
-      font-style: italic;
-      margin: 0.5rem 0;
-    }
-
-    ul {
-      list-style: none;
-      padding: 0;
       margin: 0;
-      display: grid;
-      gap: 0.25rem;
-    }
+      max-width: 48rem;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: #d7dbe3;
+      line-height: 1.6;
 
-    li {
-      color: variables.$colortext-muted;
-      font-size: 0.85rem;
-
-      b {
-        color: variables.$colortext;
+      p {
+        margin: 0;
       }
     }
 
-    .duration {
-      &::before {
-        @extend .iconbefore;
-        @extend .icon-runtime;
+    .movie-detail,
+    .companies {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #d7dbe3;
+      line-height: 1.6;
+
+      .meta-label {
+        color: #a0a8b8;
+        font-weight: 600;
+      }
+
+      a {
+        color: #c7d2fe;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
       }
     }
 
@@ -82,16 +132,32 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
 
-      a {
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.65rem 1rem;
+      border-radius: 0.7rem;
+      border: 1px solid #3a4150;
+      background: rgba(15, 17, 21, 0.45);
+      color: #f3f4f6;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+      &:hover {
+        background: rgba(99, 102, 241, 0.18);
+        border-color: #6366f1;
         color: #fff;
-        text-shadow: 0 1px 2px rgb(0 0 0 / 60%);
-        text-decoration: none;
-        font-size: 0.85rem;
+      }
 
-        &:hover {
-          text-decoration: underline;
-        }
+      &:focus-visible {
+        outline: 2px solid #818cf8;
+        outline-offset: 2px;
       }
     }
   }
@@ -129,7 +195,7 @@
         margin: 1rem 0 0.5rem;
       }
 
-      ul {
+      ul:not(.pagination) {
         list-style: none;
         display: grid;
         grid-template-columns: 1fr;

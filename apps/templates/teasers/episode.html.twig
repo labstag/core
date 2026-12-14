@@ -1,24 +1,29 @@
-<div class="background spoiler" data-bg="{{ site_asset(episode, 'img') }}"></div>
+<div class="background spoiler" data-bg="{{ site_asset(episode, 'img') }}" style="--image-url: url('{{ site_asset(episode, 'img') }}')"></div>
 <div class="wrapper">
     <h3 class="title">
-        #{{ episode.number }} {{ episode.title }}
+        <span class="episode-number">#{{ episode.number }}</span>
+        <span class="episode-title">{{ episode.title }}</span>
     </h3>
-    {% if episode.airDate is not null %}
-        <div>
-            {{ "Air date : %air_date%"|trans({'%air_date%': episode.airDate|format_date(locale: 'fr_FR', dateFormat: 'full')}) }}
-        </div>
-    {% endif %}
-    {% if episode.runtime is not null %}
-        <div class="duration">
-            {{ time_runtime(episode.runtime) }}
-        </div>
-    {% endif %}
+    <div class="episode-meta">
+        {% if episode.airDate is not null %}
+            <div class="episode-date">
+                {{ "Air date : %air_date%"|trans({'%air_date%': episode.airDate|format_date(locale: 'fr_FR', dateFormat: 'full')}) }}
+            </div>
+        {% endif %}
+        {% if episode.runtime is not null %}
+            <div class="duration">
+                {{ time_runtime(episode.runtime) }}
+            </div>
+        {% endif %}
+    </div>
 </div>
-<div class="overview html-content">
-    {{ episode.overview|raw }}
-</div>
+{% if episode.overview is not empty %}
+    <div class="overview html-content">
+        {{ episode.overview|raw }}
+    </div>
+{% endif %}
 <div class="links">
-    <a href="https://www.themoviedb.org/tv/{{ episode.refseason.refserie.tmdb }}/season/{{ episode.refseason.number }}/episode/{{ episode.number }}" target="_blank" title="{{ 'TMDB page for the serie'|trans|e('html_attr') }}">
+    <a class="btn-secondary" href="https://www.themoviedb.org/tv/{{ episode.refseason.refserie.tmdb }}/season/{{ episode.refseason.number }}/episode/{{ episode.number }}" target="_blank" rel="noopener noreferrer" title="{{ 'TMDB page for the episode'|trans|e('html_attr') }}">
         {{ 'TMDB page for the episode'|trans }}
     </a>
 </div>

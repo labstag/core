@@ -1,14 +1,13 @@
-<a href="{{ site_path(movie) }}">
-    <div class="background spoiler" data-bg="{{ site_asset(movie, 'poster') }}">
+<a class="movie-card" href="{{ site_path(movie) }}">
+    <div class="movie-media">
+        <div class="background spoiler" data-bg="{{ site_asset(movie, 'poster') }}" style="--image-url: url('{{ site_asset(movie, 'poster') }}')"></div>
         {% if movie.releaseDate != '' %}
-            <span class="year">
-                {{ movie.releaseDate|date('Y') }}
-            </span>
+            <div class="movie-badges">
+                <span class="movie-badge">{{ movie.releaseDate|date('Y') }}</span>
+            </div>
         {% endif %}
     </div>
-    <div class="wrapper">
-        <h2 class="title">
-            {{ movie.title }}
-        </h2>
+    <div class="movie-body">
+        <h2 class="title">{{ movie.title }}</h2>
     </div>
 </a>

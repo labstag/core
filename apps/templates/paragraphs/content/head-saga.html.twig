@@ -1,14 +1,31 @@
 {% use "elements.html.twig" %}
+{% set total = 0 %}
+{% for movie in saga.movies %}
+    {% if movie.enable %}
+        {% set total = total + 1 %}
+    {% endif %}
+{% endfor %}
 <section{% with {attr: paragraph_contextmenu(paragraph)} %}{{ block('attributes') }}{% endwith %}>
-	<div class="background" style="--image-url: url('{{ site_asset(saga, 'backdrop') }}')"></div>
-	<div class="content">
-        <div class="wrapper">
-            <h3 class="title">
-                {{ saga.title }}
-            </h3>
-            <div class="description html-content">
-                {{ saga.description|raw }}
+    <div class="first head-hero">
+        <div class="background" style="--image-url: url('{{ site_asset(saga, 'backdrop') }}')"></div>
+        <div class="content">
+            <div class="wrapper">
+                <div class="saga-hero">
+                    <h1 class="title">{{ saga.title }}</h1>
+                    {% if total != 0 %}
+                        <div class="saga-meta">
+                            <span class="saga-meta-item">{{ '%count% movies'|trans({'%count%': total}) }}</span>
+                        </div>
+                    {% endif %}
+                </div>
             </div>
         </div>
     </div>
+    {% if saga.description is not empty %}
+        <div class="second">
+            <div class="wrapper">
+                <div class="description html-content">{{ saga.description|raw }}</div>
+            </div>
+        </div>
+    {% endif %}
 </section>

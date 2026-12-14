@@ -1,95 +1,72 @@
 {% use "elements.html.twig" %}
 <section{% with {attr: paragraph_contextmenu(paragraph)} %}{{ block('attributes') }}{% endwith %}>
-	<div class="first">
+    <div class="first head-hero">
         <div class="background" style="--image-url: url('{{ site_asset(movie, 'backdrop') }}')"></div>
-        <div class="content">
-            <div class="wrapper">
-                <h3 class="title">
-                    {{ movie.title }}
-                </h3>
-                {% if movie.categories|length > 0 %}
-                    <div class="categories">
-                        {% for category in movie.categories %}
-                            <span class="categorie-{{ category.slug }}">
-                                <a href="{{ site_path(category) }}">
-                                    {{ category.title }}
-                                </a>
-                            </span>
-                        {% endfor %}
-                    </div>
-                {% endif %}
-                <div class="citation">{{ movie.citation|raw }}</div>
-                <ul>
+        <div class="wrapper">
+            <div class="content">
+                <h1 class="title">{{ movie.title }}</h1>
+                <div class="meta">
+                    {% if movie.releaseDate != null %}
+                        <span class="date">{{ movie.releaseDate|date('d/m/Y') }}</span>
+                    {% endif %}
+                    {% if movie.duration != '' %}
+                        <span class="duration">{{ time_runtime(movie.duration) }}</span>
+                    {% endif %}
                     {% if movie.certification != '' %}
-                        <li class="certification">
-                            <b>
-                                {{ 'Certification'|trans }}
-                            </b>
+                        <span class="certification">
                             {% if movie.certification =='U' or movie.certification == 'TP' %}
                                 {{ 'All public'|trans }}
                             {% else %}
                                 {{ movie.certification }}
                             {% endif %}
-                        </li>
-                    {% endif %}
-                    {% if movie.releaseDate != null %}
-                        <li class="release-date">
-                            <b>
-                                {{ 'Release date'|trans }}
-                            </b>
-                            {{ movie.releaseDate|date('d/m/Y') }}
-                        </li>
-                    {% endif %}
-                    {% if movie.countries|length != 0 %}
-                        <li class="country">
-                            <b>
-                                {{ 'Country'|trans }}
-                            </b>
-                            {% for country in movie.countries %}
-                                {{ country|country_name  }}{% if not loop.last %}, {% endif %}
-                            {% endfor %}
-                        </li>
-                    {% endif %}
-                    {% if movie.duration != '' %}
-                        <li class="duration">
-                            <b>
-                                {{ 'Duration'|trans }}
-                            </b>
-                            {{ time_runtime(movie.duration) }}
-                        </li>
+                        </span>
                     {% endif %}
                     {% if movie.evaluation != null %}
-                        <li class="evaluation"{% if movie.votes != null %} title="{{ 'Votes %d'|trans({'%d': movie.votes})|e('html_attr') }}"{% endif %}>
-                            <b>
-                                {{ 'Evaluation'|trans }}
-                            </b>
-                            {{ movie.evaluation }}
-                        </li>
+                        <span class="evaluation"{% if movie.votes != null %} title="{{ 'Votes %d'|trans({'%d': movie.votes})|e('html_attr') }}"{% endif %}>
+                            {{ 'Evaluation'|trans }} {{ movie.evaluation }}
+                        </span>
                     {% endif %}
-                    {% if movie.companies|length != 0 %}
-                        <li class="companies">
-                            <b>
-                                {{ 'Production companies'|trans }}
-                            </b>
-                            {% for company in movie.companies %}
-                                {% if company.url != '' %}
-                                    <a href="{{ company.url }}" target="_blank" title="{{ company.title|e('html_attr') }}">{{ company.title }}</a>
-                                {% else %}
-                                    {{ company.title }}
-                                {% endif %}
-                                {% if not loop.last %}, {% endif %}
-                            {% endfor %}
-                        </li>
-                    {% endif %}
-                </ul>
-                <div class="links">
-                    <a href="https://www.imdb.com/title/{{ movie.imdb }}" target="_blank" title="{{ 'IMDB page for the movie'|trans|e('html_attr') }}">
-                        {{ 'IMDB page for the movie'|trans }}
-                    </a>
-                    <a href="https://www.themoviedb.org/movie/{{ movie.tmdb }}" target="_blank" title="{{ 'TMDB page for the movie'|trans|e('html_attr') }}">
-                        {{ 'TMDB page for the movie'|trans }}
-                    </a>
                 </div>
+                {% if movie.categories|length > 0 %}
+                    <div class="categories">
+                        {% for category in movie.categories %}
+                            <span class="category-{{ category.slug }}">
+                                <a href="{{ site_path(category) }}">{{ category.title }}</a>
+                            </span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                {% if movie.citation %}
+                    <div class="citation html-content">{{ movie.citation|raw }}</div>
+                {% endif %}
+                {% if movie.countries|length != 0 %}
+                    <p class="movie-detail">
+                        <span class="meta-label">{{ 'Country'|trans }} :</span>
+                        {% for country in movie.countries %}{{ country|country_name }}{% if not loop.last %}, {% endif %}{% endfor %}
+                    </p>
+                {% endif %}
+                {% if movie.companies|length != 0 %}
+                    <p class="companies">
+                        <span class="meta-label">{{ 'Production companies'|trans }} :</span>
+                        {% for company in movie.companies %}
+                            {% if company.url != '' %}
+                                <a href="{{ company.url }}" target="_blank" rel="noopener noreferrer" title="{{ company.title|e('html_attr') }}">{{ company.title }}</a>
+                            {% else %}
+                                <span>{{ company.title }}</span>
+                            {% endif %}{% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    </p>
+                {% endif %}
+                {% if movie.imdb != '' or movie.tmdb != '' %}
+                    <div class="links">
+                        {% if movie.imdb != '' %}
+                            <a class="btn-secondary" href="https://www.imdb.com/title/{{ movie.imdb }}" target="_blank" rel="noopener noreferrer" title="{{ 'IMDB page for the movie'|trans|e('html_attr') }}">IMDB</a>
+                        {% endif %}
+                        {% if movie.tmdb != '' %}
+                            <a class="btn-secondary" href="https://www.themoviedb.org/movie/{{ movie.tmdb }}" target="_blank" rel="noopener noreferrer" title="{{ 'TMDB page for the movie'|trans|e('html_attr') }}">TMDB</a>
+                        {% endif %}
+                    </div>
+                {% endif %}
             </div>
         </div>
     </div>

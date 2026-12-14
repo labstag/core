@@ -2565,6 +2565,30 @@
         <source>Toggle navigation</source>
         <target>Basculer la navigation</target>
       </trans-unit>
+      <trans-unit id="menu01" resname="Menu">
+        <source>Menu</source>
+        <target>Menu</target>
+      </trans-unit>
+      <trans-unit id="skip01" resname="Aller au contenu principal">
+        <source>Aller au contenu principal</source>
+        <target>Aller au contenu principal</target>
+      </trans-unit>
+      <trans-unit id="close01" resname="Fermer">
+        <source>Fermer</source>
+        <target>Fermer</target>
+      </trans-unit>
+      <trans-unit id="empty01" resname="Aucun contenu pour le moment.">
+        <source>Aucun contenu pour le moment.</source>
+        <target>Aucun contenu pour le moment.</target>
+      </trans-unit>
+      <trans-unit id="nav01" resname="Navigation">
+        <source>Navigation</source>
+        <target>Navigation</target>
+      </trans-unit>
+      <trans-unit id="pagin01" resname="Pagination">
+        <source>Pagination</source>
+        <target>Pagination</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
