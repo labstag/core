@@ -1,34 +1,23 @@
 @use "../placeholders" as *;
 @use "../mixins";
 @use "../icons";
-
 @use "../variables";
 
 .teaser-season {
   @extend %teaser;
   @extend %card;
   height: 100%;
+  overflow: hidden;
 
-  a {
+  .season-card {
     height: 100%;
-  }
-
-  .title {
-    &::before {
-      @extend .iconbefore;
-      @extend .icon-tv;
-    }
-  }
-
-  a {
     display: grid;
     grid-template-areas:
       "img"
       "content"
       "overview";
     grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr auto;
-    gap: 12px;
+    grid-template-rows: auto auto 1fr;
     color: inherit;
     text-decoration: none;
 
@@ -36,9 +25,8 @@
       grid-template-areas:
         "img content"
         "overview overview";
-      grid-template-columns: 180px 1fr;
-      gap: 16px;
-      grid-template-rows: 1fr auto;
+      grid-template-columns: minmax(180px, 220px) 1fr;
+      grid-template-rows: auto 1fr;
     }
   }
 
@@ -47,52 +35,82 @@
   }
 
   .background {
-    height: 180px;
-    border-radius: 8px;
+    min-height: 260px;
+    height: 100%;
+    border-bottom: 1px solid #2a2f3a;
+
+    @include mixins.respond-to(md) {
+      border-bottom: 0;
+      border-right: 1px solid #2a2f3a;
+    }
   }
 
   .wrapper {
     grid-area: content;
-    padding: 0.5rem 0;
-
-    .title {
-      text-align: center;
-    }
-
-    .dates,
-    .duration,
-    .episodes {
-      text-align: left;
-    }
-  }
-
-  .overview {
-    grid-area: overview;
-    color: variables.$colortext-muted;
-    font-size: 0.85rem;
-    margin-top: 0.5rem;
-    padding: 0 1rem 1rem;
-    text-align: justify;
-    min-height: 4.5em;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
 
   .title {
-    font-size: 1.1rem;
-    margin: 0 0 0.25rem;
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: variables.$colortext;
+
+    &::before {
+      @extend .iconbefore;
+      @extend .icon-tv;
+      margin-right: 0.4rem;
+      color: #a5b4fc;
+    }
+  }
+
+  .season-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    color: #d7dbe3;
+    font-size: 0.92rem;
   }
 
   .dates,
   .duration,
   .episodes {
-    color: variables.$colortext-muted;
-    font-size: 0.85rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    line-height: 1.45;
   }
 
+  .duration::before {
+    @extend .iconbefore;
+    @extend .icon-runtime;
+    margin-top: 0.15rem;
+    flex: 0 0 auto;
+  }
 
-  .duration {
-    &::before {
-      @extend .iconbefore;
-      @extend .icon-runtime;
+  .overview {
+    grid-area: overview;
+    padding: 0 1rem 1rem;
+    color: variables.$colortext-muted;
+    line-height: 1.6;
+    text-align: left;
+
+    p:last-child {
+      margin-bottom: 0;
     }
+  }
+
+  .season-card:hover .title,
+  .season-card:focus-visible .title {
+    color: #a5b4fc;
+  }
+
+  .season-card:focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 3px;
+    border-radius: 8px;
   }
 }

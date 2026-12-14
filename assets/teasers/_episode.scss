@@ -22,18 +22,22 @@
       "img content"
       "overview overview"
       "links links";
-    grid-template-columns: minmax(180px, 2fr) 3fr;
+    grid-template-columns: minmax(220px, 300px) 1fr;
     gap: 0;
     grid-template-rows: auto 1fr auto;
   }
 
   .background {
     grid-area: img;
-    min-height: 220px;
-    height: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    height: auto;
     border-bottom: 1px solid #2a2f3a;
 
     @include mixins.respond-to(md) {
+      aspect-ratio: auto;
+      min-height: 100%;
+      height: 100%;
       border-bottom: 0;
       border-right: 1px solid #2a2f3a;
     }
@@ -41,10 +45,11 @@
 
   .wrapper {
     grid-area: content;
-    padding: 1rem;
+    padding: 1rem 1.1rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+    justify-content: center;
   }
 
   .title {
@@ -70,7 +75,12 @@
     font-size: 0.92rem;
   }
 
-  .episode-date,
+  .episode-date {
+    color: variables.$colortext-muted;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
   .duration {
     display: flex;
     align-items: flex-start;
@@ -102,20 +112,30 @@
   .links {
     grid-area: links;
     padding: 0 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
   }
 
-  .btn-secondary {
+  .links .episode-date {
+    margin: 0;
+  }
+
+  .episode-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 2.5rem;
-    padding: 0.55rem 0.9rem;
-    border-radius: 0.7rem;
+    align-self: center;
+    min-height: 2.25rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
     border: 1px solid #3a4150;
-    background: rgba(15, 17, 21, 0.45);
-    color: variables.$colortext;
-    text-decoration: none;
+    background: rgba(15, 17, 21, 0.35);
+    color: #d7dbe3;
+    font-size: 0.85rem;
     font-weight: 600;
+    text-decoration: none;
     transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 
     &:hover {

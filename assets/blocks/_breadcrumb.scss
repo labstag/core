@@ -1,30 +1,53 @@
 @use "../mixins";
+@use "../variables";
 
 .block_breadcrumb {
   display: block;
+  padding: 0.75rem 0;
+  font-size: 0.9rem;
 
   ul {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-
-    @include mixins.respond-to(md) {
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
   li {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    color: variables.$colortext-muted;
+
     & + li::before {
-      content: "/";
-      margin: 0 8px;
-      color: #a0a8b8;
+      content: "›";
+      margin: 0 0.65rem;
+      color: #6b7280;
+      font-size: 0.95em;
+    }
+  }
+
+  a {
+    color: #a5b4fc;
+    text-decoration: none;
+
+    &:hover {
+      color: #c7d2fe;
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #818cf8;
+      outline-offset: 2px;
+      border-radius: 4px;
     }
   }
 
   [aria-current="page"] span {
-    color: #e8e8ea;
+    color: variables.$colortext;
     font-weight: 600;
   }
 }

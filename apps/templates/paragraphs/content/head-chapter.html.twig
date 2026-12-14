@@ -1,15 +1,15 @@
 {% use "elements.html.twig" %}
 <section{% with {attr: paragraph_contextmenu(paragraph)} %}{{ block('attributes') }}{% endwith %}>
-    <div class="background" style="--image-url: url('{{ site_asset(chapter, 'img') }}')"></div>
-    <div class="content">
+    <div class="head-hero">
+        <div class="background" style="--image-url: url('{{ site_asset(chapter, 'img') }}')"></div>
         <div class="wrapper">
-            <div class="chapter-hero">
+            <div class="content">
                 <h1 class="title">{{ chapter.title }}</h1>
-                <div class="chapter-meta">
+                <div class="meta">
                     {% if configuration.usershow %}
-                        <span class="chapter-meta-item author">{{ 'Author : %author%'|trans({ '%author%': chapter.refstory.refuser.username }) }}</span>
+                        <span class="meta-item author">{{ 'Author : %author%'|trans({ '%author%': chapter.refstory.refuser.username }) }}</span>
                     {% endif %}
-                    <span class="chapter-meta-item date">{{ 'Creation date : %date%'|trans({ '%date%': chapter.createdat|format_date(locale: 'fr_FR', dateFormat: 'full') }) }}</span>
+                    <span class="meta-item date">{{ 'Creation date : %date%'|trans({ '%date%': chapter.createdat|format_date(locale: 'fr_FR', dateFormat: 'full') }) }}</span>
                 </div>
             </div>
         </div>

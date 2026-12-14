@@ -5,11 +5,6 @@
         <span class="episode-title">{{ episode.title }}</span>
     </h3>
     <div class="episode-meta">
-        {% if episode.airDate is not null %}
-            <div class="episode-date">
-                {{ "Air date : %air_date%"|trans({'%air_date%': episode.airDate|format_date(locale: 'fr_FR', dateFormat: 'full')}) }}
-            </div>
-        {% endif %}
         {% if episode.runtime is not null %}
             <div class="duration">
                 {{ time_runtime(episode.runtime) }}
@@ -23,7 +18,12 @@
     </div>
 {% endif %}
 <div class="links">
-    <a class="btn-secondary" href="https://www.themoviedb.org/tv/{{ episode.refseason.refserie.tmdb }}/season/{{ episode.refseason.number }}/episode/{{ episode.number }}" target="_blank" rel="noopener noreferrer" title="{{ 'TMDB page for the episode'|trans|e('html_attr') }}">
-        {{ 'TMDB page for the episode'|trans }}
+    {% if episode.airDate is not null %}
+        <div class="episode-date">
+            {{ "Air date : %air_date%"|trans({'%air_date%': episode.airDate|format_date(locale: 'fr_FR', dateFormat: 'full')}) }}
+        </div>
+    {% endif %}
+    <a class="episode-link" href="https://www.themoviedb.org/tv/{{ episode.refseason.refserie.tmdb }}/season/{{ episode.refseason.number }}/episode/{{ episode.number }}" target="_blank" rel="noopener noreferrer" title="{{ 'TMDB page for the episode'|trans|e('html_attr') }}">
+        TMDB
     </a>
 </div>

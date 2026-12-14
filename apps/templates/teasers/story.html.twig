@@ -1,6 +1,8 @@
 {% set chapters = story.chapters|enable %}
-<a href="{{ site_path(story) }}" title="{{ story.title|e('html_attr') }}">
-    <div class="background spoiler" data-bg="{{ site_asset(story, 'img') }}"></div>
+<a class="story-card" href="{{ site_path(story) }}" title="{{ story.title|e('html_attr') }}">
+    <div class="story-media">
+        <div class="background spoiler" data-bg="{{ site_asset(story, 'img') }}" style="--image-url: url('{{ site_asset(story, 'img') }}')"></div>
+    </div>
     <div class="wrapper">
         {% if story.tags|length > 0 %}
             <div class="tags">
@@ -9,22 +11,16 @@
                 {% endfor %}
             </div>
         {% endif %}
-        <h2 class="title">
-            {{ story.title }}
-        </h2>
-        {% if configuration.usershow %}
-            <div class="author">
-                {{ 'Author : %author%'|trans({ '%author%': story.refuser.username }) }}
-            </div>
+        <h2 class="title">{{ story.title }}</h2>
+        <div class="story-meta">
+            {% if configuration.usershow %}
+                <div class="author">{{ 'Author : %author%'|trans({ '%author%': story.refuser.username }) }}</div>
+            {% endif %}
+            <div class="date">{{ 'Creation date : %date%'|trans({ '%date%': story.createdat|date('d/m/Y') }) }}</div>
+            <div class="chapters">{{ 'Number of chapters : %count%'|trans({ '%count%': chapters|length }) }}</div>
+        </div>
+        {% if story.resume is not empty %}
+            <div class="resume html-content">{{ story.resume|raw }}</div>
         {% endif %}
-        <div class="date">
-            {{ 'Creation date : %date%'|trans({ '%date%': story.createdat|date('d/m/Y') }) }}
-        </div>
-        <div class="chapters">
-            {{ 'Number of chapters : %count%'|trans({ '%count%': chapters|length }) }}
-        </div>
-        <div class="resume html-content">
-            {{ story.resume|raw }}
-        </div>
     </div>
 </a>

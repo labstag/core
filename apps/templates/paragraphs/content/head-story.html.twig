@@ -1,17 +1,17 @@
 {% set chapters = story.chapters|enable %}
 {% use "elements.html.twig" %}
 <section{% with {attr: paragraph_contextmenu(paragraph)} %}{{ block('attributes') }}{% endwith %}>
-    <div class="background" style="--image-url: url('{{ site_asset(story, 'img') }}')"></div>
-    <div class="content">
+    <div class="head-hero">
+        <div class="background" style="--image-url: url('{{ site_asset(story, 'img') }}')"></div>
         <div class="wrapper">
-            <div class="story-hero">
+            <div class="content">
                 <h1 class="title">{{ story.title }}</h1>
-                <div class="story-meta">
+                <div class="meta">
                     {% if configuration.usershow %}
-                        <span class="story-meta-item author">{{ 'Author : %author%'|trans({ '%author%': story.refuser.username }) }}</span>
+                        <span class="meta-item author">{{ 'Author : %author%'|trans({ '%author%': story.refuser.username }) }}</span>
                     {% endif %}
-                    <span class="story-meta-item chapters">{{ 'Number of chapters : %count%'|trans({ '%count%': chapters|length }) }}</span>
-                    <span class="story-meta-item date">{{ 'Creation date : %date%'|trans({ '%date%': story.createdat|format_date(locale: 'fr_FR', dateFormat: 'full') }) }}</span>
+                    <span class="meta-item chapters">{{ 'Number of chapters : %count%'|trans({ '%count%': chapters|length }) }}</span>
+                    <span class="meta-item date">{{ 'Creation date : %date%'|trans({ '%date%': story.createdat|format_date(locale: 'fr_FR', dateFormat: 'full') }) }}</span>
                 </div>
                 {% if story.tags|length > 0 %}
                     <div class="tags">
@@ -24,10 +24,8 @@
                 {% endif %}
                 {% set pdf = site_asset(story, 'pdf', false) %}
                 {% if pdf != '' %}
-                    <div class="pdf">
-                        <a class="btn-secondary" href="{{ pdf }}" target="_blank" rel="noopener noreferrer">
-                            {{ 'Download the PDF version'|trans }}
-                        </a>
+                    <div class="links">
+                        <a class="btn-secondary" href="{{ pdf }}" target="_blank" rel="noopener noreferrer">{{ 'Download the PDF version'|trans }}</a>
                     </div>
                 {% endif %}
             </div>

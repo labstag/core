@@ -1,19 +1,20 @@
-<a href="{{ site_path(chapter) }}" title="{{ chapter.title|e('html_attr') }}">
-    <div class="background spoiler" data-bg="{{ site_asset(chapter, 'img') }}"></div>
-    <div class="wrapper">
-        <h2 class="title">
-            {{ chapter.title }}
-        </h2>
-        <div class="date">
-            {{ 'Creation date : %date%'|trans({ '%date%': chapter.createdat|date('d/m/Y') }) }}
+{% set img = site_asset(chapter, 'img') %}
+<a class="chapter-card" href="{{ site_path(chapter) }}" title="{{ chapter.title|e('html_attr') }}">
+    <div class="chapter-media">
+        <div class="background spoiler" data-bg="{{ img }}" style="--image-url: url('{{ img }}')"></div>
+    </div>
+    <div class="chapter-body">
+        <h2 class="title">{{ chapter.title }}</h2>
+        <div class="meta">
+            <span class="meta-item date">{{ 'Creation date : %date%'|trans({ '%date%': chapter.createdat|date('d/m/Y') }) }}</span>
+            {% if configuration.usershow %}
+                <span class="meta-item author">{{ 'Author : %author%'|trans({ '%author%': chapter.refstory.refuser.username }) }}</span>
+            {% endif %}
         </div>
-        {% if configuration.usershow %}
-            <div class="author">
-                {{ 'Author : %author%'|trans({ '%author%': chapter.refstory.refuser.username }) }}
+        {% if chapter.resume is not empty %}
+            <div class="resume html-content">
+                {{ chapter.resume|raw }}
             </div>
         {% endif %}
-        <div class="resume html-content">
-            {{ chapter.resume|raw }}
-        </div>
     </div>
 </a>
