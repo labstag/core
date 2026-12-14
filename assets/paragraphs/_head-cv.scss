@@ -17,8 +17,8 @@
 
     @include mixins.respond-to(md) {
       grid-template-areas:
-        "title1 pdf"
-        "title2 pdf";
+        "pdf title1"
+        "pdf title2";
     }
   }
 
