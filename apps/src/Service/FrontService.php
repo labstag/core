@@ -164,10 +164,16 @@ class FrontService extends AbstractController
             $response->setLastModified($cacheData['lastModified']);
         }
 
-        $response->setPublic();
-        $response->setSharedMaxAge(3600);
-        $response->setMaxAge(3600);
-        $response->headers->addCacheControlDirective('must-revalidate', true);
+        if ($this->isGranted('IS_AUTHENTICATED_REMEMBERED')) {
+            $response->setPrivate();
+            $response->setMaxAge(0);
+            $response->headers->addCacheControlDirective('no-store', true);
+        } else {
+            $response->setPublic();
+            $response->setMaxAge(0);
+            $response->setSharedMaxAge(3600);
+            $response->headers->addCacheControlDirective('must-revalidate', true);
+        }
 
         // 304 Not Modified support
         if ($response->isNotModified($request)) {
