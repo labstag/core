@@ -19,6 +19,28 @@ class EpisodeData extends SeasonData implements DataInterface
     }
 
     #[Override]
+    public function generateSlug(object $entity): array
+    {
+        $season = $entity->getRefseason();
+        if (null === $season) {
+            throw new \InvalidArgumentException('Episode has no season');
+        }
+
+        return parent::generateSlug($season);
+    }
+
+    #[Override]
+    public function getTitleMeta(object $entity): string
+    {
+        $season = $entity->getRefseason();
+        if (null === $season) {
+            return $this->getTitle($entity);
+        }
+
+        return parent::getTitleMeta($season) . ' - ' . $this->getTitle($entity);
+    }
+
+    #[Override]
     public function getDefaultImage(object $entity): ?string
     {
         return $entity->getImg();

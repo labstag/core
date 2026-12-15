@@ -2,60 +2,34 @@
 @use "../placeholders" as *;
 
 .paragraph_last-story {
-  .wrapper:nth-child(1) {
-    display: grid;
-    grid-template-areas:
-      "title"
-      "list"
-      "link";
-    grid-template-columns: 1fr;
-
-    @include mixins.respond-to(md) {
-      grid-template-columns: 4fr 1fr;
-      grid-template-areas:
-        "title title"
-        "list link";
-      gap: 16px;
-    }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
   }
 
-  h2 {
-    grid-area: title;
+  .title {
+    margin: 0;
   }
 
-  .link {
-    grid-area: link;
-    align-self: start;
-    text-align: center;
-    padding: 1rem;
-
-    a {
-      @extend %btn;
-    }
-  }
-
-  .list {
-    grid-area: list;
+  .btn {
+    @extend %btn;
   }
 
   ul:not(.pagination) {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 1.25rem;
 
     @include mixins.respond-to(md) {
-      grid-template-columns: 1fr 1fr;
-
-      li:nth-child(odd) {
-        margin-top: 40px;
-        align-self: start;
-      }
+      grid-template-columns: repeat(2, minmax(0, 1fr));
 
       li:nth-child(even) {
-        align-self: center;
+        margin-top: 2.5rem;
       }
     }
   }
-
-  li {}
 }

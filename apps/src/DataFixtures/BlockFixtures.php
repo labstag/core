@@ -70,7 +70,7 @@ class BlockFixtures extends FixtureAbstract implements DependentFixtureInterface
         $page = $this->getPageByTitle('Mes étoiles github');
         $this->setLink($page, $links);
         $mediaLinks = [];
-        foreach (['Sortie de la semaine', 'Ludothèque', 'Mes séries favorites', 'Mes derniers films vus', 'Artistes'] as $title) {
+        foreach (['Sorties de la semaine', 'Ludothèque', 'Mes séries favorites', 'Mes derniers films vus', 'Artistes'] as $title) {
             $mediaPage = $this->getPageByTitle($title);
             if ($mediaPage instanceof Page) {
                 $mediaLinks[] = [

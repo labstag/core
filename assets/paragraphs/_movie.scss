@@ -2,8 +2,6 @@
 @use "../variables";
 @use "../icons";
 
-@use "sass:color";
-
 .paragraph_movie {
   .wrapper {
     .content {
@@ -12,88 +10,60 @@
         "aside"
         "list";
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 1.25rem;
+      align-items: start;
 
       @include mixins.respond-to(md) {
-        grid-template-columns: 4fr 1fr;
-        grid-template-areas:
-          "list aside";
+        grid-template-columns: minmax(0, 4fr) minmax(260px, 1fr);
+        grid-template-areas: "list aside";
       }
     }
   }
 
   .notfound {
+    grid-area: list;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #cccccc;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px #c0392b22;
-    padding: 1.5em;
-    margin: 2em 0;
+    background: #1a1d24;
+    border: 1px solid #3a4150;
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin: 1rem 0;
 
     .text {
-      color: #c0392b;
-      font-weight: bold;
-      font-size: 1.2em;
+      color: variables.$colortext-muted;
+      font-weight: 600;
+      font-size: 1rem;
+
       &::before {
         @extend .iconbefore;
         @extend .icon-movie;
+        color: #818cf8;
       }
     }
   }
-
-  .title {}
 
   aside {
     grid-area: aside;
 
     form {
-      padding: 5px;
-      background-color: #363636;
+      padding: 1rem;
+      background: #1a1d24;
+      border: 1px solid #3a4150;
+      border-radius: 14px;
     }
   }
 
   ul:not(.pagination) {
     grid-area: list;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     align-items: start;
-    grid-template-rows: 1fr;
-    gap: 12px;
-    height: auto;
-
-    @include mixins.respond-to(md) {
-      grid-template-columns: repeat(3, 1fr);
-    }
+    gap: 1.25rem;
   }
 
-  li {
-    display: flex;
-    flex-direction: column;
-    height: 550px;
-
-    &.teaser-movie {
-      background-color: color.scale(variables.$colorbg, $lightness: 15%);
-
-      &:nth-child(even) {
-        background-color: color.scale(variables.$colorbg, $lightness: 10%);
-      }
-
-      .background {
-        background-position: center;
-        background-repeat: no-repeat;
-        background-size: contain;
-        background-color: #000;
-        min-height: 324px;
-        display: flex;
-      }
-    }
-
-    .wrapper {
-      padding: 1rem;
-    }
+  .navigation {
+    margin-top: 1rem;
   }
-
-  .navigation {}
 }

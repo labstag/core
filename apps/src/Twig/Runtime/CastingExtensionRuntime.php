@@ -69,10 +69,10 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
      */
     public function episodes($data): array
     {
-        $repository  = $this->entityManager->getRepository(Episode::class);
-        $episodes    = $repository->getByCasting($data->getId());
-        $tab['crew'] = $this->getPersonByEntity($episodes, 'crew', $data->getId());
+        $repository = $this->entityManager->getRepository(Episode::class);
+        $episodes   = $repository->getByCasting($data->getId());
         $tab['cast'] = $this->getPersonByEntity($episodes, 'cast', $data->getId());
+        $tab['crew'] = $this->filterSeen($this->getPersonByEntity($episodes, 'crew', $data->getId()), $tab['cast']);
 
         return $tab;
     }
@@ -83,10 +83,10 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
      */
     public function movies($data): array
     {
-        $repository  = $this->entityManager->getRepository(Movie::class);
-        $movies      = $repository->getByCasting($data->getId());
-        $tab['crew'] = $this->getPersonByEntity($movies, 'crew', $data->getId());
+        $repository = $this->entityManager->getRepository(Movie::class);
+        $movies     = $repository->getByCasting($data->getId());
         $tab['cast'] = $this->getPersonByEntity($movies, 'cast', $data->getId());
+        $tab['crew'] = $this->filterSeen($this->getPersonByEntity($movies, 'crew', $data->getId()), $tab['cast']);
 
         return $tab;
     }
@@ -97,10 +97,10 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
      */
     public function series($data): array
     {
-        $repository  = $this->entityManager->getRepository(Serie::class);
-        $series      = $repository->getByCasting($data->getId());
-        $tab['crew'] = $this->getPersonByEntity($series, 'crew', $data->getId());
+        $repository = $this->entityManager->getRepository(Serie::class);
+        $series     = $repository->getByCasting($data->getId());
         $tab['cast'] = $this->getPersonByEntity($series, 'cast', $data->getId());
+        $tab['crew'] = $this->filterSeen($this->getPersonByEntity($series, 'crew', $data->getId()), $tab['cast']);
 
         return $tab;
     }
@@ -143,6 +143,7 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
     private function getPersonByEntity(array $entities, string $type, string $personId): array
     {
         $tab = [];
+        $seen = [];
         foreach ($entities as $entity) {
             $casting = $entity->getCasting();
             if (!isset($casting[$type])) {
@@ -154,6 +155,12 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
                     continue;
                 }
 
+                $id = $entity->getId();
+                if (isset($seen[$id])) {
+                    continue;
+                }
+
+                $seen[$id] = true;
                 $row['entity'] = $entity;
 
                 $tab[] = $row;
@@ -161,6 +168,33 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
         }
 
         return $tab;
+    }
+
+    /**
+     * @param array<mixed> $rows
+     * @param array<mixed> $existing
+     *
+     * @return array<mixed>
+     */
+    private function filterSeen(array $rows, array $existing): array
+    {
+        $seen = [];
+        foreach ($existing as $row) {
+            $seen[$row['entity']->getId()] = true;
+        }
+
+        $filtered = [];
+        foreach ($rows as $row) {
+            $id = $row['entity']->getId();
+            if (isset($seen[$id])) {
+                continue;
+            }
+
+            $seen[$id] = true;
+            $filtered[] = $row;
+        }
+
+        return $filtered;
     }
 
     /** @param array<mixed> $tab */

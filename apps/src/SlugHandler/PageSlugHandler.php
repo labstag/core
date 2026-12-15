@@ -82,7 +82,6 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
         &$needToChangeSlug,
     ): void
     {
-        unset($slug);
         $this->objectManager       = $sluggableAdapter->getObjectManager();
         /** @var EntityManagerInterface $objectManager */
         $objectManager             = $this->objectManager;
@@ -94,12 +93,34 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
         $this->suffix            = $options['suffix'] ?? '';
 
         if (!$this->isInsert && !$needToChangeSlug) {
-            /** @var EntityManagerInterface $objectManager */
-            $objectManager = $this->objectManager;
-            $changeSet     = $sluggableAdapter->getObjectChangeSet($objectManager->getUnitOfWork(), $object);
+            $changeSet = $sluggableAdapter->getObjectChangeSet($objectManager->getUnitOfWork(), $object);
             if (isset($changeSet[$options['parentRelationField']])) {
                 $needToChangeSlug = true;
             }
+        }
+
+        if ($needToChangeSlug || $this->isInsert) {
+            return;
+        }
+
+        $wrapper        = AbstractWrapper::wrap($object, $this->objectManager);
+        $parent         = $wrapper->getPropertyValue($options['parentRelationField']);
+        $expectedPrefix = '';
+        if ($parent) {
+            $parent         = AbstractWrapper::wrap($parent, $this->objectManager);
+            $expectedPrefix = (string) ($parent->getPropertyValue($config['slug']) ?? '');
+            if ('' !== $expectedPrefix && isset($options['suffix'])) {
+                $expectedPrefix = u($expectedPrefix)->trimSuffix($options['suffix'])->toString();
+            }
+        }
+
+        if ('' === $expectedPrefix) {
+            return;
+        }
+
+        $current = (string) ($wrapper->getPropertyValue($config['slug']) ?? $slug ?? '');
+        if (!str_starts_with($current, $expectedPrefix . $this->usedPathSeparator)) {
+            $needToChangeSlug = true;
         }
     }
 
@@ -135,7 +156,6 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
 
     public function postSlugBuild(SluggableAdapter $sluggableAdapter, array &$config, $object, &$slug): void
     {
-        unset($sluggableAdapter, $slug);
         $options          = $config['handlers'][static::class];
         $this->parentSlug = '';
 
@@ -161,12 +181,15 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
     {
         unset($separator, $object);
         $slug = ($text ?? '') . $this->suffix;
-
         if (0 !== strlen($this->parentSlug)) {
-            return $this->parentSlug . $this->usedPathSeparator . $slug;
+            $prefix = $this->parentSlug . $this->usedPathSeparator;
+            if (str_starts_with($slug, $prefix)) {
+                return $slug;
+            }
+
+            return $prefix . $slug;
         }
 
-        // if no parentSlug, apply our prefix
         return $this->prefix . $slug;
     }
 
@@ -238,14 +261,14 @@ class PageSlugHandler implements SlugHandlerWithUniqueCallbackInterface
             ]
         );
 
+        $asciiSlugger = new AsciiSlugger();
         foreach ($existingPages as $existingPage) {
             if ($existingPage === $object) {
                 continue;
             }
 
-            $existingPage->setPage(PageEnum::PAGE->value);
-            $asciiSlugger = new AsciiSlugger();
-            $existingPage->setPage($asciiSlugger->slug((string) $object->getTitle())->lower());
+            $existingPage->setType(PageEnum::PAGE->value);
+            $existingPage->setSlug((string) $asciiSlugger->slug((string) $existingPage->getTitle())->lower());
             $objectManager->persist($existingPage);
         }
     }

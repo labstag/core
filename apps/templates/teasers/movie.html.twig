@@ -1,6 +1,7 @@
+{% set img = site_asset(movie, 'poster') %}
 <a class="movie-card" href="{{ site_path(movie) }}">
     <div class="movie-media">
-        <div class="background spoiler" data-bg="{{ site_asset(movie, 'poster') }}" style="--image-url: url('{{ site_asset(movie, 'poster') }}')"></div>
+        <div class="background spoiler" data-bg="{{ img }}" style="--image-url: url('{{ img }}')"></div>
         {% if movie.releaseDate != '' %}
             <div class="movie-badges">
                 <span class="movie-badge">{{ movie.releaseDate|date('Y') }}</span>
@@ -9,5 +10,15 @@
     </div>
     <div class="movie-body">
         <h2 class="title">{{ movie.title }}</h2>
+        {% if movie.duration is not null or movie.evaluation is not null %}
+            <div class="movie-meta">
+                {% if movie.duration is not null %}
+                    <span class="meta-item duration">{{ time_runtime(movie.duration) }}</span>
+                {% endif %}
+                {% if movie.evaluation is not null %}
+                    <span class="meta-item rating">{{ movie.evaluation|round(1) }}/10</span>
+                {% endif %}
+            </div>
+        {% endif %}
     </div>
 </a>

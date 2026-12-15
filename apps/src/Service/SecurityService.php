@@ -203,13 +203,7 @@ class SecurityService
      */
     private function getRedirections(bool $regex): array
     {
-        return $this->redirectionRepository->findBy(
-            [
-                'enable' => true,
-                'regex'  => $regex,
-            ],
-            ['position' => 'ASC']
-        );
+        return $this->redirectionRepository->findEnabled($regex);
     }
 
     private function getUrlFavicon(): ?object

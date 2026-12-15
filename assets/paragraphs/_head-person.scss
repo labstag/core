@@ -3,18 +3,22 @@
 @use "../variables";
 @use "../icons";
 
-@use "sass:color";
-
 .paragraph_head-person {
-  .first {
+  .head-hero {
     @extend %head;
+  }
 
+  .first {
     .wrapper {
       align-items: flex-end;
     }
 
     .content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
       padding: clamp(1.5rem, 3vw, 2.5rem) 1rem;
+      max-width: 900px;
     }
 
     .background {
@@ -22,27 +26,21 @@
     }
   }
 
-  .person-hero {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .title {
+  .content > .title {
     margin: 0;
-    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-size: clamp(2rem, 5vw, 3.5rem);
     line-height: 1.1;
     color: variables.$colortext;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
   }
 
-  .person-meta {
+  .content > .meta {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem 1rem;
   }
 
-  .person-meta-item {
+  .content > .meta .meta-item {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -61,43 +59,17 @@
 
   .casting {
     ul:not(.pagination) {
-      grid-area: list;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       align-items: start;
-      grid-template-rows: 1fr;
-      gap: 12px;
-      height: auto;
-
-      @include mixins.respond-to(md) {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      gap: 1.25rem;
     }
 
-    li {
-      display: flex;
-      flex-direction: column;
-      min-height: 550px;
+    ul.casting-episodes:not(.pagination) {
+      grid-template-columns: 1fr;
 
-      &.teaser-movie {
-        background-color: color.scale(variables.$colorbg, $lightness: 15%);
-
-        &:nth-child(even) {
-          background-color: color.scale(variables.$colorbg, $lightness: 10%);
-        }
-
-        .background {
-          background-position: center;
-          background-repeat: no-repeat;
-          background-size: contain;
-          background-color: #000;
-          min-height: 324px;
-          display: flex;
-        }
-      }
-
-      .wrapper {
-        padding: 1rem;
+      @include mixins.respond-to(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
   }

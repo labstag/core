@@ -531,7 +531,7 @@ tasks:
     cmds:
     - task: symfony:console
       vars:
-        CMD: "star-add"
+        CMD: "labstag:star-add"
 
   star:
     desc: "Download and update star data"

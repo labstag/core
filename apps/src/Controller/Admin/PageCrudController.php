@@ -132,7 +132,7 @@ class PageCrudController extends CrudControllerAbstract
      */
     private function getIdEntity(string $pageName, mixed $currentEntity): array
     {
-        $fields   = [
+        $fields = [
             $this->crudFieldFactory->slugField(),
             $this->crudFieldFactory->booleanField('hide', new TranslatableMessage('Hide')),
             $this->crudFieldFactory->booleanField('enable', new TranslatableMessage('Enable')),
@@ -140,7 +140,6 @@ class PageCrudController extends CrudControllerAbstract
             $this->crudFieldFactory->imageField('img', $pageName, self::getEntityFqcn()),
         ];
         if ($currentEntity instanceof Page && PageEnum::HOME->value == $currentEntity->getType()) {
-            // Remove slug field (present at index 2 if withSlug kept)
             unset($fields[0]);
         }
 

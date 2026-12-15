@@ -1,10 +1,8 @@
 {% use "elements.html.twig" %}
 <section{% with {attr: paragraph_contextmenu(paragraph)} %}{{ block('attributes') }}{% endwith %}>
     <div class="wrapper">
-        <h2 class="title">
-            {{ paragraph.title }}
-        </h2>
-        <div class="link">
+        <div class="section-head">
+            <h2 class="title">{{ paragraph.title }}</h2>
             <a href="{{ path('front', {'slug': listing.slug}) }}" class="btn">
                 {{ 'See all news'|trans }}
             </a>

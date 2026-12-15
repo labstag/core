@@ -5,22 +5,20 @@
 <section{% with {attr: paragraph_contextmenu(paragraph)} %}{{ block('attributes') }}{% endwith %}>
     <div class="first head-hero">
         <div class="background" style="--image-url: url('{{ site_asset(person, 'profile') }}')"></div>
-        <div class="content">
-            <div class="wrapper">
-                <div class="person-hero">
-                    <h1 class="title">{{ person.title }}</h1>
-                    <div class="person-meta">
-                        <span class="person-meta-item">
-                            <span class="icon icon-birthday" aria-hidden="true"></span>
-                            <span>{{ 'Date of birth : %date%'|trans({ '%date%': person.birthday|format_date(locale: 'fr_FR', dateFormat: 'full') }) }}</span>
+        <div class="wrapper">
+            <div class="content">
+                <h1 class="title">{{ person.title }}</h1>
+                <div class="meta">
+                    <span class="meta-item">
+                        <span class="icon icon-birthday" aria-hidden="true"></span>
+                        <span>{{ 'Date of birth : %date%'|trans({ '%date%': person.birthday|format_date(locale: 'fr_FR', dateFormat: 'full') }) }}</span>
+                    </span>
+                    {% if person.deathday %}
+                        <span class="meta-item">
+                            <span class="icon icon-deathday" aria-hidden="true"></span>
+                            <span>{{ 'Date of death : %date%'|trans({ '%date%': person.deathday|format_date(locale: 'fr_FR', dateFormat: 'full') }) }}</span>
                         </span>
-                        {% if person.deathday %}
-                            <span class="person-meta-item">
-                                <span class="icon icon-deathday" aria-hidden="true"></span>
-                                <span>{{ 'Date of death : %date%'|trans({ '%date%': person.deathday|format_date(locale: 'fr_FR', dateFormat: 'full') }) }}</span>
-                            </span>
-                        {% endif %}
-                    </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -62,7 +60,7 @@
                         {% endif %}
                         {% if totalepisodes != 0 %}
                             <h4>{{ 'Episodes'|trans }}</h4>
-                            <ul>
+                            <ul class="casting-episodes">
                                 {% for row in episodes['cast']|merge(episodes['crew']) %}
                                     <li class="teaser-episode">
                                         {% include "teasers/episode.html.twig"  with {'episode': row.entity} %}
