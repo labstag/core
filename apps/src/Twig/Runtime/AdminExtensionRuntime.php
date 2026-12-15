@@ -4,6 +4,7 @@ namespace Labstag\Twig\Runtime;
 
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
+use Labstag\Controller\Admin\DashboardController;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Extension\RuntimeExtensionInterface;
@@ -39,11 +40,15 @@ class AdminExtensionRuntime implements RuntimeExtensionInterface
         foreach ($this->controllers as $controller) {
             $entityClass = $controller->getEntityFqcn();
             if ($entityClass == $entity::class || $entity instanceof $entityClass) {
-                $url = $this->adminUrlGenerator->setController($controller::class);
-                $url->setAction($type);
-                $url->setEntityId($entity->getId());
+                try {
+                    $url = $this->adminUrlGenerator->setDashboard(DashboardController::class)->setController($controller::class);
+                    $url->setAction($type);
+                    $url->setEntityId($entity->getId());
 
-                return $url->generateUrl();
+                    return $url->generateUrl();
+                } catch (\Throwable) {
+                    return '';
+                }
             }
         }
 

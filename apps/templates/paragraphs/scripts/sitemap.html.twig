@@ -2,8 +2,8 @@
     {% for url, data in sitemap %}
         <li>
             <a href="{{ site_path(data.entity) }}" title="{{ data.entity.title|e('html_attr') }}">{{ data.entity.title }}</a>
-            {% if data.parent|length != 0 %}
-                {% include "paragraphs/scripts/sitemap.html.twig"  with {'key': url, 'sitemap': data.parent} %}
+            {% if data.children|length != 0 %}
+                {% include "paragraphs/scripts/sitemap.html.twig"  with {'key': url, 'sitemap': data.children} %}
             {% endif %}
         </li>
     {% endfor %}

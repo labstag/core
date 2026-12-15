@@ -4,6 +4,7 @@ namespace Labstag\Service;
 
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
+use Labstag\Controller\Admin\DashboardController;
 use Labstag\Controller\Admin\ParagraphCrudController;
 use Labstag\Entity\EntityWithParagraphsInterface;
 use Labstag\Entity\Paragraph;
@@ -323,16 +324,21 @@ class ParagraphService
         return $type;
     }
 
-    public function getUrlAdmin(Paragraph $paragraph): ?AdminUrlGeneratorInterface
+    public function getUrlAdmin(Paragraph $paragraph): ?string
     {
         if (!$this->security->isGranted('ROLE_ADMIN')) {
             return null;
         }
 
-        $adminUrlGenerator = $this->adminUrlGenerator->setAction(Action::EDIT);
-        $adminUrlGenerator->setEntityId($paragraph->getId());
+        try {
+            $adminUrlGenerator = $this->adminUrlGenerator->setDashboard(DashboardController::class);
+            $adminUrlGenerator->setAction(Action::EDIT);
+            $adminUrlGenerator->setEntityId($paragraph->getId());
 
-        return $adminUrlGenerator->setController(ParagraphCrudController::class);
+            return $adminUrlGenerator->setController(ParagraphCrudController::class)->generateUrl();
+        } catch (\Throwable) {
+            return null;
+        }
     }
 
     public function update(Paragraph $paragraph): void

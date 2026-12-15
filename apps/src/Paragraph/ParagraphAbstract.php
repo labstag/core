@@ -15,6 +15,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Knp\Component\Pager\Pagination\PaginationInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Labstag\Context\ExceptionContext;
+use Labstag\Controller\Admin\DashboardController;
 use Labstag\Controller\Admin\ParagraphCrudController;
 use Labstag\Entity\Paragraph;
 use Labstag\Service\ConfigurationService;
@@ -435,15 +436,20 @@ abstract class ParagraphAbstract extends AbstractController
         $this->show[$paragraph->getId()] = $show;
     }
 
-    private function setUrlAdmin(Paragraph $paragraph): string|AdminUrlGeneratorInterface
+    private function setUrlAdmin(Paragraph $paragraph): string
     {
         if (!$this->security->isGranted('ROLE_ADMIN')) {
             return '';
         }
 
-        $adminUrlGenerator = $this->adminUrlGenerator->setAction(Action::EDIT);
-        $adminUrlGenerator->setEntityId($paragraph->getId());
+        try {
+            $adminUrlGenerator = $this->adminUrlGenerator->setDashboard(DashboardController::class);
+            $adminUrlGenerator->setAction(Action::EDIT);
+            $adminUrlGenerator->setEntityId($paragraph->getId());
 
-        return $adminUrlGenerator->setController(ParagraphCrudController::class);
+            return $adminUrlGenerator->setController(ParagraphCrudController::class)->generateUrl();
+        } catch (\Throwable) {
+            return '';
+        }
     }
 }

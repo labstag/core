@@ -6,6 +6,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Labstag\Block\BlockAbstract;
 use Labstag\Controller\Admin\BlockCrudController;
+use Labstag\Controller\Admin\DashboardController;
 use Labstag\Entity\Block;
 use Labstag\Repository\BlockRepository;
 use stdClass;
@@ -236,16 +237,21 @@ class BlockService
         return $type;
     }
 
-    public function getUrlAdmin(Block $block): ?AdminUrlGeneratorInterface
+    public function getUrlAdmin(Block $block): ?string
     {
         if (!$this->security->isGranted('ROLE_ADMIN')) {
             return null;
         }
 
-        $adminUrlGenerator = $this->adminUrlGenerator->setAction(Action::EDIT);
-        $adminUrlGenerator->setEntityId($block->getId());
+        try {
+            $adminUrlGenerator = $this->adminUrlGenerator->setDashboard(DashboardController::class);
+            $adminUrlGenerator->setAction(Action::EDIT);
+            $adminUrlGenerator->setEntityId($block->getId());
 
-        return $adminUrlGenerator->setController(BlockCrudController::class);
+            return $adminUrlGenerator->setController(BlockCrudController::class)->generateUrl();
+        } catch (\Throwable) {
+            return null;
+        }
     }
 
     public function update(Block $block): void

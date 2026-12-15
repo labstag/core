@@ -69,7 +69,7 @@ class SitemapService
         $url    = $this->urlGenerator->generate('front', $params);
 
         return [
-            '/' . $url => ['entity' => $entity],
+            $url => ['entity' => $entity],
         ];
     }
 
@@ -222,13 +222,15 @@ class SitemapService
     {
         $tabs = [];
         foreach ($urls as $url => $data) {
-            $result = str_replace($parent, '', (string) $url);
-            if (str_starts_with((string) $url, $parent) && !isset($this->parent[$url]) && $this->verifFirstChar(
-                $result
-            )
-            ) {
+            $url = '/' . ltrim((string) $url, '/');
+            if (!str_starts_with($url, $parent) || isset($this->parent[$url])) {
+                continue;
+            }
+
+            $result = substr($url, strlen($parent));
+            if ('' !== $result && $this->verifFirstChar($result) && !str_contains($result, '/')) {
                 $this->parent[$url] = true;
-                $data['parent']     = $this->setTabsByParent($urls, $url . '/');
+                $data['children']   = $this->setTabsByParent($urls, $url . '/');
                 $tabs[$url]         = $data;
             }
         }
