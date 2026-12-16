@@ -3,13 +3,12 @@
 
 .block_admin {
   --admin-bar-h: 86px;
-  position: fixed;
-  width: 100%;
-  background-color: variables.$adminbg;
-  left: 0;
+
+  position: sticky;
   top: 0;
   z-index: 1000;
   padding: 22px;
+  background-color: variables.$adminbg;
 
   ul {
     display: flex;
