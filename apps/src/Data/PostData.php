@@ -6,6 +6,7 @@ use DateTime;
 use Labstag\Entity\Page;
 use Labstag\Entity\Post;
 use Labstag\Enum\PageEnum;
+use Labstag\Shortcode\PostTitleShortcode;
 use Labstag\Shortcode\PostUrlShortcode;
 use Override;
 use Spatie\SchemaOrg\Schema;
@@ -81,7 +82,10 @@ class PostData extends PageData implements DataInterface
     #[Override]
     public function getShortCodes(): array
     {
-        return [PostUrlShortcode::class];
+        return [
+            PostTitleShortcode::class,
+            PostUrlShortcode::class,
+        ];
     }
 
     #[Override]
