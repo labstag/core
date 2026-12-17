@@ -3,6 +3,7 @@
 namespace Labstag\Data;
 
 use Labstag\Entity\Page;
+use Labstag\Shortcode\PageTitleShortcode;
 use Labstag\Shortcode\PageUrlShortcode;
 use Override;
 
@@ -48,7 +49,10 @@ class PageData extends HomeData implements DataInterface
     #[Override]
     public function getShortCodes(): array
     {
-        return [PageUrlShortcode::class];
+        return [
+            PageTitleShortcode::class,
+            PageUrlShortcode::class,
+        ];
     }
 
     #[Override]

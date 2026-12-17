@@ -23,7 +23,7 @@
                     {% endif %}
                     {% if movie.evaluation != null %}
                         <span class="evaluation"{% if movie.votes != null %} title="{{ 'Votes %d'|trans({'%d': movie.votes})|e('html_attr') }}"{% endif %}>
-                            {{ 'Evaluation'|trans }} {{ movie.evaluation }}
+                            {{ 'Evaluation'|trans }} {{ movie.evaluation|round(1) }}/10
                         </span>
                     {% endif %}
                 </div>
