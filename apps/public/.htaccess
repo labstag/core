@@ -52,6 +52,14 @@ DirectoryIndex index.php
     RewriteCond %{ENV:REDIRECT_STATUS} =""
     RewriteRule ^index\.php(?:/(.*)|$) %{ENV:BASE}/$1 [R=301,L]
 
+    # Missing static-like files (images/fonts/maps/probes): 404 at Apache level.
+    # Avoids booting Symfony+DB for crawlers/bots requesting non-existent assets.
+    # Keep app-served extensions (css/js/json/txt/xml/xsl/html) falling through to Symfony.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_URI} \.[a-z0-9]{2,5}$ [NC]
+    RewriteCond %{REQUEST_URI} !\.(?:css|js|json|txt|xml|xsl|html)$ [NC]
+    RewriteRule ^ - [R=404,L]
+
     # If the requested filename exists, simply serve it.
     # We only want to let Apache serve files and not directories.
     # Rewrite all other queries to the front controller.
