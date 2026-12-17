@@ -152,13 +152,28 @@ class FrontService extends AbstractController
 
     private function showContentEntity(?object $entity): Response
     {
-        $request = $this->requestStack->getCurrentRequest();
-        $result  = $this->viewResolverService->getDataViewByEntity($entity);
-
-        // ETag & Last-Modified basés sur l'entité (si méthodes dispo)
+        $request   = $this->requestStack->getCurrentRequest();
+        $result    = $this->viewResolverService->getDataViewByEntity($entity);
         $cacheData = $this->etagCacheService->getCacheHeaders($entity);
 
+        $response = new Response();
+        $this->applyCacheHeaders($response, $cacheData);
+
+        if (null !== $request && $response->isNotModified($request)) {
+            return $response;
+        }
+
         $response = $this->render($result['view'], $result['data']);
+        $this->applyCacheHeaders($response, $cacheData);
+
+        return $response;
+    }
+
+    /**
+     * @param array{etag: string, lastModified: \DateTimeInterface|null, headers: array<string, string>} $cacheData
+     */
+    private function applyCacheHeaders(Response $response, array $cacheData): void
+    {
         $response->setEtag($cacheData['etag']);
         if ($cacheData['lastModified']) {
             $response->setLastModified($cacheData['lastModified']);
@@ -168,18 +183,13 @@ class FrontService extends AbstractController
             $response->setPrivate();
             $response->setMaxAge(0);
             $response->headers->addCacheControlDirective('no-store', true);
-        } else {
-            $response->setPublic();
-            $response->setMaxAge(0);
-            $response->setSharedMaxAge(3600);
-            $response->headers->addCacheControlDirective('must-revalidate', true);
+
+            return;
         }
 
-        // 304 Not Modified support
-        if ($response->isNotModified($request)) {
-            return $response;
-        }
-
-        return $response;
+        $response->setPublic();
+        $response->setMaxAge(0);
+        $response->setSharedMaxAge(3600);
+        $response->headers->addCacheControlDirective('must-revalidate', true);
     }
 }

@@ -21,6 +21,11 @@ class SecurityService
 
     private const BAN_WINDOW_HOURS = 24;
 
+    /**
+     * @var array<string, Redirection[]>
+     */
+    private array $redirectionsCache = [];
+
     public function __construct(
         private Security $security,
         private SiteService $siteService,
@@ -203,7 +208,9 @@ class SecurityService
      */
     private function getRedirections(bool $regex): array
     {
-        return $this->redirectionRepository->findEnabled($regex);
+        $key = $regex ? '1' : '0';
+
+        return $this->redirectionsCache[$key] ??= $this->redirectionRepository->findEnabled($regex);
     }
 
     private function getUrlFavicon(): ?object

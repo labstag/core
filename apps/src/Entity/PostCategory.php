@@ -13,7 +13,7 @@ class PostCategory extends Category
     /**
      * @var Collection<int, Post>
      */
-    #[ORM\ManyToMany(targetEntity: Post::class, inversedBy: 'categories', cascade: ['persist', 'detach'])]
+    #[ORM\ManyToMany(targetEntity: Post::class, inversedBy: 'categories', cascade: ['persist', 'detach'], fetch: 'EXTRA_LAZY')]
     #[ORM\JoinTable(name: 'category_post')]
     protected Collection $posts;
 

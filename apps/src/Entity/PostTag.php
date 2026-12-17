@@ -13,7 +13,7 @@ class PostTag extends Tag
     /**
      * @var Collection<int, Post>
      */
-    #[ORM\ManyToMany(targetEntity: Post::class, inversedBy: 'tags', cascade: ['persist', 'detach'])]
+    #[ORM\ManyToMany(targetEntity: Post::class, inversedBy: 'tags', cascade: ['persist', 'detach'], fetch: 'EXTRA_LAZY')]
     #[ORM\JoinTable(name: 'tag_post')]
     protected Collection $posts;
 

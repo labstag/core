@@ -13,7 +13,7 @@ class StoryTag extends Tag
     /**
      * @var Collection<int, Story>
      */
-    #[ORM\ManyToMany(targetEntity: Story::class, inversedBy: 'tags', cascade: ['persist', 'detach'])]
+    #[ORM\ManyToMany(targetEntity: Story::class, inversedBy: 'tags', cascade: ['persist', 'detach'], fetch: 'EXTRA_LAZY')]
     #[ORM\JoinTable(name: 'tag_story')]
     protected Collection $stories;
 

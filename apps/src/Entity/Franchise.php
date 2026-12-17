@@ -29,7 +29,7 @@ class Franchise implements Stringable
     /**
      * @var Collection<int, Game>
      */
-    #[ORM\ManyToMany(targetEntity: Game::class, mappedBy: 'franchises')]
+    #[ORM\ManyToMany(targetEntity: Game::class, mappedBy: 'franchises', fetch: 'EXTRA_LAZY')]
     private Collection $games;
 
     #[ORM\Column(length: 255)]

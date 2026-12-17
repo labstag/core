@@ -6,6 +6,7 @@ use Labstag\Entity\Chapter;
 use Labstag\Entity\Page;
 use Labstag\Entity\Story;
 use Labstag\Enum\PageEnum;
+use Labstag\Shortcode\StoryTitleShortcode;
 use Labstag\Shortcode\StoryUrlShortcode;
 use Override;
 use Spatie\SchemaOrg\Schema;
@@ -68,7 +69,10 @@ class StoryData extends PageData implements DataInterface
     #[Override]
     public function getShortCodes(): array
     {
-        return [StoryUrlShortcode::class];
+        return [
+            StoryTitleShortcode::class,
+            StoryUrlShortcode::class,
+        ];
     }
 
     #[Override]

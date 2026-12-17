@@ -1,4 +1,3 @@
-import WebFont from 'webfontloader';
 import svg4everybody from 'svg4everybody';
 import { Video } from './front/js/video';
 import { Slider } from './front/js/slider';
@@ -7,15 +6,6 @@ import { ContextMenu } from './front/js/contextmenu';
 import { Spoiler } from './front/js/spoiler';
 import { Form } from './front/js/form';
 import { Links } from './front/js/links';
-
-
-WebFont.load({
-  google: {
-    families: ['Roboto:400,700']
-  }
-});
-
-
 import './front/index.scss';
 document.addEventListener('DOMContentLoaded', function () {
   svg4everybody();
