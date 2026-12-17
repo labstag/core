@@ -4,19 +4,19 @@
     {% if deviceDetector.isBot() %}
       {% for key, data in deviceDetector.getBot() %}
         {% if key == 'producer' %}
-          <li>{{ key }} : (name: <b>{{ data.name }}</b>, url: <b>{{ data.url }}</b>)</li>
+          <li>{{ key }} : ({{ 'name'|trans }}: <b>{{ data.name }}</b>, {{ 'url'|trans }}: <b>{{ data.url }}</b>)</li>
         {% else %}
           <li>{{ key }} : <b>{{ data }}</b></li>
         {% endif %}
       {% endfor %}
     {% else %}
-        <li>OS ({% for key, data in deviceDetector.getOS() %}
+        <li>{{ 'OS'|trans }} ({% for key, data in deviceDetector.getOS() %}
             {% if loop.first == false %}
             ,
             {% endif %}
             {{ key }} : <b>{{ data }}</b>
         {% endfor %})</li>
-        <li>Client ({% for key, data in deviceDetector.getClient() %}
+        <li>{{ 'Client'|trans }} ({% for key, data in deviceDetector.getClient() %}
             {% if loop.first == false %}
             ,
             {% endif %}
@@ -24,11 +24,11 @@
         {% endfor %})
         </li>
         <li>
-            Device : <b>{{ deviceDetector.getDevice() }}</b>
-            Brand : <b>{{ deviceDetector.getBrand() }}</b>
-            BrandName : <b>{{ deviceDetector.getBrandName() }}</b>
-            Model : <b>{{ deviceDetector.getModel() }}</b>
-            DeviceName : <b>{{ deviceDetector.getDeviceName() }}</b>
+            {{ 'Device'|trans }} : <b>{{ deviceDetector.getDevice() }}</b>
+            {{ 'Brand'|trans }} : <b>{{ deviceDetector.getBrand() }}</b>
+            {{ 'Brand name'|trans }} : <b>{{ deviceDetector.getBrandName() }}</b>
+            {{ 'Model'|trans }} : <b>{{ deviceDetector.getModel() }}</b>
+            {{ 'Device name'|trans }} : <b>{{ deviceDetector.getDeviceName() }}</b>
         </li>
     {% endif %}
 </ul>

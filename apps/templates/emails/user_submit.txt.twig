@@ -1,3 +1,3 @@
-Un nouvel utilisateur %user_username% a été créer.
+{{ 'A new user %user_username% has been created.'|trans({'%user_username%': '%user_username%'}) }}
 
-Son adresse email est %user_email% et ses roles %user_roles% afin de le valider, merci de cliquer sur ce %link_approval%
+{{ 'Email address: %user_email%. Roles: %user_roles%. To approve it, please click this link:'|trans({'%user_email%': '%user_email%', '%user_roles%': '%user_roles%'}) }} %link_approval%

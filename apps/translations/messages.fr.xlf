@@ -2565,29 +2565,205 @@
         <source>Toggle navigation</source>
         <target>Basculer la navigation</target>
       </trans-unit>
-      <trans-unit id="menu01" resname="Menu">
+      <trans-unit id="qXxIKiI" resname="Menu">
         <source>Menu</source>
         <target>Menu</target>
       </trans-unit>
-      <trans-unit id="skip01" resname="Aller au contenu principal">
+      <trans-unit id="FL5Q6_w" resname="Aller au contenu principal">
         <source>Aller au contenu principal</source>
         <target>Aller au contenu principal</target>
       </trans-unit>
-      <trans-unit id="close01" resname="Fermer">
+      <trans-unit id="0jheip6" resname="Fermer">
         <source>Fermer</source>
         <target>Fermer</target>
       </trans-unit>
-      <trans-unit id="empty01" resname="Aucun contenu pour le moment.">
+      <trans-unit id="ymYq.G6" resname="Aucun contenu pour le moment.">
         <source>Aucun contenu pour le moment.</source>
         <target>Aucun contenu pour le moment.</target>
       </trans-unit>
-      <trans-unit id="nav01" resname="Navigation">
+      <trans-unit id="SSAtsR6" resname="Navigation">
         <source>Navigation</source>
         <target>Navigation</target>
       </trans-unit>
-      <trans-unit id="pagin01" resname="Pagination">
+      <trans-unit id="1IhUdFE" resname="Pagination">
         <source>Pagination</source>
         <target>Pagination</target>
+      </trans-unit>
+      <trans-unit id="sbbBwXq" resname="Content created">
+        <source>Content created</source>
+        <target>Contenu créé.</target>
+      </trans-unit>
+      <trans-unit id="gsio0vB" resname="Content updated">
+        <source>Content updated</source>
+        <target>Contenu modifié.</target>
+      </trans-unit>
+      <trans-unit id="J8DKneb" resname="Content deleted">
+        <source>Content deleted</source>
+        <target>Contenu supprimé.</target>
+      </trans-unit>
+      <trans-unit id="heF2yDM" resname="Paragraph added">
+        <source>Paragraph added</source>
+        <target>Paragraphe ajouté.</target>
+      </trans-unit>
+      <trans-unit id="Mtx2uEY" resname="Paragraph deleted">
+        <source>Paragraph deleted</source>
+        <target>Paragraphe supprimé.</target>
+      </trans-unit>
+      <trans-unit id="5TdBr0b" resname="Paragraphs updated">
+        <source>Paragraphs updated</source>
+        <target>Paragraphes mis à jour.</target>
+      </trans-unit>
+      <trans-unit id="8CyeTWy" resname="Download file (%name%)">
+        <source>Download file (%name%)</source>
+        <target>Télécharger le fichier (%name%)</target>
+      </trans-unit>
+      <trans-unit id="35SQQqs" resname="None">
+        <source>None</source>
+        <target>Aucun</target>
+      </trans-unit>
+      <trans-unit id="upU7Xb7" resname="Permission">
+        <source>Permission</source>
+        <target>Permission</target>
+      </trans-unit>
+      <trans-unit id="HCAEFBu" resname="Import file">
+        <source>Import file</source>
+        <target>Importer le fichier</target>
+      </trans-unit>
+      <trans-unit id="_yf7vrc" resname="Trace">
+        <source>Trace</source>
+        <target>Trace</target>
+      </trans-unit>
+      <trans-unit id="vF5BARj" resname="You have changed your password.">
+        <source>You have changed your password.</source>
+        <target>Vous avez changé votre mot de passe.</target>
+      </trans-unit>
+      <trans-unit id="m6e7oxG" resname="If this was not you, please contact an administrator.">
+        <source>If this was not you, please contact an administrator.</source>
+        <target>Si cela n'est pas le cas, merci de contacter un administrateur.</target>
+      </trans-unit>
+      <trans-unit id="APtR0f6" resname="You requested a password change.">
+        <source>You requested a password change.</source>
+        <target>Vous avez demandé un changement de mot de passe.</target>
+      </trans-unit>
+      <trans-unit id="Svyv1zH" resname="To change your password, please click this link:">
+        <source>To change your password, please click this link:</source>
+        <target>Pour changer votre mot de passe, merci de cliquer sur ce lien :</target>
+      </trans-unit>
+      <trans-unit id="tdMquA." resname="Click here">
+        <source>Click here</source>
+        <target>Cliquez ici</target>
+      </trans-unit>
+      <trans-unit id="bzWRY5t" resname="A new user %user_username% has been created.">
+        <source>A new user %user_username% has been created.</source>
+        <target>Un nouvel utilisateur %user_username% a été créé.</target>
+      </trans-unit>
+      <trans-unit id="XqT4XjS" resname="Email address: %user_email%. Roles: %user_roles%. To approve it, please click this link:">
+        <source>Email address: %user_email%. Roles: %user_roles%. To approve it, please click this link:</source>
+        <target>Adresse e-mail : %user_email%. Rôles : %user_roles%. Pour le valider, merci de cliquer sur ce lien :</target>
+      </trans-unit>
+      <trans-unit id="yWqRg5C" resname="name">
+        <source>name</source>
+        <target>nom</target>
+      </trans-unit>
+      <trans-unit id="PjtzZ_s" resname="url">
+        <source>url</source>
+        <target>url</target>
+      </trans-unit>
+      <trans-unit id="6io8Abc" resname="OS">
+        <source>OS</source>
+        <target>OS</target>
+      </trans-unit>
+      <trans-unit id="XiC7Ssk" resname="Client">
+        <source>Client</source>
+        <target>Client</target>
+      </trans-unit>
+      <trans-unit id="VID90iB" resname="Device">
+        <source>Device</source>
+        <target>Appareil</target>
+      </trans-unit>
+      <trans-unit id="D4EIEzl" resname="Brand">
+        <source>Brand</source>
+        <target>Marque</target>
+      </trans-unit>
+      <trans-unit id="7r5JUbs" resname="Brand name">
+        <source>Brand name</source>
+        <target>Nom de marque</target>
+      </trans-unit>
+      <trans-unit id="d4hFzPY" resname="Model">
+        <source>Model</source>
+        <target>Modèle</target>
+      </trans-unit>
+      <trans-unit id="1TqKr8N" resname="Device name">
+        <source>Device name</source>
+        <target>Nom de l'appareil</target>
+      </trans-unit>
+      <trans-unit id="lyc6fFt" resname="Sitemap file.">
+        <source>Sitemap file.</source>
+        <target>Fichier de la carte du site.</target>
+      </trans-unit>
+      <trans-unit id="E_bkp2n" resname="Number of sitemaps in this index:">
+        <source>Number of sitemaps in this index:</source>
+        <target>Nombre de cartes du site dans cet index :</target>
+      </trans-unit>
+      <trans-unit id="TzX0Z9J" resname="Sitemap URL">
+        <source>Sitemap URL</source>
+        <target>URL de la carte du site</target>
+      </trans-unit>
+      <trans-unit id="zAupcUo" resname="Last modified date">
+        <source>Last modified date</source>
+        <target>Date de la dernière modification</target>
+      </trans-unit>
+      <trans-unit id="B1Kk9Op" resname="Number of URLs in this sitemap:">
+        <source>Number of URLs in this sitemap:</source>
+        <target>Nombre d'URL dans cette carte du site :</target>
+      </trans-unit>
+      <trans-unit id="jSoMOzt" resname="URL location">
+        <source>URL location</source>
+        <target>Emplacement de l'URL</target>
+      </trans-unit>
+      <trans-unit id="VtU7bNm" resname="Change frequency">
+        <source>Change frequency</source>
+        <target>Fréquence de changement</target>
+      </trans-unit>
+      <trans-unit id="YU48PYC" resname="Priority">
+        <source>Priority</source>
+        <target>Priorité</target>
+      </trans-unit>
+      <trans-unit id="7SmuVPq" resname="Translation set">
+        <source>Translation set</source>
+        <target>Jeu de traduction</target>
+      </trans-unit>
+      <trans-unit id="fQdHKPd" resname="Images">
+        <source>Images</source>
+        <target>Images</target>
+      </trans-unit>
+      <trans-unit id="PfWRua3" resname="Cinema releases from %min% to %max%">
+        <source>Cinema releases from %min% to %max%</source>
+        <target>Sorties cinéma du %min% au %max%</target>
+      </trans-unit>
+      <trans-unit id="JW8VfOm" resname="Discover this week's cinema releases.">
+        <source>Discover this week's cinema releases.</source>
+        <target>Découvrez les sorties cinéma de la semaine.</target>
+      </trans-unit>
+      <trans-unit id="CmC09iz" resname="Releases of the week">
+        <source>Releases of the week</source>
+        <target>Sorties de la semaine</target>
+      </trans-unit>
+      <trans-unit id="O48rHQT" resname="Released on %release_date%">
+        <source>Released on %release_date%</source>
+        <target>Sortie le %release_date%</target>
+      </trans-unit>
+      <trans-unit id="e27GXXa" resname="With: %cast%">
+        <source>With: %cast%</source>
+        <target>Avec : %cast%</target>
+      </trans-unit>
+      <trans-unit id="r2SLAIu" resname="Go to TMDB page">
+        <source>Go to TMDB page</source>
+        <target>Aller sur la page TMDB</target>
+      </trans-unit>
+      <trans-unit id="maoG0wF" resname="">
+        <source></source>
+        <target>__</target>
       </trans-unit>
     </body>
   </file>

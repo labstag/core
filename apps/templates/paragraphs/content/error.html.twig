@@ -17,7 +17,7 @@
         {% if app.environment == 'dev' or is_granted('ROLE_ADMIN') %}
             <div class="content">
                 <div class="wrapper">
-                    <h2>Trace</h2>
+                    <h2>{{ 'Trace'|trans }}</h2>
                     <pre>{{ trace }}</pre>
                 </div>
             </div>
