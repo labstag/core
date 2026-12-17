@@ -7,12 +7,12 @@
 	<xsl:template match="/">
 		<html>
 			<head>
-				<title>Fichier de la carte du site.</title>
+				<title>{{ 'Sitemap file.'|trans }}</title>
 				<script type="text/javascript" src="{{ url('sitemap.js') }}"></script>
 				<link href="{{ url('sitemap.css') }}" type="text/css" rel="stylesheet"/>
 			</head>
 			<body>
-				<h1>Fichier de la carte du site.</h1>
+				<h1>{{ 'Sitemap file.'|trans }}</h1>
 
 				<xsl:choose>
 					<xsl:when test="//sitemap:url">
@@ -29,15 +29,15 @@
 	<!-- sitemapIndexTable template -->
 	<xsl:template name="sitemapIndexTable">
 		<div id="information">
-			<p>Nombre de cartes du site dans cet index:
+			<p>{{ 'Number of sitemaps in this index:'|trans }}
 				<xsl:value-of select="count(sitemap:sitemapindex/sitemap:sitemap)"/>
 			</p>
 		</div>
 		<table class="sitemap index">
 			<thead>
 				<tr>
-					<th>URL de la carte du site</th>
-					<th>Date de la dernière modification</th>
+					<th>{{ 'Sitemap URL'|trans }}</th>
+					<th>{{ 'Last modified date'|trans }}</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -49,24 +49,24 @@
 	<!-- sitemapTable template -->
 	<xsl:template name="sitemapTable">
 		<div id="information">
-			<p>Nombre d'URL dans cette carte du site:
+			<p>{{ 'Number of URLs in this sitemap:'|trans }}
 				<xsl:value-of select="count(sitemap:urlset/sitemap:url)"/>
 			</p>
 		</div>
 		<table class="sitemap">
 			<thead>
 				<tr>
-					<th>Emplacement de l'URL</th>
-					<th>Date de la dernière modification</th>
-					<th>Fréquence de changement</th>
-					<th>Priorité</th>
+					<th>{{ 'URL location'|trans }}</th>
+					<th>{{ 'Last modified date'|trans }}</th>
+					<th>{{ 'Change frequency'|trans }}</th>
+					<th>{{ 'Priority'|trans }}</th>
 					<!-- Show this header only if xhtml:link elements are present -->
 					<xsl:if test="sitemap:urlset/sitemap:url/xhtml:link">
-						<th>Jeu de traduction</th>
+						<th>{{ 'Translation set'|trans }}</th>
 					</xsl:if>
 					<!-- Show this header only if image:image elements are present -->
 					<xsl:if test="sitemap:urlset/sitemap:url/image:image">
-						<th>Images</th>
+						<th>{{ 'Images'|trans }}</th>
 					</xsl:if>
 				</tr>
 			</thead>

@@ -1,6 +1,6 @@
 {% if field.value %}
     <a href="{{ site_asset(_context.entity.instance, field.property, false) }}" target="_blank">
-        📄 Télécharger le fichier ({{ field.value }})
+        📄 {{ 'Download file (%name%)'|trans({'%name%': field.value}) }}
     </a>
 {% else %}
     <span class="badge badge-secondary">{{ 'No file'|trans }}</span>

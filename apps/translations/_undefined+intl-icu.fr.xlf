@@ -37,6 +37,10 @@
         <source>download</source>
         <target>Télécharger</target>
       </trans-unit>
+      <trans-unit id="FC.YH9X" resname="Toggle navigation">
+        <source>Toggle navigation</source>
+        <target>Basculer la navigation</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

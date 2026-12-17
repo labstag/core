@@ -1,13 +1,13 @@
 <h2>%title%</h2><br />
 <p>
-    (Sortie le %release_date%)
+    ({{ 'Released on %release_date%'|trans({'%release_date%': '%release_date%'}) }})
 </p>
 <p>
     %overview%
 </p>
 <p>
-    Avec: %cast%
+    {{ 'With: %cast%'|trans({'%cast%': '%cast%'}) }}
 </p>
 <div style="text-align: center">
-    <a href="%url%" target="_blank">Aller sur la page TMDB</a>
+    <a href="%url%" target="_blank">{{ 'Go to TMDB page'|trans }}</a>
 </div>

@@ -9,6 +9,7 @@ use Labstag\Entity\Paragraph;
 use Labstag\Service\ParagraphService;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Translation\TranslatableMessage;
 
 /**
  * Trait isolating paragraph management in admin.
@@ -42,6 +43,7 @@ trait ParagraphAdminTrait
             if ($entity) {
                 $paragraphService->addParagraph($entity, $type);
                 $this->getRepository()->save($entity);
+                $this->addFlash('success', new TranslatableMessage('Paragraph added'));
             }
         }
 
@@ -65,6 +67,7 @@ trait ParagraphAdminTrait
             if (null !== $paragraph) {
                 $this->getRepository(Paragraph::class)->remove($paragraph);
                 $this->getRepository(Paragraph::class)->flush();
+                $this->addFlash('success', new TranslatableMessage('Paragraph deleted'));
             }
         }
 
@@ -110,6 +113,8 @@ trait ParagraphAdminTrait
                     $this->getRepository(Paragraph::class)->save($paragraph);
                 }
             }
+
+            $this->addFlash('success', new TranslatableMessage('Paragraphs updated'));
         }
 
         $urlGenerator->setEntityId($entityId);

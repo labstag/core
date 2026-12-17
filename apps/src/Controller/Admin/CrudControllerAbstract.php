@@ -216,6 +216,20 @@ abstract class CrudControllerAbstract extends AbstractCrudController
     }
 
     #[Override]
+    public function persistEntity(EntityManagerInterface $entityManager, $entityInstance): void
+    {
+        parent::persistEntity($entityManager, $entityInstance);
+        $this->addFlash('success', new TranslatableMessage('Content created'));
+    }
+
+    #[Override]
+    public function updateEntity(EntityManagerInterface $entityManager, $entityInstance): void
+    {
+        parent::updateEntity($entityManager, $entityInstance);
+        $this->addFlash('success', new TranslatableMessage('Content updated'));
+    }
+
+    #[Override]
     public function deleteEntity(EntityManagerInterface $entityManager, object $entityInstance): void
     {
         if ($entityInstance instanceof Person || $entityInstance instanceof Season || $entityInstance instanceof Episode || $entityInstance instanceof Serie) {
@@ -250,6 +264,7 @@ abstract class CrudControllerAbstract extends AbstractCrudController
 
         $entityManager->remove($entityInstance);
         $entityManager->flush();
+        $this->addFlash('success', new TranslatableMessage('Content deleted'));
     }
 
     public static function getEntityLabel(): string
