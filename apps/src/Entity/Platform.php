@@ -50,7 +50,7 @@ class Platform implements Stringable
     /**
      * @var Collection<int, Game>
      */
-    #[ORM\ManyToMany(targetEntity: Game::class, mappedBy: 'platforms')]
+    #[ORM\ManyToMany(targetEntity: Game::class, mappedBy: 'platforms', fetch: 'EXTRA_LAZY')]
     private Collection $games;
 
     #[ORM\Column]

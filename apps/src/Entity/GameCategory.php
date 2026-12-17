@@ -13,7 +13,7 @@ class GameCategory extends Category
     /**
      * @var Collection<int, Game>
      */
-    #[ORM\ManyToMany(targetEntity: Game::class, mappedBy: 'categories')]
+    #[ORM\ManyToMany(targetEntity: Game::class, mappedBy: 'categories', fetch: 'EXTRA_LAZY')]
     private Collection $games;
 
     public function __construct()

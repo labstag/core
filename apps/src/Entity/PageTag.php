@@ -13,7 +13,7 @@ class PageTag extends Tag
     /**
      * @var Collection<int, Page>
      */
-    #[ORM\ManyToMany(targetEntity: Page::class, inversedBy: 'tags', cascade: ['persist', 'detach'])]
+    #[ORM\ManyToMany(targetEntity: Page::class, inversedBy: 'tags', cascade: ['persist', 'detach'], fetch: 'EXTRA_LAZY')]
     #[ORM\JoinTable(name: 'tag_page')]
     protected Collection $pages;
 

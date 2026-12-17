@@ -33,7 +33,7 @@ class Group implements Stringable
     /**
      * @var Collection<int, User>
      */
-    #[ORM\ManyToMany(targetEntity: User::class, inversedBy: 'groups')]
+    #[ORM\ManyToMany(targetEntity: User::class, inversedBy: 'groups', fetch: 'EXTRA_LAZY')]
     private Collection $users;
 
     public function __construct()

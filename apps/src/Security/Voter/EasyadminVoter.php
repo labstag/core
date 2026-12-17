@@ -21,6 +21,12 @@ use Symfony\Component\Security\Core\User\UserInterface;
  */
 final class EasyadminVoter extends Voter
 {
+
+    /**
+     * @var array<string, bool>
+     */
+    private array $cache = [];
+
     public function __construct(
         private Security $security,
         private PermissionRepository $permissionRepository,
@@ -124,15 +130,13 @@ final class EasyadminVoter extends Voter
 
     private function getPermission(string $entityClass, string $shortname, UserInterface $user): bool
     {
-        $codes = [
-            $shortname,
-            $entityClass,
-        ];
-        $code  = strtoupper(implode('_', $codes));
+        $code = strtoupper($shortname . '_' . $entityClass);
+        $key  = $code . ':' . $user->getUserIdentifier();
+        if (isset($this->cache[$key])) {
+            return $this->cache[$key];
+        }
 
-        $permission = $this->permissionRepository->findOneBy(
-            ['title' => $code]
-        );
+        $permission = $this->permissionRepository->findOneBy(['title' => $code]);
         if (!$permission instanceof EntityPermission) {
             $permission = new EntityPermission();
             $permission->setTitle($code);
@@ -140,26 +144,24 @@ final class EasyadminVoter extends Voter
         }
 
         if (!$this->security->isGrantedForUser($user, 'ROLE_ADMIN')) {
-            return false;
+            return $this->cache[$key] = false;
         }
 
         if ($this->security->isGrantedForUser($user, 'ROLE_SUPER_ADMIN')) {
-            return true;
+            return $this->cache[$key] = true;
         }
 
-        if (!$user instanceof User) {
-            return false;
-        }
-
-        $groups = $user->getGroups();
-
-        foreach ($groups as $group) {
-            if ($group->getPermissions()->contains($permission)) {
-                return true;
+        $allowed = false;
+        if ($user instanceof User) {
+            foreach ($user->getGroups() as $group) {
+                if ($group->getPermissions()->contains($permission)) {
+                    $allowed = true;
+                    break;
+                }
             }
         }
 
-        return false;
+        return $this->cache[$key] = $allowed;
     }
 
     private function menuCrud(MenuItemDto $menuItemDto, UserInterface $user): bool

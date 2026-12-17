@@ -53,7 +53,8 @@ class Season implements Stringable, EntityWithParagraphsInterface
             'persist',
             'remove',
         ],
-        orphanRemoval: true
+        orphanRemoval: true,
+        fetch: 'EXTRA_LAZY'
     )]
     #[ORM\OrderBy(
         [

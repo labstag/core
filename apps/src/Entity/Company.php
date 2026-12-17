@@ -41,13 +41,13 @@ class Company implements Stringable
     /**
      * @var Collection<int, Movie>
      */
-    #[ORM\ManyToMany(targetEntity: Movie::class, inversedBy: 'companies')]
+    #[ORM\ManyToMany(targetEntity: Movie::class, inversedBy: 'companies', fetch: 'EXTRA_LAZY')]
     private Collection $movies;
 
     /**
      * @var Collection<int, Serie>
      */
-    #[ORM\ManyToMany(targetEntity: Serie::class, inversedBy: 'companies')]
+    #[ORM\ManyToMany(targetEntity: Serie::class, inversedBy: 'companies', fetch: 'EXTRA_LAZY')]
     private Collection $series;
 
     #[ORM\Column(length: 255)]

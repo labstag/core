@@ -22,6 +22,11 @@ use Override;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\SearchDto;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FieldCollection;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FilterCollection;
+use Doctrine\ORM\QueryBuilder;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
@@ -37,6 +42,20 @@ class EpisodeCrudController extends CrudControllerAbstract
         $this->setUpdateAction();
 
         return $this->actionsFactory->show();
+    }
+
+    #[Override]
+    public function createIndexQueryBuilder(
+        SearchDto $searchDto,
+        EntityDto $entityDto,
+        FieldCollection $fieldCollection,
+        FilterCollection $filterCollection,
+    ): QueryBuilder
+    {
+        $queryBuilder = parent::createIndexQueryBuilder($searchDto, $entityDto, $fieldCollection, $filterCollection);
+        $queryBuilder->addSelect('refseason')->leftJoin('entity.refseason', 'refseason');
+
+        return $queryBuilder;
     }
 
     #[Override]
