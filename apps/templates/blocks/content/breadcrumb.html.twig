@@ -1,5 +1,5 @@
 {% use "elements.html.twig" %}
-<nav aria-label="{{ 'Fil d\'Ariane'|trans }}"{% with {attr: block_contextmenu(block)} %}{{ block('attributes') }}{% endwith %}>
+<nav aria-label="{{ 'Breadcrumb'|trans|e('html_attr') }}"{% with {attr: block_contextmenu(block)} %}{{ block('attributes') }}{% endwith %}>
     <div class="wrapper">
         <ul>
             {% for row in urls %}
