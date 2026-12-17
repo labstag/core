@@ -21,6 +21,7 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 #[Vich\Uploadable]
 #[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false)]
 #[ORM\Index(name: 'IDX_SAGA_SLUG', columns: ['slug'])]
+#[ORM\Index(name: 'IDX_SAGA_TITLE', columns: ['deleted_at', 'title'])]
 class Saga implements Stringable, EntityWithParagraphsInterface
 {
     use SoftDeleteableEntity;

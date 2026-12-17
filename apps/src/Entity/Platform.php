@@ -17,6 +17,7 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
 #[ORM\Entity(repositoryClass: PlatformRepository::class)]
 #[ORM\Index(name: 'IDX_PLATFORM_SLUG', columns: ['slug'])]
+#[ORM\Index(name: 'IDX_PLATFORM_TITLE', columns: ['deleted_at', 'title'])]
 #[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false)]
 #[Vich\Uploadable]
 class Platform implements Stringable

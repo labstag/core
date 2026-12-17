@@ -18,6 +18,7 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
 #[ORM\Entity(repositoryClass: GameRepository::class)]
 #[ORM\Index(name: 'IDX_GAME_SLUG', columns: ['slug'])]
+#[ORM\Index(name: 'IDX_GAME_TITLE', columns: ['deleted_at', 'title'])]
 #[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false)]
 #[Vich\Uploadable]
 class Game implements EntityWithParagraphsInterface
