@@ -22,7 +22,7 @@ final class StarMessageHandler
     {
         $data = $starMessage->getData();
 
-        $star = new Star();
+        $star = $this->starRepository->findOneBy(['repository' => $data['git_url']]) ?? new Star();
         $star->setTitle($data['name']);
         $star->setLanguage($data['language']);
         $star->setEnable(true);
@@ -37,7 +37,6 @@ final class StarMessageHandler
         $this->setImage($star, $data);
 
         $this->starRepository->save($star);
-        // do something with your message
     }
 
     /**
