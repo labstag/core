@@ -20,6 +20,8 @@ use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
 #[ORM\Entity(repositoryClass: ChapterRepository::class)]
+#[ORM\Index(name: 'IDX_CHAPTER_REFSTORY_POSITION', columns: ['refstory_id', 'position'])]
+#[ORM\Index(name: 'IDX_CHAPTER_REFSTORY_SLUG', columns: ['refstory_id', 'slug'])]
 #[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false)]
 #[Vich\Uploadable]
 class Chapter implements Stringable, EntityWithParagraphsInterface

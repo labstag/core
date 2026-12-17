@@ -9,6 +9,7 @@ use Labstag\Repository\NotificationRepository;
 use Symfony\Bridge\Doctrine\IdGenerator\UuidGenerator;
 
 #[ORM\Entity(repositoryClass: NotificationRepository::class)]
+#[ORM\Index(name: 'IDX_NOTIFICATION_REFUSER_CREATED', columns: ['refuser_id', 'created_at'])]
 class Notification
 {
     use TimestampableTrait;

@@ -21,6 +21,7 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 #[Vich\Uploadable]
 #[ORM\Index(name: 'IDX_PERSORN_SLUG', columns: ['slug'])]
 #[ORM\Index(name: 'IDX_PERSON_TITLE', columns: ['deleted_at', 'title'])]
+#[ORM\Index(name: 'IDX_PERSON_TMDB', columns: ['tmdb'])]
 class Person
 {
     use SoftDeleteableEntity;

@@ -11,6 +11,8 @@ use Labstag\Repository\BanIpRepository;
 use Symfony\Bridge\Doctrine\IdGenerator\UuidGenerator;
 
 #[ORM\Entity(repositoryClass: BanIpRepository::class)]
+#[ORM\Index(name: 'IDX_BAN_IP_INTERNETPROTOCOL', columns: ['internet_protocol'])]
+#[ORM\Index(name: 'IDX_BAN_IP_AUTO_CREATED', columns: ['automatic', 'created_at'])]
 #[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false)]
 class BanIp
 {

@@ -11,6 +11,7 @@ use Labstag\Repository\RedirectionRepository;
 use Symfony\Bridge\Doctrine\IdGenerator\UuidGenerator;
 
 #[ORM\Entity(repositoryClass: RedirectionRepository::class)]
+#[ORM\Index(name: 'IDX_REDIRECTION_MATCH', columns: ['enable', 'regex', 'position'])]
 #[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false)]
 class Redirection
 {

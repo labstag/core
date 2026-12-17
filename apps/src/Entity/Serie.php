@@ -23,6 +23,8 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 #[Vich\Uploadable]
 #[ORM\Index(name: 'IDX_SERIE_SLUG', columns: ['slug'])]
 #[ORM\Index(name: 'IDX_SERIE_TITLE', columns: ['deleted_at', 'title'])]
+#[ORM\Index(name: 'IDX_SERIE_TMDB', columns: ['tmdb'])]
+#[ORM\Index(name: 'IDX_SERIE_IMDB', columns: ['imdb'])]
 class Serie implements Stringable, EntityWithParagraphsInterface
 {
     use SoftDeleteableEntity;

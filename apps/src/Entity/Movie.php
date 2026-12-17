@@ -24,6 +24,8 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 #[Vich\Uploadable]
 #[ORM\Index(name: 'IDX_MOVIE_SLUG', columns: ['slug'])]
 #[ORM\Index(name: 'IDX_MOVIE_TITLE', columns: ['deleted_at', 'title'])]
+#[ORM\Index(name: 'IDX_MOVIE_TMDB', columns: ['tmdb'])]
+#[ORM\Index(name: 'IDX_MOVIE_IMDB', columns: ['imdb'])]
 class Movie implements Stringable, EntityWithParagraphsInterface
 {
     use SoftDeleteableEntity;

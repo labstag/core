@@ -15,6 +15,8 @@ use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
 #[ORM\Entity(repositoryClass: EpisodeRepository::class)]
+#[ORM\Index(name: 'IDX_EPISODE_REFSEASON_NUMBER', columns: ['refseason_id', 'number'])]
+#[ORM\Index(name: 'IDX_EPISODE_TMDB', columns: ['tmdb'])]
 #[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false)]
 #[Vich\Uploadable]
 class Episode implements Stringable
