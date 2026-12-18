@@ -3,6 +3,7 @@
 namespace Labstag\Command;
 
 use Labstag\Message\BanIpMessage;
+use Labstag\Message\StarAddMessage;
 use Labstag\Message\DeleteOldFileMessage;
 use Labstag\Message\MetaAllMessage;
 use Labstag\Message\MovieAllMessage;
@@ -14,6 +15,7 @@ use Labstag\Message\UpdateEpisodeMessage;
 use Labstag\Message\UpdatePersonMessage;
 use Labstag\Message\UpdateSerieMessage;
 use Labstag\Service\MessageDispatcherService;
+use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
@@ -27,7 +29,7 @@ class ExecuteMessageCommand
     {
     }
 
-    public function __invoke(SymfonyStyle $symfonyStyle): int
+    public function __invoke(SymfonyStyle $symfonyStyle, #[Argument('Task to execute (optional)')] ?string $task = null): int
     {
         $choices = [
             'PageCinema'    => 'Generate cinema pages',
@@ -40,13 +42,22 @@ class ExecuteMessageCommand
             'UpdateEpisode' => 'Update incomplete episodes',
             'Movie'         => 'Update movies',
             'Files'         => 'Clean files',
+            'Stars'         => 'Process star entries',
             'All'           => 'Execute all tasks',
             'Cancel'        => 'Cancel execution',
         ];
 
-        $selected = $symfonyStyle->choice('Which task do you want to execute?', array_values($choices), 8);
+        $selectedKey = $task;
+        if (null === $selectedKey) {
+            $selected = $symfonyStyle->choice('Which task do you want to execute?', array_values($choices), 8);
+            $selectedKey = array_search($selected, $choices, true);
+        }
 
-        $selectedKey = array_search($selected, $choices, true);
+        if (!isset($choices[$selectedKey]) && 'All' !== $selectedKey && 'Cancel' !== $selectedKey) {
+            $symfonyStyle->error(sprintf('Unknown task "%s".', $selectedKey));
+
+            return Command::FAILURE;
+        }
 
         $messages = [
             'PageCinema'    => PageCinemaMessage::class,
@@ -62,6 +73,7 @@ class ExecuteMessageCommand
             'Movie'         => MovieAllMessage::class,
             'Files'         => DeleteOldFileMessage::class,
             'Notification'  => NotificationMessage::class,
+            'Stars'         => StarAddMessage::class,
         ];
 
         $toExecute = 'All' === $selectedKey ? array_keys($messages) : [$selectedKey];

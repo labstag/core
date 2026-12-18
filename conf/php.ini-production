@@ -1137,7 +1137,7 @@ odbc.defaultbinmode = 1
 
 ; Maximum number of persistent links.  -1 means no limit.
 ; https://php.net/mysqli.max-persistent
-mysqli.max_persistent = -1
+mysqli.max_persistent = 0
 
 ; Allow accessing, from PHP's perspective, local files with LOAD DATA statements
 ; https://php.net/mysqli.allow_local_infile
@@ -1149,7 +1149,7 @@ mysqli.max_persistent = -1
 
 ; Allow or prevent persistent links.
 ; https://php.net/mysqli.allow-persistent
-mysqli.allow_persistent = On
+mysqli.allow_persistent = Off
 
 ; Maximum number of links.  -1 means no limit.
 ; https://php.net/mysqli.max-links
