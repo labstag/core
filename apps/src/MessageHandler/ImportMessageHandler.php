@@ -45,6 +45,10 @@ final class ImportMessageHandler
      */
     private function createMessage(string $type, array $row, array $data): ?object
     {
+        if ($type == 'movie') {
+            $row['file'] = true;
+        }
+
         return match ($type) {
             'game'  => new SearchGameMessage($row, $data['platform'] ?? ''),
             'serie' => new AddSerieMessage($row),

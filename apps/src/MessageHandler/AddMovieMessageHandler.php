@@ -50,7 +50,7 @@ final class AddMovieMessageHandler
         $movie->setTmdb($tmdb);
         $movie->setDuration($duration);
         $movie->setTitle($title);
-        $movie->setFile(true);
+        $movie->setFile(isset($data['file']));
 
         $this->movieRepository->save($movie);
         $this->messageDispatcherService->dispatch(new MovieMessage($movie->getId()));
