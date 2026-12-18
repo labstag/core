@@ -65,6 +65,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -264,7 +265,22 @@ abstract class CrudControllerAbstract extends AbstractCrudController
 
         $entityManager->remove($entityInstance);
         $entityManager->flush();
-        $this->addFlash('success', new TranslatableMessage('Content deleted'));
+        $this->addFlashOnce('success', new TranslatableMessage('Content deleted'));
+    }
+
+    protected function addFlashOnce(string $type, TranslatableMessage $message): void
+    {
+        $request = $this->getContext()?->getRequest();
+        $session = $request?->hasSession() ? $request->getSession() : null;
+        if ($session instanceof FlashBagAwareSessionInterface) {
+            foreach ($session->getFlashBag()->peek($type) as $flash) {
+                if ($flash instanceof TranslatableMessage && $flash->getMessage() === $message->getMessage()) {
+                    return;
+                }
+            }
+        }
+
+        $this->addFlash($type, $message);
     }
 
     public static function getEntityLabel(): string
