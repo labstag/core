@@ -33,7 +33,7 @@ final class AddMovieMessageHandler
         );
 
         if ($movie instanceof Movie) {
-            $movie->setFile(true);
+            $movie->setFile(isset($data['file']));
             $this->movieRepository->save($movie);
 
             return;

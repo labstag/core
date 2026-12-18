@@ -7,6 +7,8 @@ use Labstag\Entity\Episode;
 use Labstag\Entity\Movie;
 use Labstag\Entity\Person;
 use Labstag\Entity\Serie;
+use Symfony\Contracts\Cache\CacheInterface;
+use Symfony\Contracts\Cache\ItemInterface;
 use Twig\Extension\RuntimeExtensionInterface;
 
 class CastingExtensionRuntime implements RuntimeExtensionInterface
@@ -19,6 +21,7 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
 
     public function __construct(
         protected EntityManagerInterface $entityManager,
+        protected CacheInterface $cache,
     )
     {
         // Inject dependencies if needed
@@ -69,12 +72,7 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
      */
     public function episodes($data): array
     {
-        $repository = $this->entityManager->getRepository(Episode::class);
-        $episodes   = $repository->getByCasting($data->getId());
-        $tab['cast'] = $this->getPersonByEntity($episodes, 'cast', $data->getId());
-        $tab['crew'] = $this->filterSeen($this->getPersonByEntity($episodes, 'crew', $data->getId()), $tab['cast']);
-
-        return $tab;
+        return $this->buildCastingTab(Episode::class, 'episode', $data->getId());
     }
 
     /** @param mixed $data */
@@ -83,12 +81,7 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
      */
     public function movies($data): array
     {
-        $repository = $this->entityManager->getRepository(Movie::class);
-        $movies     = $repository->getByCasting($data->getId());
-        $tab['cast'] = $this->getPersonByEntity($movies, 'cast', $data->getId());
-        $tab['crew'] = $this->filterSeen($this->getPersonByEntity($movies, 'crew', $data->getId()), $tab['cast']);
-
-        return $tab;
+        return $this->buildCastingTab(Movie::class, 'movie', $data->getId());
     }
 
     /** @param mixed $data */
@@ -97,10 +90,29 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
      */
     public function series($data): array
     {
-        $repository = $this->entityManager->getRepository(Serie::class);
-        $series     = $repository->getByCasting($data->getId());
-        $tab['cast'] = $this->getPersonByEntity($series, 'cast', $data->getId());
-        $tab['crew'] = $this->filterSeen($this->getPersonByEntity($series, 'crew', $data->getId()), $tab['cast']);
+        return $this->buildCastingTab(Serie::class, 'serie', $data->getId());
+    }
+
+    /**
+     * @return array<mixed>
+     */
+    private function buildCastingTab(string $class, string $table, string $personId): array
+    {
+        $ids = $this->cache->get(
+            'casting.' . $table . '.' . $personId,
+            function (ItemInterface $item) use ($table, $personId): array {
+                $item->expiresAfter(3600);
+
+                return $this->entityManager->getConnection()->fetchFirstColumn(
+                    'SELECT id FROM ' . $table . ' WHERE casting LIKE ? AND deleted_at IS NULL',
+                    ['%' . $personId . '%']
+                );
+            }
+        );
+
+        $entities    = [] !== $ids ? $this->entityManager->getRepository($class)->findBy(['id' => $ids]) : [];
+        $tab['cast'] = $this->getPersonByEntity($entities, 'cast', $personId);
+        $tab['crew'] = $this->filterSeen($this->getPersonByEntity($entities, 'crew', $personId), $tab['cast']);
 
         return $tab;
     }
