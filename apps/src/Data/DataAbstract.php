@@ -132,11 +132,7 @@ abstract class DataAbstract
 
     protected function getHome(): ?object
     {
-        return $this->entityManager->getRepository(Page::class)->findOneBy(
-            [
-                'type' => PageEnum::HOME->value,
-            ]
-        );
+        return $this->slugService->getPageByType(PageEnum::HOME->value);
     }
 
     protected function globalPlaceholder(string $key): string

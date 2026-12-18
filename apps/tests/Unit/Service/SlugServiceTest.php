@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Labstag\Tests\Unit\Service;
 
+use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
 use Labstag\Data\DataInterface;
 use Labstag\Repository\PageRepository;
+use Labstag\Service\CacheService;
 use Labstag\Service\SlugService;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
@@ -16,6 +18,10 @@ use Symfony\Component\HttpFoundation\RequestStack;
 
 final class SlugServiceTest extends TestCase
 {
+
+    private CacheService $cacheService;
+
+    private EntityManagerInterface $entityManager;
 
     private RequestStack $requestStack;
 
@@ -39,7 +45,7 @@ final class SlugServiceTest extends TestCase
         $data->method('generateSlug')->willReturn(
             ['slug' => 'foo']
         );
-        $service = new SlugService([$data], $this->createStub(PageRepository::class), $this->requestStack);
+        $service = new SlugService([$data], $this->createStub(PageRepository::class), $this->requestStack, $this->cacheService, $this->entityManager);
         $this->assertSame(
             ['slug' => 'foo'],
             $service->forEntity(new stdClass())
@@ -62,7 +68,10 @@ final class SlugServiceTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->requestStack = new RequestStack();
-        $this->slugService  = new SlugService([], $this->createStub(PageRepository::class), $this->requestStack);
+        $this->requestStack  = new RequestStack();
+        $this->cacheService  = $this->createStub(CacheService::class);
+        $this->cacheService->method('get')->willReturnCallback(static fn (string $key, callable $callback, int $ttl = 60): mixed => $callback());
+        $this->entityManager = $this->createStub(EntityManagerInterface::class);
+        $this->slugService   = new SlugService([], $this->createStub(PageRepository::class), $this->requestStack, $this->cacheService, $this->entityManager);
     }
 }

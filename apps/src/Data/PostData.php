@@ -20,11 +20,7 @@ class PostData extends PageData implements DataInterface
     #[Override]
     public function generateSlug(object $entity): array
     {
-        $page  = $this->entityManager->getRepository(Page::class)->findOneBy(
-            [
-                'type' => PageEnum::POSTS->value,
-            ]
-        );
+        $page  = $this->slugService->getPageByType(PageEnum::POSTS->value);
 
         $slug = parent::generateSlug($page);
         $slug['slug'] .= '/' . $entity->getSlug();

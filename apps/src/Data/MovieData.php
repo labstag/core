@@ -27,11 +27,7 @@ class MovieData extends SagaData implements DataInterface
     #[Override]
     public function generateSlug(object $entity): array
     {
-        $page = $this->entityManager->getRepository(Page::class)->findOneBy(
-            [
-                'type' => PageEnum::MOVIES->value,
-            ]
-        );
+        $page = $this->slugService->getPageByType(PageEnum::MOVIES->value);
 
         $slug = parent::generateSlugPage($page);
         $slug['slug'] .= '/' . $entity->getSlug();

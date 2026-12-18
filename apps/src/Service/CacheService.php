@@ -5,6 +5,7 @@ namespace Labstag\Service;
 use Exception;
 use Psr\Log\LoggerInterface;
 use Symfony\Contracts\Cache\CacheInterface;
+use Symfony\Contracts\Cache\ItemInterface;
 
 class CacheService
 {
@@ -18,7 +19,14 @@ class CacheService
     public function get(string $key, callable $callback, int $ttl = 60): mixed
     {
         try {
-            return $this->cache->get($key, $callback, $ttl);
+            return $this->cache->get(
+                $key,
+                function (ItemInterface $item) use ($callback, $ttl): mixed {
+                    $item->expiresAfter($ttl);
+
+                    return $callback();
+                }
+            );
         } catch (Exception $exception) {
             $this->logger->error(
                 'Cache error',

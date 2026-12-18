@@ -29,11 +29,7 @@ class SerieData extends PageData implements DataInterface
     #[Override]
     public function generateSlug(object $entity): array
     {
-        $page = $this->entityManager->getRepository(Page::class)->findOneBy(
-            [
-                'type' => PageEnum::SERIES->value,
-            ]
-        );
+        $page = $this->slugService->getPageByType(PageEnum::SERIES->value);
 
         $slug = parent::generateSlug($page);
         $slug['slug'] .= '/' . $entity->getSlug();

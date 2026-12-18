@@ -12,11 +12,7 @@ class PersonData extends PageData implements DataInterface
     #[Override]
     public function generateSlug(object $entity): array
     {
-        $page = $this->entityManager->getRepository(Page::class)->findOneBy(
-            [
-                'type' => PageEnum::PERSONS->value,
-            ]
-        );
+        $page = $this->slugService->getPageByType(PageEnum::PERSONS->value);
 
         $slug = parent::generateSlugPage($page);
         $slug['slug'] .= '/' . $entity->getSlug();

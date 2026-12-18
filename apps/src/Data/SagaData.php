@@ -31,11 +31,7 @@ class SagaData extends PageData implements DataInterface
     #[Override]
     public function generateSlug(object $entity): array
     {
-        $page = $this->entityManager->getRepository(Page::class)->findOneBy(
-            [
-                'type' => PageEnum::SAGA->value,
-            ]
-        );
+        $page = $this->slugService->getPageByType(PageEnum::SAGA->value);
 
         $slug = parent::generateSlug($page);
         $slug['slug'] .= '/' . $entity->getSlug();
