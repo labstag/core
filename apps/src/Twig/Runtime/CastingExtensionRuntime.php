@@ -102,11 +102,21 @@ class CastingExtensionRuntime implements RuntimeExtensionInterface
             'casting.' . $table . '.' . $personId,
             function (ItemInterface $item) use ($table, $personId): array {
                 $item->expiresAfter(3600);
+                $conn = $this->entityManager->getConnection();
+                $conn->executeStatement('SET SESSION MAX_EXECUTION_TIME=5000');
 
-                return $this->entityManager->getConnection()->fetchFirstColumn(
-                    'SELECT id FROM ' . $table . ' WHERE casting LIKE ? AND deleted_at IS NULL',
-                    ['%' . $personId . '%']
-                );
+                try {
+                    return $conn->fetchFirstColumn(
+                        'SELECT id FROM ' . $table . ' WHERE casting LIKE ? AND deleted_at IS NULL',
+                        ['%' . $personId . '%']
+                    );
+                } catch (\Throwable) {
+                    $item->expiresAfter(30);
+
+                    return [];
+                } finally {
+                    $conn->executeStatement('SET SESSION MAX_EXECUTION_TIME=0');
+                }
             }
         );
 
