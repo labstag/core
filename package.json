@@ -1,6 +1,6 @@
 {
   "name": "@labstag/core",
-  "version": "1.14.25",
+  "version": "1.14.26",
   "description": "Labstag in Symfony 8.1",
   "main": "index.js",
   "scripts": {
