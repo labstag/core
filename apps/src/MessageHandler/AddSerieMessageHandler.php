@@ -34,7 +34,7 @@ final class AddSerieMessageHandler
         }
 
         if ($serie instanceof Serie) {
-            $serie->setFile(true);
+            $serie->setFile(isset($data['file']));
             $this->serieRepository->save($serie);
 
             return;
@@ -49,7 +49,7 @@ final class AddSerieMessageHandler
         $title = trim((string) ($data['Title'] ?? ''));
         $serie->setTmdb($tmdb);
         $serie->setTitle($title);
-        $serie->setFile(true);
+        $serie->setFile(isset($data['file']));
 
         $this->serieRepository->save($serie);
         $this->messageDispatcherService->dispatch(new SerieMessage($serie->getId()));

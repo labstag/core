@@ -45,7 +45,7 @@ final class ImportMessageHandler
      */
     private function createMessage(string $type, array $row, array $data): ?object
     {
-        if ($type == 'movie') {
+        if (in_array($type, ['movie', 'serie'], true)) {
             $row['file'] = true;
         }
 
