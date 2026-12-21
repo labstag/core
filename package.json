@@ -32,7 +32,7 @@
   },
   "homepage": "https://github.com/labstag/core#readme",
   "devDependencies": {
-    "@babel/core": "7.29.*",
+    "@babel/core": "8.1.*",
     "@babel/preset-env": "7.29.*",
     "@eslint/js": "9.39.*",
     "@symfony/webpack-encore": "5.3.*",
