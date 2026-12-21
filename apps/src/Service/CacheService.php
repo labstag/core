@@ -24,7 +24,7 @@ class CacheService
                 function (ItemInterface $item) use ($callback, $ttl): mixed {
                     $item->expiresAfter($ttl);
 
-                    return $callback();
+                    return $callback($item);
                 }
             );
         } catch (Exception $exception) {
