@@ -1,4 +1,4 @@
-FROM koromerzhin/php-fpm:8.5.12-symfony-messenger
+FROM koromerzhin/php-fpm:8.5.13-symfony-messenger
 
 WORKDIR /var/www
 
