@@ -1,4 +1,4 @@
-FROM koromerzhin/php-apache:8.5.12-symfony
+FROM koromerzhin/php-apache:8.5.13-symfony
 
 WORKDIR /var/www
 
